@@ -1,0 +1,177 @@
+<div class="audience-banner op">🛠️ OP・運営向けページ — 運営スタッフ向けの導入・設定情報です。</div>
+
+# まったりMMO ― OP・運営ガイド { .page-op #mmo-op }
+
+まったりMMO（MattariMMO）は、採集・戦闘・クエスト・ギルド・ダンジョンを束ねた大型プラグインです。コマンドは **メイン58種／サブ337種**、権限定義67件に及びます。このページは「見るだけで運営できる」ことを目標に、主要コマンド・設定ファイル構成・ノード/ダンジョン/スポーン設営・イベント運営・コンテンツ更新の考え方を要点でまとめます。
+
+!!! warning "このページは運営スタッフ向けです"
+    管理コマンドはOP権限（`/op <player>`）が前提です。個別権限（`mmo.admin` など）で細かく制御することもできます。破壊的コマンド（`/boss spawn`、`/mmoadmin reset` など）は本番投入前に別ワールドや自分で動作確認してください。
+
+## 運営の基本ルール
+
+1. **権限の前提** — 管理コマンドはOP権限が前提（`mmo.admin` / `mattarimmo.admin` など個別権限あり）。
+2. **設定変更は「編集 → reload → 確認」の3点セット** — ymlを編集したら対応reloadを実行し、必ずゲーム内で反映を確認。迷ったら `/mmo reload` が全体を再読み込み。
+3. **プレイヤーデータには直接触れない** — `03_プレイヤー/` 配下は自動更新データ。手編集はロールバック事故の原因。
+4. **破壊的コマンドはテストしてから** — 本番前に別ワールドや自分で確認。
+5. **変更したらWIKIも更新** — `.\scripts\update.ps1 "変更内容"` で構文チェック→バックアップ→push→サイト自動更新まで完了。
+
+## 設定フォルダ構成（3分類）
+
+`plugins/MattariMMO/` 内のファイルは「何がきっかけで変化するか」で3つに分けられています。
+
+| フォルダ | 区分 | 変化のきっかけ | OPの扱い |
+|---|---|---|---|
+| `01_定義/` | 定義・設定 | 開発者が手編集したときだけ | 設定変更はここを編集 → reload |
+| `02_OP管理/` | OP操作データ | OPがゲーム内コマンドを使うと変化 | 原則コマンド経由。直接編集は非推奨 |
+| `03_プレイヤー/` | プレイヤーデータ | プレイヤーの行動で自動変化 | **絶対に触らない** |
+
+- `01_定義/`: `items.yml` `enemies.yml` `drops.yml` `skills.yml` `jobs.yml` `quests.yml` `shops.yml` `fishing.yml` `mining.yml` `farming.yml` `archaeology.yml` `collecting.yml` `excavation.yml` `logging.yml` `guild_atelier.yml` `guild_furniture.yml` `titles.yml` `enhance.yml` ほか
+- `02_OP管理/`: `field_spawns.yml` `field_boss_spawns.yml` `npc_data.yml` `*_nodes.yml`（各採集ノード）`warps.yml` `menu-warps.yml`
+- `03_プレイヤー/`: `playerdata/` `bags/` `storage/` `guilds.yml` `market_data.yml` `museum_data.yml` `ranking_data.yml` ほか
+
+!!! tip "旧構成からの自動移行"
+    プラグイン更新後の初回起動時、旧フラット構成のファイルは自動的に上記フォルダへ移動されます（`LayoutMigration`）。同名ファイルが無いときだけ移動するため既存データは上書きされません。完了すると `.layout-v2` マーカーが作られ、次回以降はスキップされます。ルート直下の `config.yml`（プラグイン全体設定）だけはここに残ります。
+
+## 主要コマンド早見
+
+!!! abstract "カテゴリ別のメインコマンド（抜粋）"
+    | カテゴリ | 代表コマンド |
+    |---|---|
+    | コア / 管理 | `/mmo reload`、`/mmoadmin`、`/item`、`/level`、`/exp` |
+    | 戦闘 | `/boss`、`/bossspawn`、`/enemy`、`/arena` |
+    | 生産・採集 | `/farming`、`/mining`、`/logging`、`/archaeo`、`/fishing`、`/mmotool` |
+    | 装備・強化 | `/equip`、`/enhance`、`/craft` |
+    | クエスト | `/quest` |
+    | 経済 | `/money`、`/mmoshop`、`/daily` |
+    | コミュニティ | `/guild`、`/gatelier`、`/party`、`/pwarp` |
+    | ワープ / ダンジョン | `/setwarp`、`/warps`、`/npc`、`/dungeon`、`/fieldspawn` |
+
+よく使う管理コマンドを1つずつ挙げます。
+
+```text title="プレイヤー対応"
+/mmoadmin setlevel <player> <Lv>
+```
+
+```text title="所持金の付与"
+/money give <player> <金額>
+```
+
+```text title="MMOアイテムの交付"
+/item give <player> <id> [個数]
+```
+
+```text title="装備の交付"
+/equip give <player> <id>
+```
+
+```text title="クエストの詰み解消（管理）"
+/quest admin debug <player>
+```
+
+```text title="全体の再読み込み"
+/mmo reload
+```
+
+## 採集ノードの設営
+
+農業（クワ）・考古（ブラシ）・採掘（ツルハシ）・伐採（斧）のノードは同じ操作体系です。**ノードはバイオーム判定を完全にバイパス** し、`node-only` の高レア素材はノードでしか採れません。考古は完全なノード専用システムで、ノードが無いと誰も遊べません。
+
+```text title="見ているブロックをノード登録（農業の例）"
+/farming add <ノードID> <素材ID> [秒] [shared/exclusive]
+```
+
+```text title="登録例（COMMON〜MYTHIC）"
+/farming add farm1_wild_seed_1 wild_seed 30 shared
+/farming add farm1_mythic_1 mythic_herb 600 shared
+```
+
+- 一覧 `/farming nodes`、削除 `/farming remove <ID>`、再読込 `/farming reload`。考古・採掘・伐採も `/archaeo` `/mining` `/logging` で同構文。
+- 権限は `mmo.farming.admin` / `mmo.archaeology.admin` / `mmo.mining.admin` / `mmo.logging.admin`（default: op）。
+
+!!! warning "shared と exclusive の違い"
+    - `shared`（既定）… プレイヤーごとに独立したクールダウン。取り合いにならない。**農園にはこちらを推奨**。
+    - `exclusive` … ノード共通のクールダウン。1人が採ると全員が待つ「早い者勝ち」。
+
+!!! danger "ノードymlを手編集するならサーバー停止中に"
+    サーバー終了時に `saveNodes()` がメモリ上のノードでymlを上書きします。稼働中に `farming_nodes.yml` 等を直接編集すると、シャットダウン時に変更が消えます。稼働中は必ず `/farming add` コマンドで操作してください。ノードブロックは `BlockBreakEvent` をキャンセルしており一般プレイヤーは壊せません（OPは設営・撤去のため破壊可能）。
+
+MMOツールの配布はOPが直接付与できます。
+
+```text title="MMOツールの配布"
+/mmotool give <player> <種別> <ティア>
+```
+
+種別と対応ティア: `pickaxe`/`axe`/`hoe` は wood〜netherite、`shears` は iron〜netherite、`brush` は basic/expert/master。レベル条件のテストは `/farming setlevel <名前> <Lv>`、時刻・天候条件は `/time set midnight` `/weather thunder` で揃えられます。
+
+## ダンジョンの設置
+
+ダンジョンは **16件**（Lv70「世界樹の奥殿」〜Lv120「世界喰らいの腑」）。入口スポーンは「現在地が登録される」方式です。
+
+```text title="入口スポーンの登録（現在地）"
+/dungeon setspawn <id>
+```
+
+```text title="確認と入場テスト"
+/dungeon spawninfo <id>
+/dungeon enter <id>
+```
+
+手順は、登録場所に立つ → `/dungeon setspawn <id>` → `/dungeon spawninfo <id>` で確認 → `/dungeon enter <id>` でテスト。問題があれば再度 setspawn で上書きできます。一覧は `/dungeon list`、詳細は `/dungeon info <id>`。各ダンジョンには属性とクールダウン（4時間〜23時間）が設定されています。
+
+## フィールドスポーン / NPC配置
+
+常時湧きの雑魚・ボス・NPCはコマンドで配置します。
+
+```text title="フィールド敵スポーンの作成（現在地）"
+/fieldspawn create <id> <enemy-id>
+```
+
+```text title="ボス出現地点の作成"
+/mmobossspawn create <ボス番号> <BOSS_ID>
+```
+
+```text title="NPCの配置"
+/npc spawn <id>
+```
+
+- フィールドスポーンは `/fieldspawn list` `/fieldspawn info <id>` `/fieldspawn set <id> <key> <value>` `/fieldspawn reload` で管理。座標・最大数・半径・検知距離・リスポーン秒・有効フラグを持ちます。
+- ボススポーンは `/mmobossspawn list` `/mmobossspawn tp <id>` で下見、`/boss spawn <id>` で手動出現。
+- NPCは `/npc list` `/npc remove <id>` `/npc respawn`。
+
+## イベント運営
+
+!!! example "ボス討伐イベントの流れ"
+    1. **事前**: `/mmobossspawn list` で地点確認 → 未設定なら出現地に立って `/mmobossspawn create <番号> <BOSS_ID>`
+    2. **開催**: `/boss spawn <id>` で出現 → `/boss status` `/boss contribution` で監視
+    3. **終了**: `/boss despawn <id>` で残敵掃除 → `/boss contribution` で結果発表
+    4. **スケジュール制御**: `/boss disable` / `/boss enable` / `/boss setrespawn <id> <秒>`
+
+```text title="経験値ブースト（プレイヤー単位）"
+/mmoadmin boost <type> <player> <倍率>
+```
+
+`type` は `exp` / `gold` / `mining` など。全員に適用する場合はオンライン各人に実行が必要です。**終了時は倍率を `1.0` に戻します**。参加賞は `/item give`・`/title give`・`/decoration give`・`/daily give` で配布、会場は `/setwarp <id>` と `/npc spawn` で設営し、終了後 `/delwarp` `/npc remove` で撤去します。
+
+!!! info "MMO内カジノは無効"
+    生活鯖への同居にあわせ、MMO内カジノ（宝くじ・競馬・スロット等）は無効化し、生活鯖の CasinoPlugin に一本化しています。`config.yml > modules.casino: true` で復活しますが、`/casino` コマンドは CasinoPlugin と衝突するため使えません。
+
+## コンテンツ更新の考え方
+
+新アイテム・新モブ・新クエストの追加は「編集 → 反映 → 確認 → WIKI更新」で通します。
+
+| 追加・変更したいもの | 編集ファイル | 反映 | 確認 |
+|---|---|---|---|
+| アイテム・装備 | `items.yml` | `/mmo reload` | `/item info <id>` → `/item give` |
+| 敵モブ・ボス | `enemies.yml` | `/enemy reload`（ボスは `/boss reload`） | `/enemy spawn <id>` |
+| ドロップ | `drops.yml` | `/drop reload` | `/drop test <mob> <回数>` |
+| クエスト | `quests.yml` | `/quest reload` | `/quest info <id>` |
+| ショップ | `shops.yml` | `/mmoshop reload` | `/mmoshop info <id>` |
+| スキル | `skills.yml` | `/skill reload` | `/skill info <id>` |
+| 釣り | `fishing.yml` | `/fishing reload` | `/fishing list` |
+
+!!! danger "2か所の同期を忘れずに"
+    サーバー側（`plugins/MattariMMO/01_定義/`）だけを編集すると、次のプラグイン更新時にリポジトリ側の内容で巻き戻ります。恒久的な変更は必ずリポジトリの `src/main/resources/` にも同じ変更を入れてください。既存アイテムのIDは変更しないこと（変えるとプレイヤーの所持品が消えます）。
+
+---
+
+[← まったりMMO 概要へ](index.md){ .md-button }

@@ -328,14 +328,19 @@ BedWarsPlugin の導入・チーム/ジェネレーター/ショップ/看板の
 | `solo.defense.stuck-seconds` | 2 | 掘り屋・破城兵が「詰まった」と判断するまで（秒） |
 | `solo.defense.spawn-protection.radius` | 2 | 敵の湧き地点から横に何ブロックまで、ソロ・協力中にブロック・水を置けないか（-1 で制限なし） |
 | `solo.defense.spawn-protection.height` | 3 | 上の範囲の高さ（湧き地点の高さから上に何ブロック分） |
-| `solo.defense.hp-per-wave` / `damage-per-wave` | 0.03 / 0.02 | 1波ごとの敵の体力・攻撃力の上がり幅 |
-| `solo.defense.mobs.<種類>.from-wave` / `weight` | 下表 | 出始める波と出現の重み。`breaker.max-alive`（既定2）は破城兵の同時上限 |
+| `solo.defense.hp-per-wave` / `damage-per-wave` | 0.025 / 0.02 | 1波ごとの敵の体力・攻撃力の上がり幅 |
+| `solo.defense.mobs.<種類>.from-wave` / `weight` | 下表 | 出始める波と出現の重み。`breaker.max-alive`（既定2）は破城兵、`builder.max-alive`（既定3・協力でも同じ）は建築兵の同時上限 |
+| `solo.defense.jump-gap` | 2 | 詰まった敵が跳び越える溝（床の無いところ）の幅の上限（0 で跳ばない） |
+| `solo.defense.builder.block` | COBBLESTONE | 建築兵が置くブロック（固体のブロック。不正な名前なら丸石） |
+| `solo.defense.builder.build-seconds` | 1.0 | 建築兵が1個置くのにかかる秒数（採掘疲労トラップで2倍） |
+| `solo.defense.builder.max-blocks` | 24 | 建築兵1体が置けるブロックの上限 |
+| `solo.defense.builder.max-pillar` | 6 | 建築兵1体が足場で登れる段数の上限 |
 | `solo.defense.bed-damage.striker` / `captain` / `bomber` | 2 / 6 / 25 | ベッドへのダメージ（殴りは1秒ごと、爆発は最大値） |
 | `solo.defense.dig-seconds.<ブロック>` | 羊毛1・テラコッタ1.5・板材2・エンドストーン3・黒曜石-1 | 掘り屋の破壊秒数（無いブロックは2秒、-1は掘り屋では壊せない） |
 | `solo.defense.breaker-dig-multiplier` | 0.5 | 破城兵の破壊秒数の倍率 |
 | `solo.defense.breaker-obsidian-seconds` | 6.0 | 破城兵が黒曜石を壊す秒数 |
 | `solo.defense.rewards.<種類>.<アイテム>` | 下表 | 撃破報酬（`wave-clear` は波を全滅させたとき。既定ダイヤ2） |
-| `config-version` | 4 | 設定ファイルの形式（自動移行用。手動で変えない） |
+| `config-version` | 6 | 設定ファイルの形式（自動移行用。手動で変えない） |
 | `solo.defense.water.lifetime-seconds` | 5.0 | ソロ中に置いた水が消えるまでの秒数（0でソロ中は水を置けない） |
 | `solo.defense.water.consume-bucket` | true | ソロ中は置くとバケツが無くなる（使い捨て）。ソロ中は水をすくい直すこともできない |
 | `solo.defense.water.fill-seconds` | 1.0 | 掘り屋・破城兵が近くの水を埋めるまでの秒数 |
@@ -345,7 +350,7 @@ BedWarsPlugin の導入・チーム/ジェネレーター/ショップ/看板の
 | `solo.defense.repair-kit.heal` | 25 | 1個で回復するベッド耐久（`bed-health` を超えない） |
 | `solo.defense.repair-kit.cooldown-seconds` | 10 | 使ったあと次に使えるまでの秒数 |
 | `solo.defense.repair-kit.range` | 5.0 | ベッドからこのブロック数以内で使える |
-| `solo.difficulty.<id>` | easy / normal / hard | 難易度。`display`・`icon`・`mob-multiplier`・`mob-health`・`bed-damage`・`reward`。増減してよい（ID に「.」は使えない） |
+| `solo.difficulty.<id>` | easy / normal / hard | 難易度。`display`・`icon`・`mob-multiplier`・`mob-health`（既定 0.7 / 0.85 / 1.1）・`bed-damage`・`reward`。増減してよい（ID に「.」は使えない） |
 | `solo.coop.enabled` | true | false で協力防衛（協力ロビー・`/bedwars coop`・協力の看板・「協力で遊ぶ」）を無効にする |
 | `solo.coop.max-members` | 4 | 協力の定員（2〜4）。超えたら協力ロビーに入った順、漏れた人は次の試合で優先 |
 | `solo.coop.countdown-seconds` | 5 | 開始を押してから出撃までの秒数（この間に入った人も加わる） |
@@ -362,9 +367,11 @@ BedWarsPlugin の導入・チーム/ジェネレーター/ショップ/看板の
 | 掘り屋（digger） | 4 | 2 | 鉄4・金3 |
 | 爆弾兵（bomber） | 6 | 2 | 金3 |
 | 破城兵（breaker） | 8 | 1 | 金6・ダイヤ1 |
+| 建築兵（builder） | 5 | 2 | 鉄4・金2 |
 | 隊長（captain） | captain-every ごと | － | ダイヤ4・エメラルド2 |
 
 - 撃破報酬は 2026-10 に引き上げました。更新前のサーバーでは、起動時に **旧既定値のままの種類だけ** 新しい値に置き換わります（手で変えた種類はそのまま。コンソールに置き換えた種類が出ます）。
+- ソロ防衛の敵の体力を全体的に少し下げました（`config-version` 6 への移行。`hp-per-wave` 0.03→0.025、難易度の `mob-health` かんたん 0.8→0.7／ふつう 1.0→0.85／むずかしい 1.3→1.1）。**旧既定値のままの項目だけ** 置き換わります（手で変えた項目はそのまま。移行前の config は `config.yml.bak-v5` に残ります）。
 - `solo.difficulty`・`solo.defense.dig-seconds`・`solo.defense.rewards` は利用者が増減する設定のため、**既にあれば自動更新で中身を補完しません**（消した難易度が復活しない）。まだ無い場合だけ丸ごと追記します。
 - ソロ拠点の色は `arena.solo.team`、出現地点は `arena.solo.mob-spawn`、ソロ看板は `solo-sign` に自動保存されます。記録は `solo-records.yml`（自動更新の対象外）。協力の記録も同じファイルの `coop.<人数>.<難易度>` に入ります。
 - 協力ロビーはサーバーのメモリにだけあり、再起動で消えます（在籍も解除されるため）。
@@ -490,6 +497,8 @@ BedWarsPlugin の導入・チーム/ジェネレーター/ショップ/看板の
 - **ベッド修理キット**（レンガの見た目・PDC で識別）はソロ中の挑戦者のショップにだけ並びます。通常戦のショップには出ません。ソロの外で使っても何も起きません。
 - 通常戦・ソロとも、マップのハーフブロック・階段などを水浸しにした場合は、試合終了時に元の状態へ戻ります（以前は設置ブロック扱いで、終了時にそのブロックごと消えていました）。
 - 記録の時間はサーバーの tick で数えます（ラグがあっても上限時間・表示とずれません）。
+- **溝の跳び越え**：敵が詰まって（`stuck-seconds` の半分）動けないとき、目的地（狙っているプレイヤー、いなければベッド）の方向の隣に床が無く、`jump-gap` マス以内の先に同じ高さか1段下の床があれば、そこへ跳ばせます（1体2秒に1回）。頭の上が低い所・途中が埋まっている所では跳びません。
+- **建築兵**（ハスク）：ベッドへの道が無くて詰まると、ベッドの方向（縦横の差が大きいほう）へ、床が無ければ橋を1個ずつ置き、2段以上の壁は足元に積んで登ります（1段の段差は跳んで上がる）。置けるのは空気の場所・フィールド内・湧き地点の保護範囲の外だけで、プレイヤーと重なる場所には置きません。置いたブロックは設置ブロックとして記録し、試合終了・stop で消えます。プレイヤーは壊せますが、掘り屋・破城兵・隊長は壊しません（爆弾兵の爆発では壊れます）。撃破報酬は config-version 5 への移行で `solo.defense.rewards.builder` に1回だけ追加します（報酬は手で増減する設定のため、自動更新では足しません）。
 - **湧き地点の窒息対策**：ソロ・協力中は、敵の湧き地点のまわり（`solo.defense.spawn-protection`）にブロック・水を置けません。さらに、敵が湧くときは湧き地点（横±1・高さ3）の設置ブロックを壊し、敵が窒息したときはダメージを消して体に重なった設置ブロックを壊します。マップの元のブロックに埋まった場合は、別の湧き地点へ戻します（マップのブロックは壊しません）。湧き地点はマップのブロックに埋まらない場所に登録してください。
 - **ボート・トロッコ**：ベッドの近くに置くと敵 Mob が乗り込んで動けなくなり、ベッドを攻撃できなくなるため、在籍者（通常戦・ソロ・協力・ロビー）は置けず、クラフトもできません。フィールド内ではプレイヤー以外は乗り物に乗れません（ソロの敵 Mob はどこでも乗れません）。在籍していない OP の整備には影響しません。設定項目はありません。
 

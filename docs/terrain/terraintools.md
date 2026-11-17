@@ -69,7 +69,7 @@ bedrock ／ seiti ／ cave の各モジュールは旧プラグイン（BedrockR
 - **超大範囲ツルハシ（megapickaxe）** ― ネザライトツルハシで 9x9 ～ 21x21 の超大範囲採掘（イベント報酬用）。
 - **流体凝固アイテム（fluid）** ― パック氷（既定 `PACKED_ICE`）をオフハンドに持って採掘すると、周囲の水・溶岩を経験値消費で丸石・黒曜石に変換。
 - **スマート・ゴミ箱（trash）** ― 拾った瞬間に指定マテリアルを消去し、代わりに経験値を獲得。
-- **連鎖破壊（Vein Miner）※新規** ― 任意のツルハシ／斧を持って **スニーク中** に採掘すると、同種で連結しているブロックを一括破壊（コマンド不要）。ツルハシは同種ブロック全般、斧は木材系（既定 `LOGS`）を対象とし、`max-blocks` の上限・経験値コスト（`exp-per-block`）で制御。`blacklist` の `BEDROCK` / `AIR` は対象外。
+- **連鎖破壊（Vein Miner）※新規** ― 任意のツルハシ／斧を持って **スニーク中** に採掘すると、同種で連結しているブロックを一括破壊（コマンド不要）。ツルハシは **鉱石系**（既定 `ORES`。足場の石を誤って一括破壊して落下死する事故を防ぐため鉱石に限定）、斧は木材系（既定 `LOGS`）を対象とし、`max-blocks` の上限で制御（**経験値コストは廃止済み**）。`blacklist` の `BEDROCK` / `AIR` は対象外。
 - **スポナーのアイテム化（Spawner）※新規** ― シルクタッチ付き（既定）ツルハシでスポナーを破壊すると 100% アイテム化。湧く Mob の種類を保持し、再設置で同じ Mob が湧くよう復元（`spawner.preserve-mob-type`）。クリエイティブでは複製防止のためドロップしません。
 
 岩盤はすべての破壊系機能から自動的に除外されます。`/sa` 配下のコマンドはすべて OP 専用ですが、配布済みの杖・ツルハシ・フィルタ等、および連鎖破壊・スポナーアイテム化は一般プレイヤーでも利用できます。
@@ -87,7 +87,7 @@ bedrock ／ seiti ／ cave の各モジュールは旧プラグイン（BedrockR
 
 ワールドのスポーン地点への移動と、プレイヤーごとの **個人ワープ地点**（番号スロット）を提供する **全プレイヤー向け** モジュールです。
 
-- **`/spawn`** ― 現在いるワールドのスポーン地点へ移動（視点はそのまま）。
+- **`/spawn`** ― 現在いるワールドのスポーン地点へ移動（視点はそのまま）。`spawn.yml` の `world-redirects` に登録したワールドでは、指定した別ワールドのスポーンへ移動（既定で MMO ワールドはロビー `c1` へ）。
 - **`/spawn set <番号>`** ― 現在地を個人ワープ地点として登録（番号スロット `1` 〜 `max-points`、既定 5）。
 - **`/spawn <番号>`** ― 登録済みの番号へワープ。
 - **`/spawn del <番号>`** ― 登録地点を削除（`delete` / `remove` も可）。
@@ -146,10 +146,10 @@ debug:
 | `fluid.radius` | `2` | 流体凝固の効果半径（半径 2 なら 5x5x5） |
 | `vein-miner.enabled` | `true` | 連鎖破壊機能の有効/無効 |
 | `vein-miner.max-blocks` | `64` | 1 回の連鎖で破壊できる最大ブロック数（暴走・ラグ防止の上限） |
-| `vein-miner.exp-per-block` | `1` | 1 ブロック連鎖破壊ごとの経験値コスト（`0` で経験値コストなし） |
 | `vein-miner.connect-diagonals` | `false` | `true` で斜めを含む 26 方向連結、`false` で 6 方向のみ |
 | `vein-miner.consume-durability` | `true` | 連鎖破壊時にツルハシ／斧の耐久を消費するか（耐久力考慮） |
 | `vein-miner.blacklist` | `BEDROCK`, `AIR` | 同種でも連鎖対象から除外するブロック |
+| `vein-miner.pickaxe-target-blocks` | `ORES` | ツルハシの連鎖破壊対象（`ORES` タグ＝鉱石全般。`COAL_ORES` 等の個別タグや Material 名でも指定可。空リストで既定の `ORES` 判定） |
 | `vein-miner.axe-enabled` | `true` | 斧 + スニークでの木材一括伐採を有効にするか |
 | `vein-miner.axe-target-blocks` | `LOGS` | 斧の伐採対象（`LOGS` / `PLANKS` のタグ、または Material 名で個別指定） |
 | `spawner.enabled` | `true` | スポナーアイテム化機能の有効/無効 |
@@ -180,11 +180,12 @@ debug:
 
 ### `plugins/TerrainTools/modules/spawn.yml`
 
-個人ワープ地点の設定です。1 キーのみで、登録できるスロット数を決めます。
+個人ワープ地点とスポーン移動先の設定です。
 
 | キー | 既定 | 説明 |
 |---|---|---|
 | `max-points` | `5` | 1 プレイヤーが登録できる個人ワープ地点の最大数（番号スロット `1` 〜 `max-points`） |
+| `world-redirects` | `mmo: c1` / `mattari_guild_atelier: c1` | `/spawn`（番号なし）の行き先を、今いるワールドの代わりに別ワールドのスポーンへ振り替える（`今いるワールド名: 行き先ワールド名`）。例では MMO ワールドで `/spawn` を打つとロビー `c1` の初期スポーンへ戻る。行き先ワールドが見つからなければ警告を出して今いるワールドのスポーンへ |
 
 登録データは `plugins/TerrainTools/data/spawn-points.yml` に `players.<uuid>.<slot>` 形式で保存されます。
 
@@ -221,6 +222,7 @@ TerrainTools 本体の管理用コマンドです。`terraintools.admin` 権限�
 | `/sa pickaxe [player]` | 範囲採掘ツルハシ（ダイヤ製、1〜7x7） | `seitiassist.command.pickaxe` |
 | `/sa megapickaxe [player]` ／ `mpickaxe` ／ `mp` | メガツルハシ（ネザライト製、9〜21x21） | `seitiassist.command.megapickaxe` |
 | `/sa fluid [player]` | 流体凝固アイテム（パック氷）を入手 | `seitiassist.command.fluid` |
+| `/sa veintarget <add\|remove\|list> [pickaxe\|axe]` ／ `vt` | 利き手に持ったブロックを連鎖破壊の対象に追加／解除／一覧（省略時はツルハシ対象、`axe` で斧対象。`seiti.yml` に即保存・リロード不要） | `seitiassist.command.veintarget` |
 | `/sa trash` | ゴミ箱フィルタ GUI を開く（プレイヤー専用） | `seitiassist.command.trash` |
 | `/sa reload` | seiti モジュールの設定を再読み込み | `seitiassist.admin` |
 
@@ -279,6 +281,7 @@ TerrainTools 本体の管理用コマンドです。`terraintools.admin` 権限�
 | `seitiassist.command.pickaxe` | `op` | `/sa pickaxe`（OP 配布用） |
 | `seitiassist.command.megapickaxe` | `op` | `/sa megapickaxe`（イベント報酬用） |
 | `seitiassist.command.fluid` | `op` | `/sa fluid`（OP 配布用） |
+| `seitiassist.command.veintarget` | `op` | `/sa veintarget`（手持ちブロックを連鎖破壊の対象に追加／解除・OP 専用） |
 | `seitiassist.command.trash` | `op` | `/sa trash`（OP メンテ用。一般プレイヤーは `[ゴミ箱]` 看板で代替） |
 | `seitiassist.admin` | `op` | `/sa reload` 等の管理者権限 |
 
@@ -310,7 +313,7 @@ TerrainTools 本体の管理用コマンドです。`terraintools.admin` 権限�
 - `plugins/Seitiassist.jar`
 - `plugins/CaveEraser.jar`
 
-### 2. TerrainTools-1.0.0.jar を配置
+### 2. TerrainTools-1.1.0.jar を配置
 
 ビルドした `target/TerrainTools-1.1.0.jar` を `plugins/` に置きます。
 
@@ -361,7 +364,7 @@ TerrainTools 本体の管理用コマンドです。`terraintools.admin` 権限�
     `chunk` / `radius` / `world` は **プレイヤー専用** です（位置情報が必要なため）。コンソールでは `cancel` / `status` のみ実行できます。
 
 ??? question "旧プラグインに戻したい"
-    旧 3 つの jar は `target/<旧名>-<ver>.jar` に残っているはずです。各旧プラグインフォルダには `plugin.yml.bak_20260526` / `.bak_20260527` の退避ファイルもあります。TerrainTools-1.0.0.jar を削除し、旧 3 つの jar を `plugins/` に戻して再起動すればロールバック可能です。
+    旧 3 つの jar は `target/<旧名>-<ver>.jar` に残っているはずです。各旧プラグインフォルダには `plugin.yml.bak_20260526` / `.bak_20260527` の退避ファイルもあります。TerrainTools-1.1.0.jar を削除し、旧 3 つの jar を `plugins/` に戻して再起動すればロールバック可能です。
 
 ??? question "config が消えた／壊れた"
     `plugins/TerrainTools/config.yml` および `modules/*.yml` を一度削除してサーバーを再起動すると、`ConfigUtil` の自動展開により jar 内蔵のデフォルト値で再生成されます。

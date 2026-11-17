@@ -2,7 +2,7 @@
 
 # Overcook ― OP・運営ガイド { .page-op #overcook-op }
 
-Overcook（オーバークック風・協力調理ミニゲーム）の導入・ステージ／ステーション設定・看板・config／recipes.yml・権限・管理コマンドをまとめます。地点・ステージ・ステーション・看板はコマンドまたは **設定ツール（`/overcook tool`）** で登録すると自動保存されます。
+Overcook（オーバークック風・協力調理ミニゲーム）の導入・ステージ／ステーション設定・看板・config／recipes.yml・権限・管理コマンドをまとめます。地点・ステージ・ステーション・看板はコマンドまたは **設定ツール（`/overcook wand`）・管理メニュー（`/overcook menu`）** で登録すると自動保存されます。
 
 ## 基本情報
 
@@ -20,22 +20,26 @@ Overcook（オーバークック風・協力調理ミニゲーム）の導入・
 1. ビルドした `Overcook` の jar をサーバーの `plugins/` フォルダに配置する。
 2. サーバーを起動すると `config.yml` と `recipes.yml` が自動生成される。
 3. `/overcook setlobby`・`/overcook setstartspawn` でロビーと初期スポーンを設定する。
-4. `/overcook stage create <名前>` でステージを作成し、フィールド・スポーン・各ステーションを登録する。
+4. `/overcook createstage <名前>` でステージを作成し、フィールド・スポーン・各ステーションを登録する。
 5. 参加・離脱・開始の看板を設置する。
 6. `/overcook status` で設定状況（開始可能かどうか）を確認する。
 
 !!! tip "設定は「設定ツール」が最速です"
-    `/overcook tool` で受け取る設定ツールを使うと、ブロックを見ながらステーション登録などを素早く行えます。コマンドでも同じ設定ができます。
+    `/overcook wand` で受け取る設定ツール（右クリックで管理メニュー）を使うと、ブロックを見ながらステーション登録などを素早く行えます。`/overcook menu` でも管理メニューを直接開けます。コマンドでも同じ設定ができます。
 
-    - ロビーで待機している間も受け取れます。試合中は受け取れません
-    - 試合が始まると回収されます。ロビー待機中に受け取った場合は、ロビーから抜けたときに自動で手元に戻ります
+    - ロビーで待機している間も受け取れます（管理メニューは在籍中・試合中でも開けます）。
+    - 試合が始まると設定ツールは回収されます。ロビー待機中に受け取った場合は、ロビーから抜けたときに自動で手元に戻ります
 
 ## セットアップ手順
 
 地点系は **実行した位置**、ステーション・看板系は対象ブロック／看板を **見ながら（6ブロック以内）** 実行します。すべて `overcook.admin` 権限が必要です。
 
-```text title="設定ツールを受け取る（推奨）"
-/overcook tool
+```text title="設定ツールを受け取る（推奨。右クリックで管理メニュー）"
+/overcook wand
+```
+
+```text title="管理メニューを直接開く"
+/overcook menu
 ```
 
 ```text title="初期スポーン（途中抜けの戻り先／その場に立って実行）"
@@ -47,12 +51,15 @@ Overcook（オーバークック風・協力調理ミニゲーム）の導入・
 ```
 
 ```text title="ステージを作成（英数字・_・-、16文字以内）"
-/overcook stage create stage1
+/overcook createstage stage1
 ```
 
-```text title="ステージ一覧／削除"
-/overcook stage list
-/overcook stage delete stage1
+```text title="ステージ一覧"
+/overcook stages
+```
+
+```text title="ステージを削除（confirm 必須・元に戻せない）"
+/overcook deletestage stage1 confirm
 ```
 
 ```text title="ゲームスポーン（その場に立って実行）"
@@ -65,15 +72,15 @@ Overcook（オーバークック風・協力調理ミニゲーム）の導入・
 ```
 
 ```text title="ステーションを登録／解除（対象ブロックを見て実行）"
-/overcook setstation stage1 <board|stove|pot|fryer|rice_cooker|plate|table|serve|trash|extinguisher|gate|ingredient|delete> [食材ID]
+/overcook setstation stage1 <ingredient|board|stove|pot|fryer|rice_cooker|plate|table|serve|trash|extinguisher|gate|handoff|return|sink|delete> [食材ID]
 ```
 
 ```text title="食材チェストの登録は食材ID付き（例：牛肉）"
 /overcook setstation stage1 ingredient beef
 ```
 
-!!! note "ステーションの種類（12種）"
-    `board`（まな板）/ `stove`（コンロ・焼く）/ `pot`（鍋・煮る）/ `fryer`（フライヤー・揚げる）/ `rice_cooker`（炊飯器・炊く）/ `plate`（皿置き場）/ `table`（作業台）/ `serve`（提供口）/ `trash`（ゴミ箱）/ `extinguisher`（消火器置き場）/ `gate`（開閉ブロック）/ `ingredient`（食材チェスト）です。食材チェスト（`ingredient`）は **食材ID** を付けて登録します（食材IDは `recipes.yml` の定義。既定は `beef`/`lettuce`/`tomato`/`fish`/`bread`/`apple`/`rice`/`egg`/`basil`/`potato`/`chicken`/`carrot`）。同じ種類を複数ブロック登録できます。`delete` は見ているブロックの登録を解除します。加熱ステーション（stove/pot/fryer/rice_cooker）はそれぞれ対応する調理法で食材を加熱します。
+!!! note "ステーションの種類（15種）"
+    `ingredient`（食材チェスト）/ `board`（まな板）/ `stove`（コンロ・焼く）/ `pot`（鍋・煮る）/ `fryer`（フライヤー・揚げる）/ `rice_cooker`（炊飯器・炊く）/ `plate`（皿置き場）/ `table`（作業台）/ `serve`（提供口）/ `trash`（ゴミ箱）/ `extinguisher`（消火器置き場）/ `gate`（開閉ブロック）/ `handoff`（受け渡し台・ソロモード用）/ `return`（返却口・汚れ皿用）/ `sink`（流し・汚れ皿用）です。食材チェスト（`ingredient`）は **食材ID** を付けて登録します（食材IDは `recipes.yml` の定義。既定は `beef`/`lettuce`/`tomato`/`fish`/`bread`/`apple`/`rice`/`egg`/`basil`/`potato`/`chicken`/`carrot`）。同じ種類を複数ブロック登録できます。`delete` は見ているブロックの登録を解除します。加熱ステーション（stove/pot/fryer/rice_cooker）はそれぞれ対応する調理法で食材を加熱します。`handoff` はソロモードで CPU が完成皿を受け取る台、`return`／`sink` はステージの汚れ皿ギミック（後述）で使います。
 
 ## 看板の設置
 
@@ -89,12 +96,16 @@ Overcook（オーバークック風・協力調理ミニゲーム）の導入・
 /overcook setsign start stage1
 ```
 
+```text title="ソロ看板を登録（ソロメニューの入口）"
+/overcook setsign solo
+```
+
 ```text title="視線先の看板の登録を解除"
 /overcook setsign delete
 ```
 
 !!! success "看板は複数設置できます"
-    参加・離脱・開始の各看板を複数設置できます（開始看板はステージごと）。`config.yml` の `signs` にリストで保存されます。
+    参加・離脱・開始・ソロの各看板を複数設置できます（開始看板はステージごと）。`config.yml` の `signs` にリストで保存されます。
 
 ## config.yml 設定項目
 
@@ -119,12 +130,15 @@ Overcook（オーバークック風・協力調理ミニゲーム）の導入・
 | `settings.rush-order-multiplier` | 2 | 急ぎ注文の得点倍率 |
 | `settings.gate-closed-block` | IRON_BARS | 開閉ブロックが「閉」のときに置くブロック |
 | `settings.combo-max` | 3 | コンボ倍率の上限（連続提供2回ごとに+1） |
+| `settings.order-scale-max` | 1.5 | 参加人数が基準人数より少ないとき、注文間隔を最大何倍まで伸ばすか（1.0＝伸ばさない。ソロモードは補正なし） |
+| `settings.empty-order-seconds` | 5 | 注文が0件になったら次の注文をこの秒数以内に出す（0＝補正なし。ソロモードにも効く） |
 | `settings.order-warning-seconds` | 10 | 注文の残り秒数がこれ以下で赤表示 |
 | `settings.expire-penalty` | 20 | 注文期限切れの減点 |
 | `settings.wrong-serve-penalty` | 10 | 誤納品（注文にない料理）の減点 |
 | `settings.time-bonus-max` | 50 | 期限に対する残り時間ボーナスの最大値 |
 | `settings.countdown-seconds` | 3 | 開始カウントダウン |
 | `settings.result-seconds` | 5 | 終了後の結果表示時間 |
+| `settings.wash-clicks` | 4 | 汚れ皿を流しで洗うのに必要な右クリック回数（汚れ皿ONステージ） |
 
 ### ステージ別設定（`stages.<id>`）
 
@@ -141,6 +155,10 @@ Overcook（オーバークック風・協力調理ミニゲーム）の導入・
 | `target-scores` | `[500, 1000, 1500]` | 星1／星2／星3 の目標スコア |
 | `menu` | 料理ID→重み | このステージで出る料理と出現重み（例：`{ salad: 3, steak: 3, grilled_fish: 2, steak_set: 1 }`） |
 | `gimmicks` | 下記マップ | ステージのギミック設定（火事・開閉ブロック・提供口移動・ネズミ・急ぎ注文） |
+| `solo` | false | ソロ用ステージにするか（`/overcook setsolo` で切り替え） |
+| `cpu-spawn` | － | CPU アシスタントの出現地点（`/overcook setcpuspawn`） |
+| `dirty-plates` | 0 | 汚れ皿ギミック：提供から返却口に戻るまでの秒数（0＝OFF） |
+| `plate-stock` | 4 | 汚れ皿ON時の皿の枚数 |
 
 #### ステージギミック（`stages.<id>.gimmicks`）
 
@@ -167,21 +185,75 @@ Overcook（オーバークック風・協力調理ミニゲーム）の導入・
 
 既定では食材12種（`beef`/`lettuce`/`tomato`/`fish`/`bread`/`apple`/`rice`/`egg`/`basil`/`potato`/`chicken`/`carrot`）、料理12種（サラダ／ステーキ／焼き魚／ステーキ定食／ハンバーガー／フィッシュサラダ／フルーツ盛り／フライドポテト／唐揚げ／野菜スープ／ミックスグリル／ガパオライス）が定義されています。**加熱法は 焼く（コンロ）／煮る（鍋）／揚げる（フライヤー）／炊く（炊飯器）** の4種で、食材の `can-*` フラグで対応法が決まります。
 
+## ソロモード（1人用）
+
+1人で遊べるソロモードがあります。遊び方は [プレイヤー向けページ](player.md#ソロモード1人用) を見てください。入口は **ソロ看板** と `/overcook solo`。難易度を選んで挑戦し、**CPU アシスタント**（皿洗い・運搬をする NPC）が手伝ってくれます。
+
+- ソロ用ステージは `/overcook setsolo <ステージ> true` で指定します。通常のパーティ用ステージとは別に、1人でも回せるよう **ステーションを近く** に置くのがコツです（離れすぎると `status` で警告が出ます）。
+- CPU の出現地点は `/overcook setcpuspawn <ステージ>` で設定します（未設定ならゲームスポーンから出ます）。CPU が完成皿を運ぶ **受け渡し台（`handoff`）** を登録しておくと運搬ジョブが働きます。
+- 難易度は `config.yml` の `solo.difficulties.<id>` で定義し、ソロメニューに **書いた順** で並びます（ID に `.` は使えません。一度 config に入った難易度は自動補完されず、消した難易度は復活しません）。
+- ソロの新記録は `solo.broadcast-record` が true のときサーバー全体に告知します。記録は `solo-records.yml` に保存されます。
+
+```text title="ソロ用ステージにする／外す"
+/overcook setsolo stage1 true
+/overcook setsolo stage1 false
+```
+
+```text title="CPU アシスタントの出現地点を設定"
+/overcook setcpuspawn stage1
+```
+
+### ソロ設定（`solo`）
+
+| キー | 既定値 | 説明 |
+|---|---|---|
+| `solo.menu-delay` | 2 | ソロ終了でロビーに戻ってからソロメニューを開くまでの秒数 |
+| `solo.broadcast-record` | true | ソロの新記録をサーバー全体に告知する |
+| `solo.warn-station-distance` | 8 | ソロ用ステージでステーション同士がこれ以上離れていたら `status` で警告（ブロック） |
+| `solo.difficulties.<id>` | easy/normal/hard | 難易度の定義（下記） |
+
+難易度（`solo.difficulties.<id>`）の項目：`name`（表示名）／`icon`（メニューのアイコン）／`time-limit-seconds`／`order-interval-seconds`／`order-expire-seconds`／`max-orders`／`easy-seconds`／`gimmicks`（`off`＝全OFF／`fire-only`＝火事だけステージどおり／`stage`＝ステージどおり）／`cpu-count`（CPU の数）／`cpu-jobs`（`carry`＝運搬／`dishwash`＝皿洗い。CPU が複数なら1体ずつ分担）／`target-scores`（`[★1, ★2, ★3]`。空ならステージの目標 × `score-rate`）／`score-rate`。
+
+### CPU アシスタント（`cpu`）
+
+ソロモードで皿洗い・運搬だけをする NPC の挙動です。
+
+| キー | 既定値 | 説明 |
+|---|---|---|
+| `cpu.entity-type` | VILLAGER | 見た目のモブ（Mob のみ。不正なら VILLAGER） |
+| `cpu.move-speed` | 1.0 | 移動の速さ（1.0 ≒ 4ブロック/秒） |
+| `cpu.action-delay` | 10 | 1動作ごとの待ち（tick） |
+| `cpu.wash-interval` | 8 | 流しで1回洗う間隔（tick。4以上） |
+| `cpu.carry-before-burn` | 4 | 焦げるまでこの秒数を切ったら受け渡し台へ運ぶ |
+| `cpu.stuck-seconds` | 5 | 目的地に着けないとき、隣へテレポートするまでの秒数 |
+
+### 汚れ皿ギミック（`dirty-plates`）
+
+ステージの `dirty-plates` を1以上にすると、提供した皿が一定秒後に **返却口（`return`）** へ汚れ皿として戻り、**流し（`sink`）** で洗わないと再利用できなくなります。皿の枚数は `plate-stock`、洗うのに必要な右クリック回数は `settings.wash-clicks`（既定4）です。汚れ皿を使うステージには `return`／`sink` ステーションを登録してください。
+
 ## 管理コマンド
 
 | コマンド | 説明 |
 |---|---|
-| `/overcook tool` | 設定ツールを入手 |
-| `/overcook stage <create\|delete\|list> [名前]` | ステージの作成／削除／一覧 |
+| `/overcook wand` | 設定ツールを入手（右クリックで管理メニュー） |
+| `/overcook menu` | 管理メニューを開く（在籍中・試合中でも可） |
+| `/overcook createstage <名前>` | ステージを作成 |
+| `/overcook deletestage <ステージ> confirm` | ステージを削除（`confirm` 必須・元に戻せない） |
+| `/overcook stages` | ステージ一覧 |
 | `/overcook setlobby` / `setstartspawn` | ロビー／初期スポーンを設定 |
 | `/overcook setspawn <ステージ>` | ゲームスポーンを設定 |
 | `/overcook setfield <ステージ> <1\|2>` | フィールド範囲の角を設定 |
 | `/overcook setstation <ステージ> <種類\|delete> [食材ID]` | ステーションを登録／解除 |
-| `/overcook setsign <join\|leave\|start <ステージ>\|delete>` | 看板を設定／解除 |
+| `/overcook setsign <join\|leave\|start <ステージ>\|solo\|delete>` | 看板を設定／解除 |
+| `/overcook setsolo <ステージ> <true\|false>` | ソロ用ステージの切り替え |
+| `/overcook setcpuspawn <ステージ>` | CPU アシスタントの出現地点を設定 |
 | `/overcook stop` | ゲームを強制終了 |
-| `/overcook reload` | `recipes.yml` を再読み込み |
+| `/overcook reload` | `config.yml`／`recipes.yml` を再読み込み |
+| `/overcook lobbyfix <プレイヤー> [force]` | 持ち物の手動復元（`force` で退避データ破棄） |
+| `/overcook forceunlock <プレイヤー>` | 他ゲーム参加中フラグの強制解除（コンソール可） |
 | `/overcook status` | 設定状況・現在の状況を確認（全員可） |
 | `/overcook ranking <ステージ>` | ハイスコアを表示（全員可） |
+| `/overcook solo [難易度] [ステージ]` | ソロモード（省略でソロメニュー・全員可） |
 
 ## 権限ノード
 

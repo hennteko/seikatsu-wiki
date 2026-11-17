@@ -13,7 +13,8 @@
 | バージョン | 1.0.0 |
 | api-version | 26.1.2 |
 | 作者 | henry |
-| 依存プラグイン | なし（`softdepend`: floodgate / Geyser-Spigot＝統合版対応。会話は外部のDiscord Bot／運営が担当） |
+| 依存プラグイン | なし（`softdepend`: floodgate / Geyser-Spigot＝統合版対応） |
+| Discord 連携 | **内蔵 BOT**（`net.dv8tion:JDA:5.2.1` を起動時に Maven Central から自動DL。人狼RPG と同じ仕組み・連携共有可） |
 | 設定ファイル | `plugins/Yajinro/config.yml` |
 | 権限ノード | `yajinro.admin`（既定OP） |
 
@@ -142,12 +143,14 @@
 |---|---|---|
 | `buttons.required` | 5 | 別々のボタンを何個押すと報酬か |
 | `buttons.reset-pressed-after-reward` | false | trueで報酬後に同じボタンを再利用可 |
-| `special-items.enabled` | 11種すべて | 抽選対象（早い者勝ち・被りなし）。外したいものは行削除 |
+| `special-items.enabled` | 13種すべて | 抽選対象（早い者勝ち・被りなし）。外したいものは行削除 |
 | `special-items.tp-trident.uses` | 5 | 瞬間移動トライデントの使用回数 |
 | `special-items.hero-sword.speed-multiplier` | 1.5 | かけだし勇者の剣の移動速度倍率 |
 | `special-items.hero-sword.jump-bonus` | 0.5 | 同・跳躍力の加算 |
 | `special-items.rod.power` | 1.6 | 伝説のつりざおの上昇の強さ |
 | `special-items.rod.cooldown-ticks` | 40 | 同・連続使用の間隔 |
+| `special-items.lightning.count` | 5 | 雷トラップをボタン報酬で1回にもらえる個数（1〜64） |
+| `special-items.cobweb.count` | 3 | 蜘蛛の巣トラップを1回にもらえる個数（1〜64） |
 | `special-items.cobweb.radius` | 1 | 蜘蛛の巣トラップの半径（1=3×3） |
 | `special-items.cobweb.duration` | 6 | 同・消えるまでの秒数 |
 | `special-items.swap.notify-target` | true | 入れ替えられた側に通知するか |
@@ -158,8 +161,28 @@
 | `special-items.dictator-switch.reveal-target` | true | 独裁スイッチを押した人に、誰が消されたかを教えるか |
 | `special-items.speed-potion.seconds` | 30 | 千里馬の薬で速くなる秒数 |
 | `special-items.speed-potion.level` | 5 | 移動速度のレベル（5＝移動速度V） |
+| `special-items.barrier.seconds` | 5 | バリアアーマーの無敵の秒数 |
+| `special-items.barrier.uses` | 1 | 同・使用回数（使い切ると消える） |
+| `special-items.barrier.show-effect` | true | 無敵中に体のまわりに光の輪を出す |
+| `special-items.barrier.notify-attacker` | true | 防いだとき攻撃側に「バリアに弾かれた」と知らせる |
+| `special-items.smoke.count` | 2 | 煙幕をボタン報酬で1回にもらえる個数（1〜64） |
+| `special-items.smoke.radius` | 4 | 煙の半径（ブロック） |
+| `special-items.smoke.duration` | 10 | 煙が消えるまでの秒数 |
+| `special-items.smoke.density` | 40 | 煙の濃さ（0.2秒ごとのパーティクル数） |
+| `special-items.smoke.hide-players` | true | 煙の中の人を外の生存者から見えなくする |
+| `special-items.smoke.blind-inside` | false | trueで煙の中の人に盲目を付ける |
 
-`special-items.enabled` の初期値は `[SPREAD_CROSSBOW, TP_TRIDENT, HERO_SWORD, LEGEND_ROD, LIGHTNING_TRAP, COBWEB_TRAP, SWAP, CUSTOM_TELEPORTER, HIDE_BALL, DICTATOR_SWITCH, SPEED_POTION]` の11種です。
+`special-items.enabled` の初期値は `[SPREAD_CROSSBOW, TP_TRIDENT, HERO_SWORD, LEGEND_ROD, LIGHTNING_TRAP, COBWEB_TRAP, SWAP, CUSTOM_TELEPORTER, HIDE_BALL, DICTATOR_SWITCH, SPEED_POTION, BARRIER_ARMOR, SMOKE_BOMB]` の13種です。トラップ（雷・蜘蛛の巣・煙幕）は普通に捨てると1個設置（投げた人にしか見えない）、スニークしながら捨てると仕掛けずに他の人へ渡せます。
+
+### 妖狐（第三陣営・`fox`）
+
+村人陣営・人狼陣営のどちらかが全滅した瞬間に生きていれば単独勝利します（村人・人狼の勝利より優先）。既定では **10人以上** のとき配役に1人加わります（`role-distribution`）。占うと「妖狐」と出ます。
+
+| キー | 既定値 | 説明 |
+|---|---|---|
+| `fox.hits-to-kill` | 2 | 倒れるまでの被弾数（矢・クロスボウ・斧・雷トラップがそれぞれ1回に数える） |
+| `fox.wins-on-timeout` | true | 時間切れ（`time-limit`）の時点で妖狐が生きていれば妖狐の勝利にする |
+| `fox.charm-seconds` | 15 | クォーツ4個のクラフトで手に入る「狐の護り」を使ったときの無敵の秒数 |
 
 ### チャット・Discord・環境
 
@@ -167,9 +190,11 @@
 |---|---|---|
 | `chat.alive-mode` | DISTANCE | 生存者チャット（`DISTANCE`＝近くの生存者のみ／`ALL`／`OFF`） |
 | `chat.distance` | 15 | `DISTANCE` のときの到達範囲（ブロック） |
+| `chat.notify-no-listener` | true | `DISTANCE` で近くに生存者がいなかったとき本人のアクションバーで知らせる |
 | `chat.dead-isolate` | true | 死亡者チャットを死亡者・観戦者間のみにする |
+| `chat.free-after-end` | true | 結果発表中（終了〜ロビー復帰まで）は全員が自由にチャットできる |
 | `chat.wolf-chat` | true | `/yj w` 人狼・共犯者専用チャットの有効化 |
-| `discord.log-events` | true | 開始/死亡/終了をコンソールへ出力（Botのミュート連携用） |
+| `discord.log-events` | true | 開始/死亡/終了をコンソールへ出力（外部Bot連携用。内蔵BOTを使わなくても残せる） |
 | `keep-food` | true | 試合中は満腹度を減らさない |
 | `messages.prefix` | `[弓人狼]` | メッセージの接頭辞 |
 
@@ -210,40 +235,70 @@ Floodgate / Geyser-Spigot 経由の統合版プレイヤーに対応します。
 
 ### 配役（`role-distribution`）
 
-人数ごとの役職配分です。役職キーは `villager` / `seer`（占い師）/ `medium`（霊媒師）/ `knight`（騎士）/ `werewolf`（人狼）/ `accomplice`（共犯者）。config で人数ごとに自由に上書きできます。人数が表にない場合は最も近い下の行を使い、余りは村人になります。
+人数ごとの役職配分です。役職キーは `villager` / `seer`（占い師）/ `medium`（霊媒師）/ `knight`（騎士）/ `werewolf`（人狼）/ `accomplice`（共犯者）/ `fox`（妖狐。既定では10人以上で1人）。config で人数ごとに自由に上書きできます。人数が表にない場合は最も近い下の行を使い、余りは村人になります。
 
-| 人数 | 村人 | 占い師 | 霊媒師 | 騎士 | 人狼 | 共犯者 |
-|---|---|---|---|---|---|---|
-| 4（練習） | 2 | 1 | 0 | 0 | 1 | 0 |
-| 5 | 3 | 1 | 0 | 0 | 1 | 0 |
-| 6 | 2 | 1 | 1 | 0 | 1 | 1 |
-| 7 | 2 | 1 | 1 | 0 | 2 | 1 |
-| 8 | 2 | 1 | 1 | 1 | 2 | 1 |
-| 9 | 3 | 1 | 1 | 1 | 2 | 1 |
-| 10 | 4 | 1 | 1 | 1 | 2 | 1 |
-| 11 | 5 | 1 | 1 | 1 | 2 | 1 |
-| 12 | 6 | 1 | 1 | 1 | 2 | 1 |
-| 13 | 6 | 1 | 1 | 1 | 3 | 1 |
-| 14 | 7 | 1 | 1 | 1 | 3 | 1 |
-| 15 | 8 | 1 | 1 | 1 | 3 | 1 |
+| 人数 | 村人 | 占い師 | 霊媒師 | 騎士 | 人狼 | 共犯者 | 妖狐 |
+|---|---|---|---|---|---|---|---|
+| 4 | 2 | 1 | 0 | 0 | 1 | 0 | 0 |
+| 5 | 3 | 1 | 0 | 0 | 1 | 0 | 0 |
+| 6 | 2 | 1 | 1 | 0 | 1 | 1 | 0 |
+| 7 | 2 | 1 | 1 | 0 | 2 | 1 | 0 |
+| 8 | 2 | 1 | 1 | 1 | 2 | 1 | 0 |
+| 9 | 3 | 1 | 1 | 1 | 2 | 1 | 0 |
+| 10 | 3 | 1 | 1 | 1 | 2 | 1 | 1 |
+| 11 | 4 | 1 | 1 | 1 | 2 | 1 | 1 |
+| 12 | 5 | 1 | 1 | 1 | 2 | 1 | 1 |
+| 13 | 5 | 1 | 1 | 1 | 3 | 1 | 1 |
+| 14 | 6 | 1 | 1 | 1 | 3 | 1 | 1 |
+| 15 | 7 | 1 | 1 | 1 | 3 | 1 | 1 |
 
 !!! note "自動生成される領域（手動編集不要）"
     `default-spawn` / `lobby-spawn` / `stages`（フィールド・スポーン）/ `signs`（看板）はコマンドで自動生成・自動保存されます。手動編集は不要です。
 
 ## Discord 連携（会話・ミュート）
 
-会話は **Discord VC（全員1チャンネル）** で行い、死亡者はサーバーミュートする運用です。**ミュート操作は外部のDiscord Bot または運営が手動で行い、プラグインは音声・ミュートを一切制御しません**。
+会話は **Discord VC（全員1チャンネル）** で行い、**プラグイン内蔵の BOT が倒れたプレイヤーを自動でサーバーミュート** します（人狼RPG と同じ仕組み）。BOT ライブラリ（JDA）は起動時に Maven Central から自動ダウンロードされます。
 
-プラグインは連携用に、`discord.log-events: true` のとき次の定型ログをコンソールへ出力します。外部Botがログ監視やRCONで「死亡者をミュート／終了時に全解除」を自動化できます。
+### BOT のセットアップ
 
-```text title="コンソール出力される定型ログ"
-[Yajinro] START <ステージ> <人数>
-[Yajinro] DEAD <名前>
-[Yajinro] END <勝者陣営>
+1. Discord Developer Portal で BOT を作成し、トークンを取得。必要な権限は **チャンネルを表示・メッセージを送る・メンバーをミュート**。
+2. `config.yml` の `discord.enabled: true`、`discord.bot-token`、`discord.guild-id` を設定し、**サーバーを再起動**（トークン変更は再起動で反映）。
+3. `/yj setlinkchannel <テキストチャンネルID>` で連携メッセージの投稿先を設定。
+4. `/yj setvc add <ボイスチャンネルID>` でミュート対象の VC を登録（複数可）。
+5. プレイヤーは `/yj link` で連携コードを発行し、Discord の連携メッセージから入力して紐付けます。
+
+| キー | 既定値 | 説明 |
+|---|---|---|
+| `discord.enabled` | false | trueで内蔵BOTを起動（トークン設定後に再起動） |
+| `discord.bot-token` | "" | Bot トークン（絶対に公開しない） |
+| `discord.guild-id` | "" | Discord サーバーのID |
+| `discord.link-channel-id` | "" | 連携メッセージを投稿するテキストチャンネルID（`/yj setlinkchannel`） |
+| `discord.voice-channels` | [] | ミュート対象の VC のID（`/yj setvc add`。複数可） |
+| `discord.mute-dead` | true | 倒れたプレイヤーをサーバーミュート（結果発表の開始で解除） |
+| `discord.share-wajinro-links` | true | 人狼RPG で連携済みの人はそのまま使う（人狼RPG の `links.yml` を読むだけ） |
+| `discord.log-events` | true | START/DEAD/END をコンソールへ出力（外部Bot連携用にも使える） |
+
+```text title="連携メッセージの投稿先を設定"
+/yj setlinkchannel <テキストチャンネルID>
 ```
 
-!!! note "プラグインが持たないもの"
-    MinecraftアカウントとDiscordアカウントの紐付けや、VC・ミュートの制御はプラグインの範囲外です。Bot側の実装が必要です。手動運用の場合も、死亡時の全体通知（「<名前> が倒れた」）は必ず表示されるので、運営が見てミュートできます。
+```text title="ミュート対象の VC を登録／削除／一覧"
+/yj setvc add <ボイスチャンネルID>
+/yj setvc remove <ボイスチャンネルID>
+/yj setvc list
+```
+
+```text title="Discord に連携案内を投稿（ロビー参加者の名前ボタン／code でコード入力式）"
+/yj linkpost
+/yj linkpost code
+```
+
+```text title="登録VCの全員のサーバーミュートを解除（復旧用）"
+/yj unmuteall
+```
+
+!!! note "連携は任意・人狼RPGと共有"
+    `discord.share-wajinro-links: true` なら、人狼RPG で既に連携済みのプレイヤーは弓人狼で連携し直す必要はありません。連携や BOT を使わない運用も可能で、その場合は `discord.log-events` のコンソールログ（`[Yajinro] START/DEAD/END`）を外部Botや運営が利用して手動でミュートできます。
 
 ## 管理コマンド
 
@@ -263,7 +318,12 @@ Floodgate / Geyser-Spigot 経由の統合版プレイヤーに対応します。
 | `/yj lobbyfix <プレイヤー> [force]` | ロビー退避データを手動で復旧する |
 | `/yj stop` | ゲームを強制終了（全員復元してロビーへ） |
 | `/yj reset` | 緊急リセット（トラップ・蜘蛛の巣・矢・スコアボードを完全消去） |
-| `/yj reload` | config を再読み込み |
+| `/yj reload` | config を再読み込み（Discord の bot-token 変更は再起動で反映） |
+| `/yj setlinkchannel <ID>` | Discord 連携メッセージの投稿先チャンネルを設定 |
+| `/yj setvc <add\|remove\|list> [ID]` | ミュート対象の VC を登録／削除／一覧 |
+| `/yj linkpost [code]` | Discord に連携案内を投稿（`code` でコード入力式） |
+| `/yj unlink <プレイヤー>` | 指定プレイヤーの Discord 連携を解除 |
+| `/yj unmuteall` | 登録VCの全員のサーバーミュートを解除（復旧用） |
 | `/yj status` | 設定状況・現在の状況を確認（全員可） |
 
 ## 権限ノード
@@ -273,7 +333,7 @@ Floodgate / Geyser-Spigot 経由の統合版プレイヤーに対応します。
 | `yajinro.admin` | OP | セットアップ・看板設置・強制停止・強制離脱・lobbyfix など管理系すべて |
 
 !!! info "権限不要で全員が使えるコマンド"
-    `/yj join`・`/yj leave`（自分）・`/yj start <ステージ>`・`/yj status`・`/yj role`・`/yj w`・役職コマンド（`/yj divine`・`/yj seance`・`/yj guard`）は権限チェックがなく、全プレイヤーが使えます（役職コマンドは該当役職の生存者のみ有効）。`/yj start` は看板クリックと同じく誰でも開始できます。`/yj leave <プレイヤー>` の他人指定だけは `yajinro.admin` が必要です。
+    `/yj join`・`/yj leave`（自分）・`/yj start <ステージ>`・`/yj status`・`/yj role`・`/yj w`・`/yj link`・`/yj unlink`（自分）・役職コマンド（`/yj divine`・`/yj seance`・`/yj guard`）は権限チェックがなく、全プレイヤーが使えます（役職コマンドは該当役職の生存者のみ有効）。`/yj start` は看板クリックと同じく誰でも開始できます。`/yj leave <プレイヤー>` の他人指定、`/yj unlink <プレイヤー>` の他人指定、Discord 設定系（`setlinkchannel`・`setvc`・`linkpost`・`unmuteall`）は `yajinro.admin` が必要です。
 
 ## トラブルシューティング
 

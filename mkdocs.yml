@@ -106,6 +106,10 @@ nav:
           - minigames/siegewar/index.md
           - 👤 プレイヤー向け: minigames/siegewar/player.md
           - 🛠️ OP・運営向け: minigames/siegewar/op.md
+      - スライムサッカー（Soccer）:
+          - minigames/soccer/index.md
+          - 👤 プレイヤー向け: minigames/soccer/player.md
+          - 🛠️ OP・運営向け: minigames/soccer/op.md
   - 02 個人戦・バトロワ:
       - 1vs1:
           - minigames/1vs1/index.md
@@ -143,6 +147,10 @@ nav:
           - minigames/pillarpvp/index.md
           - 👤 プレイヤー向け: minigames/pillarpvp/player.md
           - 🛠️ OP・運営向け: minigames/pillarpvp/op.md
+      - GrappleShot（フックショット対戦）:
+          - minigames/grappleshot/index.md
+          - 👤 プレイヤー向け: minigames/grappleshot/player.md
+          - 🛠️ OP・運営向け: minigames/grappleshot/op.md
   - 03 鬼ごっこ・逃走:
       - Yukioni（雪鬼）:
           - minigames/yukioni/index.md
@@ -189,6 +197,10 @@ nav:
           - minigames/impostor/index.md
           - 👤 プレイヤー向け: minigames/impostor/player.md
           - 🛠️ OP・運営向け: minigames/impostor/op.md
+      - みどろんぱ（Midori）:
+          - minigames/midori/index.md
+          - 👤 プレイヤー向け: minigames/midori/player.md
+          - 🛠️ OP・運営向け: minigames/midori/op.md
   - 05 協力プレイ:
       - Overcook（オーバークック風）:
           - minigames/overcook/index.md
@@ -210,6 +222,22 @@ nav:
           - minigames/torijin/index.md
           - 👤 プレイヤー向け: minigames/torijin/player.md
           - 🛠️ OP・運営向け: minigames/torijin/op.md
+      - RogueDepths（ターン制ダンジョン）:
+          - minigames/roguedepths/index.md
+          - 👤 プレイヤー向け: minigames/roguedepths/player.md
+          - 🛠️ OP・運営向け: minigames/roguedepths/op.md
+      - DanmakuRaid（協力弾幕シューティング）:
+          - minigames/danmakuraid/index.md
+          - 👤 プレイヤー向け: minigames/danmakuraid/player.md
+          - 🛠️ OP・運営向け: minigames/danmakuraid/op.md
+      - RogueWave（ウェーブ制ローグライク）:
+          - minigames/roguewave/index.md
+          - 👤 プレイヤー向け: minigames/roguewave/player.md
+          - 🛠️ OP・運営向け: minigames/roguewave/op.md
+      - HayHunt（干し草の針さがし）:
+          - minigames/hayhunt/index.md
+          - 👤 プレイヤー向け: minigames/hayhunt/player.md
+          - 🛠️ OP・運営向け: minigames/hayhunt/op.md
   - 06 レース・タイムアタック:
       - AsureTimer:
           - race/asuretimer/index.md
@@ -292,6 +320,14 @@ nav:
           - minigames/uno/index.md
           - 👤 プレイヤー向け: minigames/uno/player.md
           - 🛠️ OP・運営向け: minigames/uno/op.md
+      - TrapRun（ワナ置きアスレ）:
+          - minigames/traprun/index.md
+          - 👤 プレイヤー向け: minigames/traprun/player.md
+          - 🛠️ OP・運営向け: minigames/traprun/op.md
+      - NazoQuest（謎解き館）:
+          - minigames/nazoquest/index.md
+          - 👤 プレイヤー向け: minigames/nazoquest/player.md
+          - 🛠️ OP・運営向け: minigames/nazoquest/op.md
   - 10 カジノ・ギャンブル:
       - ポーカー:
           - casino/poker/index.md
@@ -388,6 +424,15 @@ nav:
           - utility/nickname/index.md
           - 👤 プレイヤー向け: utility/nickname/player.md
           - 🛠️ OP・運営向け: utility/nickname/op.md
+  - MMO（まったりMMO）:
+      - mmo/index.md
+      - 職業・スキル: mmo/jobs.md
+      - 戦闘・ダンジョン: mmo/combat.md
+      - 装備・アイテム: mmo/equipment.md
+      - 生産・採集: mmo/gathering.md
+      - ショップ・経済: mmo/economy.md
+      - クエスト: mmo/quests.md
+      - 🛠️ OP・運営向け: mmo/op.md
   - サーバー管理・外部プラグイン:
       - LuckPerms（権限管理）: utility/luckperms.md
       - Multiverse-Core: utility/multiverse-core.md

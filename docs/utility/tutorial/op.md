@@ -211,6 +211,7 @@ discord:
 | `/tutorial admin reset <プレイヤー> [all]` | チュートリアルを未開始に戻す（`all` でミッションも） |
 | `/tutorial admin info <プレイヤー>` | 進み具合・遊んだゲーム・未払い・Discord 連携を表示 |
 | `/tutorial admin tracking` | 今ミニゲームに参加中で計測している人とゲームID |
+| `/tutorial admin links [online] [ページ]` | Discord と連携済みのメンバー一覧（名前順。オンラインは ●、名前・Discord ID・VC 報酬の最終日／今日の回数）。`online` でオンラインの人だけ。ゲーム内は10人ずつ、コンソールは全員。Java 版は Discord ID をクリックでコピー（統合版はクリック不可・ID は表示される） |
 | `/tutorial admin postlink [チャンネルID]` | Discord に「連携する」パネルを投稿 |
 | `/tutorial admin importlinks [パス]` | 人狼RPG の連携（既定 `plugins/WaJinro/links.yml`）を取り込む（連携報酬あり） |
 | `/tutorial admin reload` | config を再読み込み（Bot も再接続） |

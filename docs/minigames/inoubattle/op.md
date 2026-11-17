@@ -165,6 +165,12 @@
 | `ability-settings.stealth.sneak-seconds` | 5 | 隠密：しゃがみ続けて透明化するまでの秒数 |
 | `ability-settings.stealth.duration-seconds` | 8 | 隠密：透明が続く秒数（撃つ・攻撃を受けるとその前でも解ける） |
 | `ability-settings.stealth.cooldown-seconds` | 20 | 隠密：透明が解けてから再使用できるまでの秒数 |
+| `ability-settings.detect.sneak-seconds` / `duration-seconds` / `cooldown-seconds` | 2 / 10 / 20 | 探知：しゃがみ秒数・探知が続く秒数・終わってからのクールダウン |
+| `ability-settings.detect.range` / `list-count` | 100 / 4 | 探知：範囲(m)・画面下に出す人数（近い順） |
+| `ability-settings.detect.glow` | true | 探知：範囲内の敵を本人の画面だけで光らせる（統合版の本人には見えない） |
+| `ability-settings.appraise.range` | 60 | 鑑定：鑑定できる距離(m)（壁越しは不可） |
+| `ability-settings.appraise.weak-after-seconds` / `weak-seconds` | 0.5 / 8 | 鑑定：弱点を見抜くまで見続ける秒数・弱点が続く秒数 |
+| `ability-settings.appraise.weak-bonus-hearts` | 0.5 | 鑑定：弱点の敵に当てたときに増えるダメージ（ハート数） |
 | `ability-settings.track.sneak-seconds` | 5 | 追跡：しゃがみ続けて一番近い敵を追跡するまでの秒数 |
 | `ability-settings.track.sneak-range` | 100 | 追跡：しゃがみで探す範囲（m） |
 | `ability-settings.track.sneak-cooldown-seconds` | 30 | 追跡：しゃがみで選んだあとのクールダウン（秒） |
