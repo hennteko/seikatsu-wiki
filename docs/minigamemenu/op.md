@@ -43,6 +43,7 @@ MiniGameMenu の導入・`/mgmenu` コマンド・**GUI編集モード（`/mgmen
 | `/mgmenu give [プレイヤー]` | `mgmenu.admin`（既定OP） | メニューアイテムを配布。引数なしは自分に配布 |
 | `/mgmenu reload` | `mgmenu.admin`（既定OP） | config.yml を再読み込み |
 | `/mgmenu edit` | `mgmenu.admin`（既定OP） | **GUI編集モード**を開く（ゲームの追加・並び替え・編集。プレイヤー専用） |
+| `/mgmenu admin` | `mgmenu.admin`（既定OP） | **管理メニュー**を開く（ゲーム一覧・共通設定・設定値。各ゲームの管理メニューの最下段「MiniGameMenu へ」からも開ける） |
 | `/mgmenu help` | なし | 使い方を表示（未知のサブコマンドも help を表示） |
 
 !!! note "引数なし = open"
@@ -88,6 +89,32 @@ config.yml を直接いじらなくても、**ゲーム内のGUIからメニュ�
 
 !!! tip "編集モードとconfigは併用できます"
     編集モードは並び替え・追加・名前／アイコン／参加コマンドの変更に対応します。**離脱・開始コマンドや便利ボタン（extras）・GUIの見た目**などの細かい設定は `config.yml` を直接編集し、`/mgmenu reload` で反映してください。編集モードでの変更も config.yml に自動保存されるので、両方を併用できます。
+
+## 管理メニュー（`/mgmenu admin`）
+
+全ミニゲームの管理メニューの入口です。下の段のタブで3つの画面を切り替えます。
+
+| タブ | 内容 |
+|---|---|
+| ゲーム一覧 | games.yml のゲーム（同じコマンドは1つにまとめる）＋ `admin-extra-menus` のボタン。押すとそのゲームの管理メニューが開く。統一済みの管理メニューは光る |
+| 共通設定 | 全ゲーム共通の初期スポーン（立ち位置に設定）とロビーの持ち物・ロビー保護・統合版・名前表示・告知文などの共通項目 |
+| 設定値 | MiniGameMenu の config.yml の項目（＋／−・切り替え・チャット入力） |
+
+- **カジノ共通・カジノ：銀行** は games.yml に参加ボタンが無いため、`admin-extra-menus` でゲーム一覧に入れています（ポーカーの前。押すと `/casino menu`・`/emerald menu`）。
+- カジノの各ゲーム（ポーカー・ブラックジャックなど）はカジノ側で統一済みの管理メニューを持つため、`admin-own-menu-commands` に書いて「ゲーム側の管理メニュー（統一済み）」として光らせています。
+
+```yaml title="config.yml（管理メニューのゲーム一覧）"
+# games.yml に参加ボタンが無い管理メニューを足す（押すと /〈command〉 menu。before のコマンドのボタンの前に入る。無ければ最後）
+admin-extra-menus:
+  - { command: casino, name: "&eカジノ共通", icon: NETHER_STAR, before: poker }
+  - { command: emerald, name: "&aカジノ：銀行", icon: EMERALD, before: poker }
+
+# ゲーム側で統一済みの管理メニューを持つコマンド（光らせる）
+admin-own-menu-commands: [casino, emerald, poker, blackjack, tintiro, roulette, yacht, horseracing, emhorse, slot, kuzi, quiz]
+```
+
+!!! note "config の自動更新（2.4.0〜2.4.1）"
+    2.4.0 で `admin-extra-menus`・`admin-own-menu-commands` を追加（起動時に既存の config.yml へ自動で追記）。2.4.1（config-version 9）で、既にある `admin-extra-menus` にカジノ：銀行を自動で足します。更新前の内容は `config.yml.bak` に残ります。
 
 ## config.yml
 
