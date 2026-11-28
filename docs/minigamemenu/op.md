@@ -113,6 +113,9 @@ admin-extra-menus:
 admin-own-menu-commands: [casino, emerald, poker, blackjack, tintiro, roulette, yacht, horseracing, emhorse, slot, kuzi, quiz]
 ```
 
+!!! note "共通設定は全ゲームで優先されます（2.4.2・2026-11-28）"
+    各ゲームは、ロビーの持ち物（預かる・ゲームモード・効果を消す・体力回復・経験値）・満腹度・ロビー保護・統合版（看板の蝋引き・空中タップ・観戦のしかた・名前の頭の文字）・名札・ほかのゲームに参加中のときの文・持ち物の退避に失敗したときの文を、**この管理メニューの「共通設定」の値で動きます**（各ゲームの config.yml の同じ項目は使われません）。そのため各ゲームの設定値ページからはこれらの項目を外しました。カジノ（CasinoPlugin）は MiniGameMenu の無いサーバーでも動くため、従来どおり自分の設定を使います。
+
 !!! note "config の自動更新（2.4.0〜2.4.1）"
     2.4.0 で `admin-extra-menus`・`admin-own-menu-commands` を追加（起動時に既存の config.yml へ自動で追記）。2.4.1（config-version 9）で、既にある `admin-extra-menus` にカジノ：銀行を自動で足します。更新前の内容は `config.yml.bak` に残ります。
 
