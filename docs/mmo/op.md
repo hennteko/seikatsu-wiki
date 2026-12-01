@@ -153,12 +153,13 @@ MMOツールの配布はOPが直接付与できます。
 - ボススポーンは `/mmobossspawn list` `/mmobossspawn tp <id>` で下見、`/boss spawn <id>` で手動出現。
 - NPCは `/npc list` `/npc remove <id>` `/npc respawn`。
 
-## パーティのドロップ分配（config.yml）
+## パーティの人数とドロップ分配（config.yml）
 
 パーティ中のドロップは地面に落とさず、分配ルールに従って **バッグ → インベントリ → メール** の順に直接渡します（どれも満杯のときだけ、本人しか拾えない形で足元に落ちます）。
 
 | キー | 既定 | 内容 |
 |---|---|---|
+| `party.max-size` | `4` | 1パーティの最大人数（ダンジョンの最大人数に揃えて4人） |
 | `party.loot.share-range` | `64` | 分配の対象になる「敵の近く」の距離（ブロック） |
 | `party.loot.dice-min-rarity` | `RARE` | ダイス制で自動ダイスにする最低レアリティ |
 | `party.loot.leader-min-rarity` | `UNCOMMON` | リーダー分配でリーダーが決める最低レアリティ |
