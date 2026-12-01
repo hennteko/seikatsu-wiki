@@ -105,18 +105,33 @@ MMOツールの配布はOPが直接付与できます。
 
 ## ダンジョンの設置
 
-ダンジョンは **16件**（Lv70「世界樹の奥殿」〜Lv120「世界喰らいの腑」）。入口スポーンは「現在地が登録される」方式です。
+ダンジョンは **16件**（Lv70「世界樹の奥殿」〜Lv120「世界喰らいの腑」）。プレイヤーは **ダンジョン案内人（`dungeon_guide`）** に話しかけ、ダンジョン選択画面（16件）から入場します。運営が決めるのは、入場後にTPする **スタート地点**（現在地が登録される方式）です。
 
-```text title="入口スポーンの登録（現在地）"
+```text title="案内人NPCの配置（入場の窓口）"
+/npc spawn dungeon_guide
+```
+
+```text title="スタート地点の登録（現在地）"
 /dungeon setspawn <id>
 ```
 
-```text title="確認と入場テスト"
-/dungeon spawninfo <id>
+```text title="スタート地点の確認（IDを省くと全件・未設定は ✖）"
+/dungeon spawninfo
+```
+
+```text title="入場テスト"
 /dungeon enter <id>
 ```
 
-手順は、登録場所に立つ → `/dungeon setspawn <id>` → `/dungeon spawninfo <id>` で確認 → `/dungeon enter <id>` でテスト。問題があれば再度 setspawn で上書きできます。一覧は `/dungeon list`、詳細は `/dungeon info <id>`。各ダンジョンには属性とクールダウン（4時間〜23時間）が設定されています。
+手順は、スタート地点に立つ → `/dungeon setspawn <id>` → `/dungeon spawninfo` で確認 → 案内人から入場してテスト。問題があれば再度 setspawn で上書きできます。
+
+- 権限：`setspawn` / `spawninfo` は `mmo.dungeon.admin`（default: op）。互換のため `mmo.admin` でも使えます。権限がない人にはヘルプ・タブ補完に出ません。
+- 日本語でも打てます（`/dungeon スタート設定 <id>`、`/dungeon スタート確認`）。
+
+!!! info "探索家・フィン（dungeon_npc）は撤去済み"
+    「追加ダンジョン（準備中）」と話すだけだった探索家・フィンは撤去しました。プラグイン更新後の起動時に、ワールドに残っているフィンと `npc_data.yml` の配置は自動で消えます。メインクエスト MAIN_5_7 の話す相手はダンジョン案内人に変わっています（定義パッチ `quest_fix_v2` で自動反映）。
+
+一覧は `/dungeon list`、詳細は `/dungeon info <id>`。各ダンジョンには属性とクールダウン（4時間〜23時間）が設定されています。
 
 ## フィールドスポーン / NPC配置
 
@@ -137,6 +152,27 @@ MMOツールの配布はOPが直接付与できます。
 - フィールドスポーンは `/fieldspawn list` `/fieldspawn info <id>` `/fieldspawn set <id> <key> <value>` `/fieldspawn reload` で管理。座標・最大数・半径・検知距離・リスポーン秒・有効フラグを持ちます。
 - ボススポーンは `/mmobossspawn list` `/mmobossspawn tp <id>` で下見、`/boss spawn <id>` で手動出現。
 - NPCは `/npc list` `/npc remove <id>` `/npc respawn`。
+
+## パーティのドロップ分配（config.yml）
+
+パーティ中のドロップは地面に落とさず、分配ルールに従って **バッグ → インベントリ → メール** の順に直接渡します（どれも満杯のときだけ、本人しか拾えない形で足元に落ちます）。
+
+| キー | 既定 | 内容 |
+|---|---|---|
+| `party.loot.share-range` | `64` | 分配の対象になる「敵の近く」の距離（ブロック） |
+| `party.loot.dice-min-rarity` | `RARE` | ダイス制で自動ダイスにする最低レアリティ |
+| `party.loot.leader-min-rarity` | `UNCOMMON` | リーダー分配でリーダーが決める最低レアリティ |
+| `party.loot.leader-timeout` | `60` | リーダー分配の待ち時間（秒）。過ぎるとリーダーが獲得 |
+
+これらの項目はプラグイン更新時に既存の `config.yml` へ自動で追加されます（既存の値は上書きしません）。
+
+## 定義ファイルのパッチ（01_定義）
+
+プラグイン更新で `01_定義/` のymlに足りない項目は、起動時に **定義パッチ** で自動追加されます。一度当てたパッチは `03_プレイヤー/definition_patches.yml` に記録され、二度と当たりません。
+
+- 既定（add）… サーバーに無いエントリだけを追加。運営の編集は残ります。
+- `mode: replace` … 同じIDのエントリを丸ごと置き換えます（クエストの修正など）。置き換えた内容はコンソールに出ます。
+- これまでのパッチ：`adventurer_magic_v1`（マナ弾の追加）、`quest_fix_v1`（MAIN_1_5・MAIN_5_5 の修正）、`quest_fix_v2`（MAIN_5_7 の話す相手をダンジョン案内人に）。
 
 ## イベント運営
 
