@@ -199,6 +199,38 @@ MMOツールの配布はOPが直接付与できます。
 - `mode: replace` … 同じIDのエントリを丸ごと置き換えます（クエストの修正など）。置き換えた内容はコンソールに出ます。
 - これまでのパッチ：`adventurer_magic_v1`（マナ弾の追加）、`quest_fix_v1`（MAIN_1_5・MAIN_5_5 の修正）、`quest_fix_v2`（MAIN_5_7 の話す相手をダンジョン案内人に）。
 
+## 錬金（クラフト）の設定
+
+クラフトはアトリエ風の **錬金** に作り直し中です（第1段階：カテゴリ枠・錬金釜・失敗なし＋大成功）。
+
+```text title="見ている大釜を公共の錬金釜にする（1見習い・2職人・3名匠・4伝説）"
+/craft cauldron add 2
+```
+
+```text title="錬金釜の登録を外す（見ている大釜）"
+/craft cauldron remove
+```
+
+```text title="公共の錬金釜の一覧"
+/craft cauldron list
+```
+
+- 権限は `mmo.craft.admin`（`mmo.admin` でも可）。公共の錬金釜は一般プレイヤーには壊せません（OPが壊すと登録も外れる）。
+- ギルドの錬金釜：ギルドアトリエの中に置いた大釜は、そのギルドのメンバー専用の錬金釜。ランクはアトリエのティアで決まる（`alchemy.guild-rank-by-tier`）。
+- 定義ファイル（`01_定義/`）：`alchemy_materials.yml`（素材のカテゴリ・属性・属性値）、`alchemy_recipes.yml`（レシピのカテゴリ枠：replace＝素材をカテゴリ枠に置き換え／add＝カテゴリ枠を追加）。**変更したらサーバーを再起動**（レシピへの反映は起動時）。
+- 公共の錬金釜の登録は `02_OP管理/alchemy_cauldrons.yml`。
+
+| config.yml のキー | 既定 | 内容 |
+|---|---|---|
+| `alchemy.no-fail` | `true` | クラフトの失敗をなくす |
+| `alchemy.great-success-chance` | `8.0` | 大成功の確率（%） |
+| `alchemy.great-success-level-bonus` | `0.1` | クラフトLv1ごとに足す大成功の確率（%） |
+| `alchemy.great-success-quality` | `1.2` | 大成功の品質の倍率 |
+| `alchemy.craft-command` | `allow` | `/craft`・メニュー本から開けるか（`cauldron-only` で錬金釜からだけ） |
+| `alchemy.command-rank` | `2` | 錬金釜を使わずに開いたときのランク |
+| `alchemy.quality-cap.*` | 300/500/750/999 | ランクごとの品質の上限（見習い・職人・名匠・伝説） |
+| `alchemy.guild-rank-by-tier` | `[2, 3, 4]` | アトリエのティア1・2・3…のときのギルドの釜のランク |
+
 ## イベント運営
 
 !!! example "ボス討伐イベントの流れ"
