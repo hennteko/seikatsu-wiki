@@ -86,7 +86,8 @@
 ```
 
 - 一覧 `/farming nodes`、削除 `/farming remove <ID>`、再読込 `/farming reload`。考古・採掘・伐採も `/archaeo` `/mining` `/logging` で同構文。
-- 権限は `mmo.farming.admin` / `mmo.archaeology.admin` / `mmo.mining.admin` / `mmo.logging.admin`（default: op）。
+- 権限は `mmo.farming.admin` / `mmo.archaeology.admin` / `mmo.mining.admin` / `mmo.logging.admin`（default: op）。伐採は互換のため `mmo.admin` でも使えます。
+- 採取（ハサミ）・発掘（シャベル）はノードを使いません。同じブロックの素材のうち、道具のティア・レベル・条件を満たす一番レアなものが採れます（yml の `node-only` は無視されます）。
 
 !!! warning "shared と exclusive の違い"
     - `shared`（既定）… プレイヤーごとに独立したクールダウン。取り合いにならない。**農園にはこちらを推奨**。
