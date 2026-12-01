@@ -29,6 +29,29 @@ CasinoPlugin の導入・共通設定・モジュール構成・権限・コマ�
 !!! warning "bank モジュールは必須"
     `bank` モジュールはエメラルドの口座機能（共通通貨）を提供し、他のすべてのゲームがこれに依存します。`modules.bank.enabled` は **通常 true 固定** で運用してください。false にすると他ゲームの賭け金処理が動きません。
 
+## 管理メニュー・管理ツール（2026-11-27〜）
+
+カジノの管理は、**モジュールごとの【〇〇】管理ツール（ブレイズロッド）** と、MiniGameMenu と同じ並びの **管理メニュー** で行います。管理ツールを **右クリック（統合版はタップ）** すると、そのモジュールの管理メニューが開きます。ツールの効果はこれだけで、捨てると消えます（`/〇〇 wand` で取り直し）。
+
+```text title="カジノ共通の管理ツールを受け取る"
+/casino wand
+```
+
+```text title="カジノ共通の管理メニューを開く"
+/casino menu
+```
+
+| 管理メニュー | 開き方 | 中身 |
+|---|---|---|
+| カジノ共通 | `/casino menu` | 各モジュールの管理ツールを受け取るボタン・イベントの開始／停止（種類ごと）・設定状況（`/casino event status`）・リロード・設定値（`config.yml`） |
+| 銀行 | `/emerald menu` | ATM 看板・所持金ランキング看板の登録・空のウォレット／通帳・口座一覧（[銀行のページ](../../economy/emeraldbank/op.md) 参照） |
+| 各ゲーム | `/blackjack menu`・`/poker menu` など | ロビー・フィールド・看板・地点。数値は設定値ページ（`modules/〇〇.yml`） |
+
+- 各モジュールの管理メニューの最下段左端から、カジノ共通の管理メニューへ戻れます。MiniGameMenu の管理メニュー（`/mgmenu admin`）の「ゲーム一覧」にもカジノ共通・銀行が並びます。
+- 看板は **看板を見ながら（5ブロック以内）** 管理メニューの看板ボタンを押して登録します（登録数が表示されます）。
+- 開始ボタンは置いていません（開始は開始看板で）。初期スポーンは MiniGameMenu の共通の初期スポーンを使います。
+- 各モジュール共通のサブコマンド：`/〇〇 wand`・`/〇〇 menu`・`/〇〇 lobbyfix <プレイヤー> [force]`（そのモジュールの管理権限が必要）。
+
 ## 含まれるモジュール一覧
 
 | モジュール ID | 内容 | 主なデータ／設定ファイル |
@@ -76,7 +99,7 @@ CasinoPlugin の導入・共通設定・モジュール構成・権限・コマ�
 
 | 権限 | 既定 | 用途 |
 |---|---|---|
-| `casino.admin` | OP | カジノ共通イベントの手動開始/停止・設定編集ツール（`/casino event start\|stop`・`/casino admin`）。イベント状況の確認（`/casino event status`）は全員可 |
+| `casino.admin` | OP | カジノ共通イベントの手動開始/停止・設定編集ツール（`/casino event start\|stop`・`/casino wand`・`/casino menu`）。イベント状況の確認（`/casino event status`）は全員可 |
 
 ### 銀行（bank）
 
@@ -178,7 +201,9 @@ CasinoPlugin の導入・共通設定・モジュール構成・権限・コマ�
 | コマンド | エイリアス | 説明 |
 |---|---|---|
 | `/casino event <status\|start <種別> [分]\|stop <種別>>` | ― | カジノイベントの確認（status は全員可）／開始・停止（`casino.admin`） |
-| `/casino admin <item\|open>` | ― | カジノ共通の設定編集ツール・GUI（`casino.admin`） |
+| `/casino wand` | ― | カジノ共通の管理ツールを受け取る（`casino.admin`。`/casino admin item` も同じ） |
+| `/casino menu` | ― | カジノ共通の管理メニューを開く（`casino.admin`。`/casino admin open` も同じ） |
+| `/casino reload` | ― | `config.yml` を読み直す（`casino.admin`） |
 
 ### 銀行（bank）
 

@@ -46,10 +46,34 @@ EmeraldBank の導入・config・権限・ランキング看板の設置・管�
 | 権限 | 既定 | 用途 |
 |---|---|---|
 | `emerald.list` | 全員（`true`） | `/eb list` での全プレイヤー残高一覧表示 |
-| `emerald.admin` | OP | 管理者用コマンド（`/eb blankbook`、`/eb blankwallet`、`/eb ranking create`）、ランキング看板の破壊 |
+| `emerald.admin` | OP | 管理者用コマンド（`/eb blankbook`、`/eb blankwallet`、`/eb ranking create`、`/eb wand`、`/eb menu`）、ランキング看板の破壊 |
 
 !!! note "`emerald.list` はデフォルト全員に開放"
     v2.0 以降、`emerald.list` は既定で全プレイヤーに付与されています。残高一覧を一般プレイヤーに見せたくない場合は、権限プラグイン側で `emerald.list` を `false` に設定してください。
+
+## 管理メニュー・管理ツール（2026-11-28〜）
+
+銀行にも管理メニューがあります。ATM 看板・ランキング看板は、看板に文字を手で書かなくても、管理メニューのボタンで作れます。
+
+```text title="銀行の管理ツール（ブレイズロッド）を受け取る"
+/emerald wand
+```
+
+```text title="銀行の管理メニューを開く"
+/emerald menu
+```
+
+| ボタン | 内容 |
+|---|---|
+| ウォレット発行看板・通帳発行看板・銀行を開く看板・残高表示看板 | 見ている看板（5ブロック以内）を ATM 看板（`wallet`・`book`・`gui`・`money`）にする |
+| 所持金ランキング看板 | 見ている看板をランキング看板にする（登録数を表示） |
+| 看板の登録を解除 | 見ている ATM 看板・ランキング看板を解除して文字を消す |
+| 空のウォレット／空の通帳を受け取る | `/emerald blankwallet`・`/emerald blankbook` と同じ |
+| 口座一覧をチャットに表示 | `/emerald list` と同じ |
+| 設定状況 | 口座数・ランキング看板の数 |
+| 設定値 | `config.yml` の項目 |
+
+管理ツールを右クリック（統合版はタップ）すると管理メニューが開きます。カジノ共通の管理メニュー（`/casino menu`）からも受け取れます。どちらも `emerald.admin` 権限が必要です。
 
 ## ランキング看板の設置手順
 
@@ -91,6 +115,9 @@ EmeraldBank の導入・config・権限・ランキング看板の設置・管�
 | `/eb blankbook` | `emerald.admin` | 所有者未設定の「空の通帳」を発行。取引プラグイン等での配布・販売用 |
 | `/eb blankwallet` | `emerald.admin` | 所有者未設定の「空のウォレット」を発行。取引プラグイン等での配布・販売用 |
 | `/eb ranking create` | `emerald.admin` | 照準先の看板をランキング看板に変換 |
+| `/eb wand` | `emerald.admin` | 銀行の管理ツールを受け取る |
+| `/eb menu` | `emerald.admin` | 銀行の管理メニューを開く |
+| `/eb lobbyfix <プレイヤー> [force]` | `emerald.admin` | 持ち物の手動復旧 |
 
 !!! note "空のアイテムの使い方"
     `/eb blankbook` / `/eb blankwallet` で発行した空アイテムは所有者が未設定です。取引プラグインなどでプレイヤーに配布し、受け取ったプレイヤーが **右クリックで所有者登録** すると、通常の通帳・ウォレットとして機能するようになります。

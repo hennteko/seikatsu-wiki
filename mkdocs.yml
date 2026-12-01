@@ -151,6 +151,10 @@ nav:
           - minigames/grappleshot/index.md
           - 👤 プレイヤー向け: minigames/grappleshot/player.md
           - 🛠️ OP・運営向け: minigames/grappleshot/op.md
+      - Infinitri（弓の対戦）:
+          - minigames/infinitri/index.md
+          - 👤 プレイヤー向け: minigames/infinitri/player.md
+          - 🛠️ OP・運営向け: minigames/infinitri/op.md
   - 03 鬼ごっこ・逃走:
       - Yukioni（雪鬼）:
           - minigames/yukioni/index.md
@@ -328,7 +332,23 @@ nav:
           - minigames/nazoquest/index.md
           - 👤 プレイヤー向け: minigames/nazoquest/player.md
           - 🛠️ OP・運営向け: minigames/nazoquest/op.md
+      - クッキー工房（CookieWorks）:
+          - minigames/cookieworks/index.md
+          - 👤 プレイヤー向け: minigames/cookieworks/player.md
+          - 🛠️ OP・運営向け: minigames/cookieworks/op.md
+      - ペアくずし（PairCrush）:
+          - minigames/paircrush/index.md
+          - 👤 プレイヤー向け: minigames/paircrush/player.md
+          - 🛠️ OP・運営向け: minigames/paircrush/op.md
   - 10 カジノ・ギャンブル:
+      - CasinoPlugin（カジノ共通）:
+          - casino/casino-plugin/index.md
+          - 👤 プレイヤー向け: casino/casino-plugin/player.md
+          - 🛠️ OP・運営向け: casino/casino-plugin/op.md
+      - 銀行（EmeraldBank）:
+          - economy/emeraldbank/index.md
+          - 👤 プレイヤー向け: economy/emeraldbank/player.md
+          - 🛠️ OP・運営向け: economy/emeraldbank/op.md
       - ポーカー:
           - casino/poker/index.md
           - 👤 プレイヤー向け: casino/poker/player.md
