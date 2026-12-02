@@ -435,6 +435,14 @@ nav:
           - transport/redstonemover/index.md
           - 👤 プレイヤー向け: transport/redstonemover/player.md
           - 🛠️ OP・運営向け: transport/redstonemover/op.md
+      - TravelTools（移動・テレポート統合）:
+          - transport/traveltools/index.md
+          - 👤 プレイヤー向け: transport/traveltools/player.md
+          - 🛠️ OP・運営向け: transport/traveltools/op.md
+      - CustomVehicles（車）:
+          - transport/customvehicles/index.md
+          - 👤 プレイヤー向け: transport/customvehicles/player.md
+          - 🛠️ OP・運営向け: transport/customvehicles/op.md
   - 14 案内:
       - Tutorial（チュートリアル）:
           - utility/tutorial/index.md
@@ -444,6 +452,10 @@ nav:
           - utility/nickname/index.md
           - 👤 プレイヤー向け: utility/nickname/player.md
           - 🛠️ OP・運営向け: utility/nickname/op.md
+      - SurvivalTutorial（サバイバルのルール案内）:
+          - utility/survivaltutorial/index.md
+          - 👤 プレイヤー向け: utility/survivaltutorial/player.md
+          - 🛠️ OP・運営向け: utility/survivaltutorial/op.md
   - MMO（まったりMMO）:
       - mmo/index.md
       - 職業・スキル: mmo/jobs.md
@@ -458,3 +470,10 @@ nav:
       - Multiverse-Core: utility/multiverse-core.md
       - Multiverse-Inventories: utility/multiverse-inventories.md
       - Multiverse-Portals: utility/multiverse-portals.md
+      - LWC（チェスト保護）:
+          - utility/lwc/index.md
+          - 👤 プレイヤー向け: utility/lwc/player.md
+          - 🛠️ OP・運営向け: utility/lwc/op.md
+      - MattariBackup（定時バックアップ）:
+          - utility/mattaribackup/index.md
+          - 🛠️ OP・運営向け: utility/mattaribackup/op.md
