@@ -13,7 +13,7 @@ PowerWash（協力洗浄ミニゲーム）の導入・セットアップ・confi
 |---|---|
 | プラグイン名 | PowerWash |
 | バージョン | 0.1.0 |
-| メインコマンド | `/pw`（エイリアス `/powerwash`） |
+| メインコマンド | `/powerwash`（エイリアス `/pw`） |
 | api-version | 1.21 |
 | 作者 | へんりー |
 | 設定ファイル | `plugins/PowerWash/config.yml` |
@@ -24,22 +24,22 @@ PowerWash（協力洗浄ミニゲーム）の導入・セットアップ・confi
 プレイループ用に、共通ロビーと参加・離脱・開始の看板を設定します。
 
 ```text title="共通ロビー地点を設定"
-/pw setlobby
+/powerwash setlobby
 ```
 
 ```text title="初期スポーン（離脱時の戻り先）を設定"
-/pw setstartspawn
+/powerwash setstartspawn
 ```
 
 ```text title="参加／離脱／ソロ／開始の看板を登録（看板を見て実行）"
-/pw setsign join
-/pw setsign leave
-/pw setsign solo
-/pw setsign start <識別子>
+/powerwash setsign join
+/powerwash setsign leave
+/powerwash setsign solo
+/powerwash setsign start <識別子>
 ```
 
 ```text title="視線先の看板の登録を解除"
-/pw setsign delete
+/powerwash setsign delete
 ```
 
 !!! success "看板は複数設置できます"
@@ -50,67 +50,67 @@ PowerWash（協力洗浄ミニゲーム）の導入・セットアップ・confi
 ステージは「領域を選択 → 作成 → スキャンでセル生成 → 汚れ設定」の流れで用意します。
 
 ```text title="領域選択斧を取得（左クリック=角1／右クリック=角2）"
-/pw wand
+/powerwash wand
 ```
 
 ```text title="ステージを作成（選択中の範囲があれば反映）"
-/pw create <識別子>
+/powerwash create <識別子>
 ```
 
 ```text title="フィールド範囲：ワンドの選択範囲をそのまま反映（角番号を省略）"
-/pw setfield <識別子>
+/powerwash setfield <識別子>
 ```
 
 ```text title="フィールド範囲：現在地を角1に設定"
-/pw setfield <識別子> 1
+/powerwash setfield <識別子> 1
 ```
 
 ```text title="フィールド範囲：現在地を角2に設定"
-/pw setfield <識別子> 2
+/powerwash setfield <識別子> 2
 ```
 
 ```text title="ステージ開始位置を現在地で設定"
-/pw setspawn <識別子>
+/powerwash setspawn <識別子>
 ```
 
 ```text title="汚れセルを自動生成（フィールド内の表面をセル化）"
-/pw scan <識別子>
+/powerwash scan <識別子>
 ```
 
 ```text title="選択範囲のセルの汚れ種類を上書き"
-/pw dirt <識別子> <種類>
+/powerwash dirt <識別子> <種類>
 ```
 
 ```text title="選択範囲の汚れセルを削除（面を省略すると全方向）"
-/pw removecells <識別子>
+/powerwash removecells <識別子>
 ```
 
 ```text title="選択範囲の汚れセルを面指定で削除（up/down/north/south/east/west）"
-/pw removecells <識別子> <面>
+/powerwash removecells <識別子> <面>
 ```
 
 ```text title="テスト用の高圧洗浄機を入手（未参加の管理者のみ・進行中でないステージで試用可）"
-/pw testwasher
+/powerwash testwasher
 ```
 
 ```text title="設定状況を確認（識別子省略で一覧）"
-/pw status [識別子]
+/powerwash status [識別子]
 ```
 
 ```text title="進行中のゲームを強制停止（識別子省略で進行中が1つなら自動選択・在籍は維持）"
-/pw stop [識別子]
+/powerwash stop [識別子]
 ```
 
 ```text title="設定を再読み込み"
-/pw reload
+/powerwash reload
 ```
 
 !!! note "セルとスキャン"
     `scan` は、フィールド範囲内の表面ブロックを **1面あたり `resolution^2` 個のセル** に分割して生成します。生成後は BlockDisplay で表示されます。1ステージあたりのセル数は `max-cells`（既定5000）で制限され、超過するスキャンは実行されず警告のみ表示されます。`resolution` を変更しても、既存のセルには遡及しません（再スキャンが必要）。
 
-## 汚れの種類（`/pw dirt` で指定）
+## 汚れの種類（`/powerwash dirt` で指定）
 
-`/pw scan` は元ブロックの種類から汚れ種類を自動割り当てします。`/pw dirt <識別子> <種類>` で選択範囲のセルを任意の種類に上書きできます。種類と落としにくさ（HP倍率）は `dirt-types.yml` で定義されています。
+`/powerwash scan` は元ブロックの種類から汚れ種類を自動割り当てします。`/powerwash dirt <識別子> <種類>` で選択範囲のセルを任意の種類に上書きできます。種類と落としにくさ（HP倍率）は `dirt-types.yml` で定義されています。
 
 | 種類（指定名） | 表示名 | HP倍率 | 必要洗浄力Lv | 自動割り当ての例 |
 |---|---|---|---|---|
@@ -124,14 +124,14 @@ PowerWash（協力洗浄ミニゲーム）の導入・セットアップ・confi
 
 ## ソロ（清掃タイムアタック）の運営
 
-ソロは1人用のタイムアタックモードです。プレイヤーはソロ看板や `/pw solo` で開始し、記録とランキングが `solo` 設定とステージごとの記録ファイルに残ります。
+ソロは1人用のタイムアタックモードです。プレイヤーはソロ看板や `/powerwash solo` で開始し、記録とランキングが `solo` 設定とステージごとの記録ファイルに残ります。
 
 ```text title="ソロ看板を登録（看板を見て実行）"
-/pw setsign solo
+/powerwash setsign solo
 ```
 
 ```text title="ソロ記録をリセット（プレイヤー省略でステージ全体）"
-/pw solo reset <ステージ> [プレイヤー]
+/powerwash solo reset <ステージ> [プレイヤー]
 ```
 
 !!! note "ソロの挙動"
@@ -146,17 +146,17 @@ PowerWash（協力洗浄ミニゲーム）の導入・セットアップ・confi
 | `resolution` | 2 | 1 / 2 / 4。1面あたりの分割数（`resolution^2`）。scan後の変更は既存セルに遡及しない |
 | `max-cells` | 5000 | 1ステージあたりのセル上限。超過するscanは実行せず警告 |
 | `skip-covered-faces` | true | scan時、葉・ガラス・カーペット・ハーフブロック等で完全に覆われた面（見えない／洗えない汚れ）のセルを作らない |
-| `lobby-spawn` | null | 共通ロビー地点（`/pw setlobby`） |
-| `default-spawn` | null | 初期スポーン（離脱時の戻り先。`/pw setstartspawn`） |
-| `sign` / `leave-sign` / `solo-sign` / `start-sign` | リスト | 参加／離脱／ソロ／開始看板の座標（`/pw setsign` で自動保存） |
+| `lobby-spawn` | null | 共通ロビー地点（`/powerwash setlobby`） |
+| `default-spawn` | null | 初期スポーン（離脱時の戻り先。`/powerwash setstartspawn`） |
+| `sign` / `leave-sign` / `solo-sign` / `start-sign` | リスト | 参加／離脱／ソロ／開始看板の座標（`/powerwash setsign` で自動保存） |
 | `session.time-options-minutes` | `[5,10,15,20,30]` | 時間選択GUIに出す分数の候補（「無制限」は別ボタンで常設） |
-| `session.max-minutes` | 180 | `/pw start <識別子> <分>` で指定できる分の上限（0＝上限なし） |
+| `session.max-minutes` | 180 | `/powerwash start <識別子> <分>` で指定できる分の上限（0＝上限なし） |
 | `solo.enabled` | true | ソロ（清掃タイムアタック）の有効／無効 |
 | `solo.menu-delay` | 3 | ソロ終了後にソロメニューを開き直すまでの秒数 |
 | `solo.countdown-seconds` | 3 | 開始前カウントダウンの秒数（計測はカウントダウン明けから） |
 | `solo.time-limit-minutes` | 30 | ソロの制限時間（分・0で無制限／時間切れは記録なし） |
 | `solo.broadcast` | new-top | 結果の全体通知: `none` / `new-top`（ステージ1位更新時）/ `all`（クリアのたび） |
-| `solo.ranking-size` | 10 | `/pw ranking` に表示する人数 |
+| `solo.ranking-size` | 10 | `/powerwash ranking` に表示する人数 |
 | `washer.material` | IRON_HOE | 高圧洗浄機のアイテム |
 | `washer.custom-model-data` | 1001 | 高圧洗浄機のカスタムモデルデータ |
 | `washer.base-power` | 1.0 | 洗浄の基本出力 |
@@ -173,23 +173,23 @@ PowerWash（協力洗浄ミニゲーム）の導入・セットアップ・confi
 
 | コマンド | 説明 |
 |---|---|
-| `/pw wand` | 領域選択斧を取得（ロビー待機中も受け取れる。試合中は不可で、試合開始時に回収・ロビーから抜けると手元に戻る） |
-| `/pw create <識別子>` | ステージを作成 |
-| `/pw setfield <識別子> <1\|2>` | フィールド範囲を設定 |
-| `/pw setspawn <識別子>` | 開始位置を設定 |
-| `/pw scan <識別子>` | 汚れセルを自動生成 |
-| `/pw dirt <識別子> <種類>` | 選択範囲の汚れ種類を上書き |
-| `/pw removecells <識別子> [面]` | 選択範囲の汚れセルを削除（面: up/down/north/south/east/west／進行中は不可） |
-| `/pw setlobby` / `setstartspawn` | 共通ロビー／初期スポーンを設定 |
-| `/pw setsign <join\|leave\|solo\|start <識別子>\|delete>` | 看板を設定／解除 |
-| `/pw stop [識別子]` | 進行中のゲーム（通常・ソロ）を強制停止（在籍は維持） |
-| `/pw solo reset <ステージ> [プレイヤー]` | ソロ記録をリセット |
-| `/pw testwasher` | テスト用の高圧洗浄機を入手 |
-| `/pw status [識別子]` | 設定・洗浄状況を確認（全員可） |
-| `/pw reload` | 設定を再読み込み |
-| `/pw forceunlock <プレイヤー> [confirm]` | 参加中フラグの強制解除・退避データの復元（コンソール可） |
+| `/powerwash wand` | 領域選択斧を取得（ロビー待機中も受け取れる。試合中は不可で、試合開始時に回収・ロビーから抜けると手元に戻る） |
+| `/powerwash create <識別子>` | ステージを作成 |
+| `/powerwash setfield <識別子> <1\|2>` | フィールド範囲を設定 |
+| `/powerwash setspawn <識別子>` | 開始位置を設定 |
+| `/powerwash scan <識別子>` | 汚れセルを自動生成 |
+| `/powerwash dirt <識別子> <種類>` | 選択範囲の汚れ種類を上書き |
+| `/powerwash removecells <識別子> [面]` | 選択範囲の汚れセルを削除（面: up/down/north/south/east/west／進行中は不可） |
+| `/powerwash setlobby` / `setstartspawn` | 共通ロビー／初期スポーンを設定 |
+| `/powerwash setsign <join\|leave\|solo\|start <識別子>\|delete>` | 看板を設定／解除 |
+| `/powerwash stop [識別子]` | 進行中のゲーム（通常・ソロ）を強制停止（在籍は維持） |
+| `/powerwash solo reset <ステージ> [プレイヤー]` | ソロ記録をリセット |
+| `/powerwash testwasher` | テスト用の高圧洗浄機を入手 |
+| `/powerwash status [識別子]` | 設定・洗浄状況を確認（全員可） |
+| `/powerwash reload` | 設定を再読み込み |
+| `/powerwash forceunlock <プレイヤー> [confirm]` | 参加中フラグの強制解除・退避データの復元（コンソール可） |
 
-プレイヤー用（全員可）は `/pw join`・`/pw leave`・`/pw start <識別子> [分]`・`/pw solo [ステージ\|retire]`・`/pw ranking [ステージ]`・`/pw status`・`/pw help` です。
+プレイヤー用（全員可）は `/powerwash join`・`/powerwash leave`・`/powerwash start <識別子> [分]`・`/powerwash solo [ステージ\|retire]`・`/powerwash ranking [ステージ]`・`/powerwash status`・`/powerwash help` です。
 
 ## 権限ノード
 
@@ -197,7 +197,7 @@ PowerWash（協力洗浄ミニゲーム）の導入・セットアップ・confi
 |---|---|---|
 | `powerwash.admin` | OP | セットアップ・運営系（wand/create/setfield/setspawn/scan/dirt/removecells/setlobby/setstartspawn/setsign/stop/`solo reset`/reload/testwasher/forceunlock） |
 
-`/pw join`・`/pw leave`・`/pw start`・`/pw solo`・`/pw ranking`・`/pw status`・`/pw help` は権限不要で全員が使えます。
+`/powerwash join`・`/powerwash leave`・`/powerwash start`・`/powerwash solo`・`/powerwash ranking`・`/powerwash status`・`/powerwash help` は権限不要で全員が使えます。
 
 ---
 

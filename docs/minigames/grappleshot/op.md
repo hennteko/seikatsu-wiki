@@ -10,7 +10,7 @@ GrappleShot の導入・ロビー／各モードのスポーン・アイテム�
 |---|---|
 | プラグイン名 | GrappleShot |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/grapple`（短縮 `/gs`） |
+| メインコマンド | `/grapple` |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/GrappleShot/config.yml`・`items.yml`・`messages.yml`（地点・看板は `arena.yml`） |

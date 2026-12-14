@@ -11,7 +11,7 @@ CustomRailway の導入・`config.yml`・権限・管理コマンド・トラブ
 | プラグイン名 | CustomRailway |
 | バージョン | `${project.version}`（plugin.yml はプロパティ参照。ビルド成果物に依存） |
 | api-version | 26.1.2 |
-| メインコマンド | `/railway`（`/rail`・`/rw`） |
+| メインコマンド | `/railway`（`/rail`） |
 | 依存プラグイン | なし（plugin.yml に `depend`/`softdepend` の記載なし） |
 | 設定ファイル | `plugins/CustomRailway/config.yml` |
 | 駅データ | `plugins/CustomRailway/stations.yml`（自動生成・自動更新） |

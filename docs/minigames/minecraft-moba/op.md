@@ -11,7 +11,7 @@ MinecraftMOBA の導入・マップ設定・config・権限・管理コマンド
 | プラグイン名 | MinecraftMOBA |
 | バージョン | 1.2.2 |
 | api-version | 26.1.2 |
-| メインコマンド | `/moba`（エイリアス `/mb`）、`/shop` |
+| メインコマンド | `/moba` |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/MinecraftMOBA/config.yml` |
 
@@ -265,14 +265,14 @@ MinecraftMOBA の導入・マップ設定・config・権限・管理コマンド
 
 ## 権限ノード
 
-`plugin.yml` で定義されている権限は **`moba.admin` のみ** です。コード上でも `moba.admin` のみがチェックされ、`/shop` や `/moba stats` には専用の権限ノードはありません（一般プレイヤーはそのまま実行可能）。
+`plugin.yml` で定義されている権限は **`moba.admin` のみ** です。コード上でも `moba.admin` のみがチェックされ、`/moba shop` や `/moba stats` には専用の権限ノードはありません（一般プレイヤーはそのまま実行可能）。
 
 | 権限 | 既定 | 用途 |
 |---|---|---|
-| `moba.admin` | OP | `book` / `stop` / `reload` / `setstage` / `setsign` / `setstartspawn` / `setlobby` / `setfield` / `setspawn` / `setcore` / `setturret` / `setlane` / `setcamp` / `setmax` / `setmin` / `settime` などの設定・管理コマンド、および `/shop` の実行に必要 |
+| `moba.admin` | OP | `book` / `stop` / `reload` / `setstage` / `setsign` / `setstartspawn` / `setlobby` / `setfield` / `setspawn` / `setcore` / `setturret` / `setlane` / `setcamp` / `setmax` / `setmin` / `settime` などの設定・管理コマンド |
 
 !!! note "プレイヤー向け権限について"
-    `/moba join`・`leave`・`start`・`stats`・`status`・`solo`・`ranking solo` は **権限不要で全員が使えます**（`status` は読み取り専用）。`join`・`leave`・`stats` でプレイヤー名を指定して他者を対象にする操作、`solo <プレイヤー>`・`ranking reset` のみOP限定です。一方 **`/shop` は `plugin.yml` で `moba.admin` 限定** のため、一般プレイヤーは `/shop` コマンドを直接使えません（ショップ看板から開きます）。
+    `/moba join`・`leave`・`start`・`stats`・`status`・`solo`・`ranking solo` は **権限不要で全員が使えます**（`status` は読み取り専用）。`join`・`leave`・`stats` でプレイヤー名を指定して他者を対象にする操作、`solo <プレイヤー>`・`ranking reset` のみOP限定です。ショップは **ショップ看板** または **`/moba shop`**（ゲーム参加中のみ）から開きます。
 
 ## コマンド
 

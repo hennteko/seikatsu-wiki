@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | Impostor |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/imp`（別名 `/impostor`） |
+| メインコマンド | `/impostor`（別名 `/imp`） |
 | api-version | 26.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応）／ `Tutorial`（Discord VC ミュート用のサーバー Bot） |
 | 設定ファイル | `plugins/Impostor/config.yml` |
@@ -22,104 +22,104 @@
 
 1. ビルドした `Impostor` の jar をサーバーの `plugins/` フォルダに配置する。
 2. サーバーを起動すると `config.yml`・`tasks.yml`・`messages.yml` が自動生成される。
-3. `/imp setstartspawn`・`/imp setlobby` で初期スポーン（途中抜けの戻り先）とロビーを設定する。
-4. `/imp createmap <マップ>` でマップを作り、`setfield`・`setspawn`・`setseat`・`seteject`・`setbutton`・各種部屋/タスク/ベント/ドア/修理地点を設定する。
+3. `/impostor setstartspawn`・`/impostor setlobby` で初期スポーン（途中抜けの戻り先）とロビーを設定する。
+4. `/impostor createmap <マップ>` でマップを作り、`setfield`・`setspawn`・`setseat`・`seteject`・`setbutton`・各種部屋/タスク/ベント/ドア/修理地点を設定する。
 5. 参加・離脱・開始の看板を設置する。
-6. `/imp check <マップ>` で設定の不足を確認し、`/imp status` で全体を確認する。
+6. `/impostor check <マップ>` で設定の不足を確認し、`/impostor status` で全体を確認する。
 
 !!! note "マップを開始可能にするには"
-    開始に最低限 **必要なのは開始地点（`setspawn`）** です。ただし実際に遊ぶには、**会議席・追放先・緊急ボタン・タスク地点** も設定しておくことを強く推奨します（タスク地点が足りないタスクは配られません）。サボタージュを使うには修理地点（`setfix lights` / `setfix reactor`）が、ドア封鎖には部屋とドア地点が必要です。`/imp check <マップ>` で不足を確認できます。
+    開始に最低限 **必要なのは開始地点（`setspawn`）** です。ただし実際に遊ぶには、**会議席・追放先・緊急ボタン・タスク地点** も設定しておくことを強く推奨します（タスク地点が足りないタスクは配られません）。サボタージュを使うには修理地点（`setfix lights` / `setfix reactor`）が、ドア封鎖には部屋とドア地点が必要です。`/impostor check <マップ>` で不足を確認できます。
 
 ## セットアップ手順（コマンド）
 
 地点は **実行した位置**、範囲は2点（対角）で指定し、看板系は看板を **見ながら** 実行します。マップ系はすべて対象マップ名を引数に取り、`impostor.admin` 権限が必要です。
 
 ```text title="初期スポーン（途中抜け・離脱時の戻り先／その場に立って実行）"
-/imp setstartspawn
+/impostor setstartspawn
 ```
 
 ```text title="受付ロビー（その場に立って実行）"
-/imp setlobby
+/impostor setlobby
 ```
 
 ```text title="マップを作成"
-/imp createmap <マップ>
+/impostor createmap <マップ>
 ```
 
 ```text title="マップを削除"
-/imp deletemap <マップ>
+/impostor deletemap <マップ>
 ```
 
 ```text title="試合範囲 角1・角2（任意・その場に立って実行）"
-/imp setfield <マップ> <1|2>
+/impostor setfield <マップ> <1|2>
 ```
 
 ```text title="開始地点を追加（現在地。複数登録して散らばらせる）"
-/imp setspawn <マップ>
+/impostor setspawn <マップ>
 ```
 
 ```text title="会議の席を追加（現在地。最大15）"
-/imp setseat <マップ>
+/impostor setseat <マップ>
 ```
 
 ```text title="追放演出の表示先を設定（現在地）"
-/imp seteject <マップ>
+/impostor seteject <マップ>
 ```
 
 ```text title="緊急ボタンを設定（ボタンを見て実行）"
-/imp setbutton <マップ>
+/impostor setbutton <マップ>
 ```
 
 ```text title="部屋の範囲を設定（部屋名・角1/角2）"
-/imp setroom <マップ> <部屋名> <1|2>
+/impostor setroom <マップ> <部屋名> <1|2>
 ```
 
 ```text title="タスク地点を追加（タスクID。手順の数だけ順に登録）"
-/imp settask <マップ> <タスクID>
+/impostor settask <マップ> <タスクID>
 ```
 
 ```text title="ベント（通気口）を追加（同じグループどうしがつながる）"
-/imp setvent <マップ> <グループ>
+/impostor setvent <マップ> <グループ>
 ```
 
 ```text title="ドア地点を追加（部屋名。ドア封鎖で閉じる位置）"
-/imp setdoor <マップ> <部屋名>
+/impostor setdoor <マップ> <部屋名>
 ```
 
 ```text title="サボタージュの修理地点を追加（lights=停電 / reactor=原子炉。reactorは2地点）"
-/imp setfix <マップ> <lights|reactor>
+/impostor setfix <マップ> <lights|reactor>
 ```
 
 ```text title="視線先の登録地点を1つ削除"
-/imp delpoint <マップ>
+/impostor delpoint <マップ>
 ```
 
 ```text title="開始地点を全消去"
-/imp clearspawns <マップ>
+/impostor clearspawns <マップ>
 ```
 
 ```text title="会議席を全消去"
-/imp clearseats <マップ>
+/impostor clearseats <マップ>
 ```
 
 ```text title="マップの設定不足を確認"
-/imp check <マップ>
+/impostor check <マップ>
 ```
 
 ```text title="参加看板を登録（看板を見て実行）"
-/imp setsign join
+/impostor setsign join
 ```
 
 ```text title="離脱看板を登録（看板を見て実行）"
-/imp setsign leave
+/impostor setsign leave
 ```
 
 ```text title="開始看板を登録（マップ指定・看板を見て実行）"
-/imp setsign start <マップ>
+/impostor setsign start <マップ>
 ```
 
 ```text title="視線先の看板の登録を解除"
-/imp setsign delete
+/impostor setsign delete
 ```
 
 !!! note "タスク地点の手順"
@@ -128,22 +128,22 @@
 ## 管理ツール・管理メニュー（コマンドを打たない設定）
 
 ```text title="管理ツール（ワンド）を受け取る"
-/imp wand
+/impostor wand
 ```
 
 ```text title="管理メニュー（GUI）を開く"
-/imp menu
+/impostor menu
 ```
 
 管理メニューからは、数値設定（人数・役職・キル・会議・タスク数など）の増減、匿名投票・追放者の役職発表・タスクバー表示の切り替え、地点・看板の登録などをまとめて操作できます。
 
 - ロビーで待機している間も受け取れます。試合中・観戦中は受け取れません
 - 試合が始まると回収されます。ロビー待機中に受け取った場合は、ロビーから抜けたときに自動で手元に戻ります
-- 捨てると消えるので再度 /imp wand で取得してください
+- 捨てると消えるので再度 /impostor wand で取得してください
 
 ## config.yml 設定項目
 
-コマンドで登録する地点・看板のデータ（`locations`・`signs`）は自動保存されます。手書き不要です。先頭の `config-version` は設定ファイルの版で、**手で変えないでください**。変更は `/imp reload` で反映できます（試合中の変更は次の試合から）。
+コマンドで登録する地点・看板のデータ（`locations`・`signs`）は自動保存されます。手書き不要です。先頭の `config-version` は設定ファイルの版で、**手で変えないでください**。変更は `/impostor reload` で反映できます（試合中の変更は次の試合から）。
 
 ### 人数・進行
 
@@ -214,26 +214,26 @@ Tutorial プラグインの **サーバー Bot** を借りて、試合中の Dis
 | キー | 既定値 | 説明 |
 |---|---|---|
 | `discord.enabled` | true | Discord VC ミュートを使う |
-| `discord.voice-channels` | `[]` | ミュート対象の VC の ID 一覧（`/imp setvc add <ID>` でも登録可）。空なら何もしない |
+| `discord.voice-channels` | `[]` | ミュート対象の VC の ID 一覧（`/impostor setvc add <ID>` でも登録可）。空なら何もしない |
 | `discord.resync-seconds` | 30 | 人狼RPG など他プラグインと同じ VC を使うとき、外れたミュートを掛け直す間隔（秒。0 で掛け直さない） |
 
 !!! note "ミュートの挙動"
     試合中、**会議中以外は参加者全員をサーバーミュート**します。会議中は **生きている人だけ** ミュートを外し、幽霊・途中で抜けた人は試合が終わるまでミュートのままです。外すのは **このプラグインがミュートした人だけ** で、他の理由のミュートには触れません。試合が終わると自動で全解除します。連携していない参加者がいると、開始時に対象者名が全体へ告知されます（`discord-unlinked`）。
 
 ```text title="ミュート対象の VC を登録（VC の ID は数字）"
-/imp setvc add <VCのID>
+/impostor setvc add <VCのID>
 ```
 
 ```text title="ミュート対象の VC を解除"
-/imp setvc remove <VCのID>
+/impostor setvc remove <VCのID>
 ```
 
 ```text title="登録中の VC とサーバー Bot の状態を表示"
-/imp setvc list
+/impostor setvc list
 ```
 
 ```text title="このプラグインが掛けたミュートを手動で全解除（保険）"
-/imp vcunmute
+/impostor vcunmute
 ```
 
 ### 色（`colors`）
@@ -250,41 +250,41 @@ Tutorial プラグインの **サーバー Bot** を借りて、試合中の Dis
 
 | コマンド | 説明 |
 |---|---|
-| `/imp setstartspawn` | 初期スポーン（途中抜けの戻り先）を設定 |
-| `/imp setlobby` | ロビー地点を設定 |
-| `/imp createmap <マップ>` / `/imp deletemap <マップ>` | マップの作成／削除 |
-| `/imp setfield <マップ> <1\|2>` | 試合範囲の角を設定（任意） |
-| `/imp setspawn <マップ>` | 開始地点を追加 |
-| `/imp setseat <マップ>` | 会議席を追加（最大15） |
-| `/imp seteject <マップ>` | 追放演出の表示先を設定 |
-| `/imp setbutton <マップ>` | 緊急ボタンを設定 |
-| `/imp setroom <マップ> <部屋名> <1\|2>` | 部屋の範囲を設定 |
-| `/imp settask <マップ> <タスクID>` | タスク地点を追加（手順の数だけ順に） |
-| `/imp setvent <マップ> <グループ>` | ベント（通気口）を追加 |
-| `/imp setdoor <マップ> <部屋名>` | ドア地点を追加 |
-| `/imp setfix <マップ> <lights\|reactor>` | サボタージュの修理地点を追加 |
-| `/imp delpoint <マップ>` | 視線先の登録地点を1つ削除 |
-| `/imp clearspawns <マップ>` / `/imp clearseats <マップ>` | 開始地点／会議席を全消去 |
-| `/imp check <マップ>` | 設定不足を確認 |
-| `/imp maps` | 登録マップ一覧 |
-| `/imp setvc <add\|remove\|list> [VCのID]` | Discord VC ミュートの対象チャンネルを登録／解除／一覧（引数なし=一覧・Bot 状態表示） |
-| `/imp vcunmute` | このプラグインが掛けた Discord VC ミュートを手動で全解除（保険。試合中は次の反映でまた付く） |
-| `/imp setsign <join\|leave\|start <マップ>\|delete>` | 看板を登録／解除 |
-| `/imp wand` / `/imp menu` | 管理ツール／管理メニュー |
-| `/imp stop` | 試合を強制停止 |
-| `/imp reload` | 設定を再読み込み |
-| `/imp lobbyfix <プレイヤー> [force]` | ロビー前の持ち物の手動復旧（`force` で退避データ破棄・ロック解除） |
+| `/impostor setstartspawn` | 初期スポーン（途中抜けの戻り先）を設定 |
+| `/impostor setlobby` | ロビー地点を設定 |
+| `/impostor createmap <マップ>` / `/impostor deletemap <マップ>` | マップの作成／削除 |
+| `/impostor setfield <マップ> <1\|2>` | 試合範囲の角を設定（任意） |
+| `/impostor setspawn <マップ>` | 開始地点を追加 |
+| `/impostor setseat <マップ>` | 会議席を追加（最大15） |
+| `/impostor seteject <マップ>` | 追放演出の表示先を設定 |
+| `/impostor setbutton <マップ>` | 緊急ボタンを設定 |
+| `/impostor setroom <マップ> <部屋名> <1\|2>` | 部屋の範囲を設定 |
+| `/impostor settask <マップ> <タスクID>` | タスク地点を追加（手順の数だけ順に） |
+| `/impostor setvent <マップ> <グループ>` | ベント（通気口）を追加 |
+| `/impostor setdoor <マップ> <部屋名>` | ドア地点を追加 |
+| `/impostor setfix <マップ> <lights\|reactor>` | サボタージュの修理地点を追加 |
+| `/impostor delpoint <マップ>` | 視線先の登録地点を1つ削除 |
+| `/impostor clearspawns <マップ>` / `/impostor clearseats <マップ>` | 開始地点／会議席を全消去 |
+| `/impostor check <マップ>` | 設定不足を確認 |
+| `/impostor maps` | 登録マップ一覧 |
+| `/impostor setvc <add\|remove\|list> [VCのID]` | Discord VC ミュートの対象チャンネルを登録／解除／一覧（引数なし=一覧・Bot 状態表示） |
+| `/impostor vcunmute` | このプラグインが掛けた Discord VC ミュートを手動で全解除（保険。試合中は次の反映でまた付く） |
+| `/impostor setsign <join\|leave\|start <マップ>\|delete>` | 看板を登録／解除 |
+| `/impostor wand` / `/impostor menu` | 管理ツール／管理メニュー |
+| `/impostor stop` | 試合を強制停止 |
+| `/impostor reload` | 設定を再読み込み |
+| `/impostor lobbyfix <プレイヤー> [force]` | ロビー前の持ち物の手動復旧（`force` で退避データ破棄・ロック解除） |
 
 ## プレイヤー用コマンド
 
 | コマンド | 説明 |
 |---|---|
-| `/imp join` | ロビーに参加（参加看板と同等） |
-| `/imp leave` | ロビーから離脱（離脱看板と同等。試合中は脱落扱い） |
-| `/imp start [マップ]` | 試合を開始（開始看板と同等・コンソール/コマンドブロックも可） |
-| `/imp status` | 設定・状況を確認（読み取り専用） |
-| `/imp vote [色\|skip]` | 会議中に投票（引数なしで投票画面） |
-| `/imp stats [プレイヤー]` | 記録を確認 |
+| `/impostor join` | ロビーに参加（参加看板と同等） |
+| `/impostor leave` | ロビーから離脱（離脱看板と同等。試合中は脱落扱い） |
+| `/impostor start [マップ]` | 試合を開始（開始看板と同等・コンソール/コマンドブロックも可） |
+| `/impostor status` | 設定・状況を確認（読み取り専用） |
+| `/impostor vote [色\|skip]` | 会議中に投票（引数なしで投票画面） |
+| `/impostor stats [プレイヤー]` | 記録を確認 |
 
 ## 権限ノード
 
@@ -293,18 +293,18 @@ Tutorial プラグインの **サーバー Bot** を借りて、試合中の Dis
 | `impostor.admin` | OP | マップ・地点・看板の各 set/create/delete 系・`check`・`maps`・`wand`・`menu`・`stop`・`reload`・`lobbyfix` など管理系すべて |
 
 !!! info "権限不要で全員が使えるコマンド"
-    `/imp join`・`/imp leave`・`/imp start`・`/imp status`・`/imp vote`・`/imp stats` は権限チェックがなく、全プレイヤーが使えます。`start` はコンソール・コマンドブロックからも実行できます。
+    `/impostor join`・`/impostor leave`・`/impostor start`・`/impostor status`・`/impostor vote`・`/impostor stats` は権限チェックがなく、全プレイヤーが使えます。`start` はコンソール・コマンドブロックからも実行できます。
 
 ## トラブルシューティング
 
 ??? failure "ゲームが開始できない"
-    `/imp check <マップ>`・`/imp status` を確認してください。開始地点が登録済みで、ロビーに最低人数（既定4人）以上いる必要があります。会議席・追放先・緊急ボタン・タスク地点も実プレイには必要です。
+    `/impostor check <マップ>`・`/impostor status` を確認してください。開始地点が登録済みで、ロビーに最低人数（既定4人）以上いる必要があります。会議席・追放先・緊急ボタン・タスク地点も実プレイには必要です。
 
 ??? failure "タスクが配られない／サボタージュが使えない"
     タスクは地点が手順数ぶん登録されていないと配られません（`settask` を手順の数だけ）。停電は `setfix lights`、原子炉は `setfix reactor` を2地点、ドア封鎖は部屋とドア地点が必要です。
 
 ??? failure "ロビーに入る前の持ち物が戻らない"
-    `/imp lobbyfix <プレイヤー>` で復旧できます。退避データは `plugins/Impostor/` 以下に保存され、サーバー再起動・クラッシュをまたいでも復元されます。どうしても戻らない場合のみ `force` を付けると退避データを破棄してロックだけ解除します（最終手段）。
+    `/impostor lobbyfix <プレイヤー>` で復旧できます。退避データは `plugins/Impostor/` 以下に保存され、サーバー再起動・クラッシュをまたいでも復元されます。どうしても戻らない場合のみ `force` を付けると退避データを破棄してロックだけ解除します（最終手段）。
 
 ---
 
@@ -314,7 +314,7 @@ Tutorial プラグインの **サーバー Bot** を借りて、試合中の Dis
 
 - **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【インポスター】名前」になり、離脱・ログアウト・プラグイン停止で元に戻ります（表示名・色は config の `name-tag.display-name` / `name-tag.color`）。
 - **参加/離脱の全体告知** … 参加時にサーバー全体へ通知します（`name-tag.announce-join` で切替）。
-- **退避データのファイル保存（LobbyInventory）** … ロビー入場時に退避した所持品をファイルに保存し、**サーバークラッシュ後の再ログインでも復元** します。異常で持ち物が戻らない場合はOPが `/imp lobbyfix <プレイヤー> [force]` で復旧できます。
+- **退避データのファイル保存（LobbyInventory）** … ロビー入場時に退避した所持品をファイルに保存し、**サーバークラッシュ後の再ログインでも復元** します。異常で持ち物が戻らない場合はOPが `/impostor lobbyfix <プレイヤー> [force]` で復旧できます。
 - **config の自動追記（ConfigUpdater）** … 起動時に `config.yml` へ不足している項目を既定値付きで自動追記します（既存の値は変更しません）。地点・看板などのデータ領域は補完対象外です。
 - **統合版対応（BedrockCompat）** … Floodgate / Geyser-Spigot 経由の統合版プレイヤーに対応します。空中タップ（腕振り）でもアイテムを使え、登録看板は蝋引きして編集画面が開かないようにします。停電の暗転は統合版向けに `blackout-effect-bedrock` で効果を選べます。
 
