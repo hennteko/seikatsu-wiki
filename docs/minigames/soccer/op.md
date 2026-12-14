@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | Soccer |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/soccer` |
+| メインコマンド | `/soccer`（別名 `/スライムサッカー`・`/サッカー`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/Soccer/config.yml`・`chaos.yml`・`messages.yml` |

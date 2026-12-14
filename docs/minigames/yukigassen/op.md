@@ -11,7 +11,7 @@ Yukigassen の導入・地点のセットアップ・config・権限・管理コ
 | プラグイン名 | Yukigassen |
 | バージョン | 1.1.0 |
 | api-version | 26.1.2 |
-| メインコマンド | `/yukigassen <subcommand>` |
+| メインコマンド | `/yukigassen <subcommand>`（別名 `/雪合戦`） |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/Yukigassen/config.yml` |
 

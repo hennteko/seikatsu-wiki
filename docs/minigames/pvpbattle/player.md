@@ -95,6 +95,7 @@
 
 | コマンド | 説明 |
 |---|---|
+| `/pvpbattle help` | コマンドの一覧を表示する（全員可） |
 | `/pvpbattle join` | ロビーに参加する（参加看板と同等） |
 | `/pvpbattle leave` | ロビーから退出する（退出看板と同等。持ち物が戻る） |
 | `/pvpbattle start <ffa\|team\|taisho>` | 指定モードで開始する（開始看板と同等・全員可） |

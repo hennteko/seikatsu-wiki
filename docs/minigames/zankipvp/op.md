@@ -11,7 +11,7 @@ Zankipvp の導入・地点セットアップ・config・権限・管理コマ�
 | プラグイン名 | Zankipvp |
 | 説明 | 残機制チームPvPミニゲームプラグイン |
 | api-version | 26.1.2 |
-| メインコマンド | `/zankipvp`（エイリアス `/zpvp`・`/zanki`） |
+| メインコマンド | `/zankipvp`（エイリアス `/zpvp`・`/zanki`・`/残機制PVP`） |
 | 依存プラグイン | なし（単独プラグイン） |
 | 設定ファイル | `plugins/Zankipvp/config.yml` |
 

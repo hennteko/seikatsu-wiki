@@ -1,6 +1,6 @@
 <div class="audience-banner player">👤 プレイヤー向けページ — サーバーで遊ぶ全員向けの内容です。設定や導入は <a href="op.html">🛠️ OP・運営向けページ</a> をご覧ください。</div>
 
-# SPIKE ― 遊び方 { .page-player #spike-player }
+# スパイク ― 遊び方 { .page-player #spike-player }
 
 攻撃側と防衛側に分かれ、スパイク（爆弾）の **設置** と **解除** を競うチーム対戦です。ラウンドごとに攻守が入れ替わり、先に5ラウンド取ったチームが勝ちます。
 
@@ -100,6 +100,7 @@
 
 | コマンド | 説明 |
 |---|---|
+| `/spike help` | コマンドの一覧を表示する（全員可） |
 | `/spike join` | ロビーに参加する（参加看板と同等・全員可） |
 | `/spike leave` | ロビーから離脱する（離脱看板と同等。試合中は脱落扱い・全員可） |
 | `/spike start [マップ] [random\|select]` | ゲームを開始する（開始看板と同等・全員可） |
@@ -130,4 +131,4 @@
 このゲームの設定・導入については OP向けページをご覧ください。
 
 [🛠️ OP・運営向けページへ](op.md){ .md-button }
-[← SPIKE 概要へ](index.md){ .md-button }
+[← スパイク 概要へ](index.md){ .md-button }

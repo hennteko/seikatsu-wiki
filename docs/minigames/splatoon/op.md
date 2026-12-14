@@ -11,7 +11,7 @@ SplatoonPlugin の導入・フィールド設定・モード・config・権限�
 | プラグイン名 | SplatoonPlugin |
 | バージョン | 2.7.3 |
 | api-version | 26.1.2 |
-| メインコマンド | `/splatoon`（対戦）・`/salmon`（サーモンラン） |
+| メインコマンド | `/splatoon`（対戦・別名 `/スプラ`）・`/salmon`（サーモンラン・別名 `/サーモンラン`） |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/SplatoonPlugin/config.yml` |
 

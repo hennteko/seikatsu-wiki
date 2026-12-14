@@ -10,7 +10,7 @@ PvPバトルの導入・地点/看板設定・モード別の設定差分・conf
 |---|---|
 | プラグイン名 | PvpBattle |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/pvpbattle`（別名 `/pvpb`） |
+| メインコマンド | `/pvpbattle`（別名 `/pvpb`・`/PvPバトル`） |
 | api-version | 26.1.2 |
 | 設定ファイル | `plugins/PvpBattle/config.yml` |
 | 権限ノード | `pvpbattle.admin`（既定OP） |

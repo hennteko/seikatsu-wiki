@@ -90,6 +90,7 @@
 
 | コマンド | 説明 |
 |---|---|
+| `/yukigassen help` | コマンドの一覧を表示する（全員可） |
 | `/yukigassen join` | ゲームに参加する（参加看板と同等） |
 | `/yukigassen leave` | ゲームから離脱する（退出看板と同等。ソロも共通） |
 | `/yukigassen start` | ゲームを開始する（開始看板と同等） |

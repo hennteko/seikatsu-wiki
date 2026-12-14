@@ -11,7 +11,7 @@ MinecraftMOBA の導入・マップ設定・config・権限・管理コマンド
 | プラグイン名 | MinecraftMOBA |
 | バージョン | 1.2.2 |
 | api-version | 26.1.2 |
-| メインコマンド | `/moba` |
+| メインコマンド | `/moba`（別名 `/モバ`） |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/MinecraftMOBA/config.yml` |
 

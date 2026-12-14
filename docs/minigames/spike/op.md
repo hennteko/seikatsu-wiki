@@ -1,8 +1,8 @@
 <div class="audience-banner op">🛠️ OP・運営向けページ — 運営スタッフ向けの導入・設定情報です。遊び方は <a href="player.html">👤 プレイヤー向けページ</a> をご覧ください。</div>
 
-# SPIKE ― OP・運営ガイド { .page-op #spike-op }
+# スパイク ― OP・運営ガイド { .page-op #spike-op }
 
-SPIKE の導入・マップ設定・看板・config・権限・管理コマンドをまとめます。地点・看板・マップはコマンドで登録すると即 config に自動保存されます。
+スパイク の導入・マップ設定・看板・config・権限・管理コマンドをまとめます。地点・看板・マップはコマンドで登録すると即 config に自動保存されます。
 
 ## 基本情報
 
@@ -10,7 +10,7 @@ SPIKE の導入・マップ設定・看板・config・権限・管理コマン�
 |---|---|
 | プラグイン名 | Spike |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/spike` |
+| メインコマンド | `/spike`（別名 `/スパイク`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/Spike/config.yml` |
@@ -362,7 +362,7 @@ SPIKE の導入・マップ設定・看板・config・権限・管理コマン�
 
 全ミニゲーム共通の改修が入り、本ゲームにも適用されています。
 
-- **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【SPIKE】名前」になり、離脱で元に戻ります（表示名・色は config の `name-tag.display-name` / `name-tag.color`）。
+- **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【スパイク】名前」になり、離脱で元に戻ります（表示名・色は config の `name-tag.display-name` / `name-tag.color`）。
 - **参加/離脱の全体告知** … 参加時にサーバー全体へ通知します（`name-tag.announce-join` で切替）。試合結果も全体へ告知されます。
 - **同時参加は1ゲームまで** … 他ミニゲームに参加中は参加が拒否されます（「他のミニゲーム ○○ に参加中です」）。サーバー共通のスコアボードタグで所有権を管理しています。
 - **退避データのファイル保存（LobbyInventory）** … ロビー入場時に退避した所持品を `plugins/Spike/vault/<UUID>.yml`（1人1ファイル） に保存し、**サーバークラッシュ後の再ログインでも復元** します（試合終了時は復元せず、ロビー在籍中はずっと空のまま）。異常で持ち物が戻らない・ロックが残った場合はOPが `/spike lobbyfix <プレイヤー> [force]` で復旧できます。
@@ -381,7 +381,7 @@ SPIKE の導入・マップ設定・看板・config・権限・管理コマン�
 | `lobby-inventory.reset-exp` | true | ロビー入場時に経験値・レベルを0に |
 | `lobby-inventory.expire-days` | 30 | （使われません。2026-11-08 から、未復元の退避データは期限切れで捨てず、次のログインで必ず返します） |
 | `name-tag.enabled` | true | 参加中の名前表示を付ける |
-| `name-tag.display-name` | SPIKE | 「【】」に入れる正式名 |
+| `name-tag.display-name` | スパイク | 「【】」に入れる正式名 |
 | `name-tag.color` | RED | ゲーム名の色 |
 | `name-tag.announce-join` | true | サーバー全体への参加通知 |
 | `bedrock.swing-to-use` | true | 統合版は空中タップ（腕振り）でもショップを開ける |
@@ -392,4 +392,4 @@ SPIKE の導入・マップ設定・看板・config・権限・管理コマン�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← SPIKE 概要へ](index.md){ .md-button }
+[← スパイク 概要へ](index.md){ .md-button }

@@ -9,7 +9,7 @@ DragonRTA の導入・ワールド作成／事前生成・シードプリセッ�
 | 項目 | 値 |
 |---|---|
 | プラグイン名 | DragonRTA |
-| メインコマンド | `/dragonrta`（エイリアス `/drta`） |
+| メインコマンド | `/dragonrta`（エイリアス `/drta`・`/エンドラRTA`） |
 | api-version | 26.1.2 |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/DragonRTA/config.yml` |

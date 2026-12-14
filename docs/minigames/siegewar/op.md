@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | SiegeWar |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/siege` |
+| メインコマンド | `/siege`（別名 `/攻城戦`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/SiegeWar/config.yml` |

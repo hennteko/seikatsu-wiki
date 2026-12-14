@@ -74,7 +74,7 @@ nav:
           - minigames/splatoon/index.md
           - 👤 プレイヤー向け: minigames/splatoon/player.md
           - 🛠️ OP・運営向け: minigames/splatoon/op.md
-      - BedWars（ベッドウォーズ）:
+      - ベッドウォーズ:
           - minigames/bedwars/index.md
           - 👤 プレイヤー向け: minigames/bedwars/player.md
           - 🛠️ OP・運営向け: minigames/bedwars/op.md
@@ -94,7 +94,7 @@ nav:
           - minigames/dragonrta/index.md
           - 👤 プレイヤー向け: minigames/dragonrta/player.md
           - 🛠️ OP・運営向け: minigames/dragonrta/op.md
-      - SPIKE（スパイク設置・解除）:
+      - スパイク（スパイク設置・解除）:
           - minigames/spike/index.md
           - 👤 プレイヤー向け: minigames/spike/player.md
           - 🛠️ OP・運営向け: minigames/spike/op.md
