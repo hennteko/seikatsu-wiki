@@ -1,6 +1,14 @@
 <div class="audience-banner player">👤 プレイヤー向けページ — サーバーで遊ぶ全員向けの内容です。設定や導入は <a href="op.html">🛠️ OP・運営向けページ</a> をご覧ください。</div>
 
-# CustomVillagerTrade ― 遊び方 { .page-player #customvillagertrade-player }
+# 村人取引 ― 遊び方 { .page-player #customvillagertrade-player }
+
+!!! success "このプラグインでできること"
+    - 金色の名前の村人から、特別な取引で買い物をする
+    - 同じ取引を何度でもくり返す
+
+!!! tip "ここが魅力"
+    - ふつうの村人には無い、このサーバーだけの取引がある
+    - 在庫切れが無いので、必要な分だけ買える
 
 サーバー上に配置された **カスタム村人** から、運営が独自に設定した取引内容で買い物ができるシステムです。バニラの村人と同じように **右クリック** で取引画面を開けます。
 

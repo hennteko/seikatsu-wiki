@@ -1,6 +1,14 @@
 <div class="audience-banner player">👤 プレイヤー向けページ — サーバーで遊ぶ全員向けの内容です。設定は <a href="op.html">🛠️ OP・運営向けページ</a> をご覧ください。</div>
 
-# SurvivalTutorial ― 読み方 { .page-player #survivaltutorial-player }
+# サバイバル案内 ― 読み方 { .page-player #survivaltutorial-player }
+
+!!! success "このプラグインでできること"
+    - サバイバルのルールを、1行ずつ確認する
+    - 最後まで読んで、パン64個をもらう
+
+!!! tip "ここが魅力"
+    - 右クリックするだけなので、すぐ読み終わる
+    - 最初の食料が手に入り、冒険を始めやすい
 
 はじめてサバイバルワールドに入ると、ルールの案内（チュートリアル）が自動で始まります。
 

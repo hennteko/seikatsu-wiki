@@ -1,6 +1,15 @@
 <div class="audience-banner player">👤 プレイヤー向けページ — サーバーで遊ぶ全員向けの内容です。設定や導入は <a href="op.html">🛠️ OP・運営向けページ</a> をご覧ください。</div>
 
-# Nickname ― 使い方 { .page-player #nickname-player }
+# あだ名 ― 使い方 { .page-player #nickname-player }
+
+!!! success "このプラグインでできること"
+    - 自分の好きなあだ名を付ける
+    - あだ名に色を付ける
+    - いつでも元の名前に戻す
+
+!!! tip "ここが魅力"
+    - チャットも頭の上の名前も変わり、覚えてもらいやすくなる
+    - 最初の1回は無料で試せる
 
 `/nick` で **あだ名** を付けると、チャット・Tab リスト・頭の上の名前があだ名になります。
 

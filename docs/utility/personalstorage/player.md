@@ -1,6 +1,14 @@
 <div class="audience-banner player">👤 プレイヤー向けページ — サーバーで遊ぶ全員向けの内容です。設定や導入は <a href="op.html">🛠️ OP・運営向けページ</a> をご覧ください。</div>
 
-# PersonalStorage（個人ストレージ）― 使い方 { .page-player #personalstorage-player }
+# 個人ストレージ ― 使い方 { .page-player #personalstorage-player }
+
+!!! success "このプラグインでできること"
+    - 自分だけの倉庫に、アイテムを預ける
+    - 本を右クリックするだけで、いつでも倉庫を開く
+
+!!! tip "ここが魅力"
+    - 中身はほかの人から見えないので、大事な物も安心
+    - 1種類あたりの数に上限が無く、たくさん入る
 
 自分専用の大容量倉庫です。配布された **「個人ストレージ」の本** から開き、アイテムを種類ごとに上限なく保管できます。
 
