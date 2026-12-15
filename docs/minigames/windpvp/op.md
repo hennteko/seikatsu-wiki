@@ -1,15 +1,15 @@
 <div class="audience-banner op">🛠️ OP・運営向けページ — 運営スタッフ向けの導入・設定情報です。遊び方は <a href="player.html">👤 プレイヤー向けページ</a> をご覧ください。</div>
 
-# WindPvP（ウインドチャージPVP） ― OP・運営ガイド { .page-op #windpvp-op }
+# ウインドPvP（ウインドチャージPVP） ― OP・運営ガイド { .page-op #windpvp-op }
 
-WindPvP の導入・地点設定・看板・config・権限・管理コマンドをまとめます。地点・看板はコマンドで登録すると自動保存されます。
+ウインドPvP の導入・地点設定・看板・config・権限・管理コマンドをまとめます。地点・看板はコマンドで登録すると自動保存されます。
 
 ## 基本情報
 
 | 項目 | 値 |
 |---|---|
 | プラグイン名 | WindPvp |
-| メインコマンド | `/windpvp`（エイリアス `/wpvp`・`/windcharge`） |
+| メインコマンド | `/windpvp`（エイリアス `/wpvp`・`/windcharge`・`/ウインドPvP`） |
 | api-version | 26.1.2 |
 | 依存プラグイン | なし（任意 softdepend：Floodgate / Geyser-Spigot＝統合版対応） |
 | 設定ファイル | `plugins/WindPvp/config.yml` |
@@ -140,7 +140,7 @@ WindPvP の導入・地点設定・看板・config・権限・管理コマンド
 
 | キー | 既定値 | 説明 |
 |---|---|---|
-| `fall.damage-enabled` | true | WindPvP 側で落下ダメージを与える（設定ツールのメニューからも切替可） |
+| `fall.damage-enabled` | true | ウインドPvP 側で落下ダメージを与える（設定ツールのメニューからも切替可） |
 | `fall.damage-multiplier` | 1.0 | 落下ダメージの倍率（1.0＝バニラ同等、2.0で2倍） |
 | `fall.death-line` | auto | 即死ライン。`auto`＝フィールド下端から `death-line-margin` ブロック下／`none`＝無効／数値＝そのY座標 |
 | `fall.death-line-margin` | 2 | `death-line: auto` のとき、フィールド下端から何ブロック下を即死ラインにするか |
@@ -168,7 +168,7 @@ WindPvP の導入・地点設定・看板・config・権限・管理コマンド
 | `solo.target.mob-types` | PIG / SHEEP / ZOMBIE | 的に使う Mob の種類（Mob 以外や不明な名前はスキップ） |
 | `solo.target.mob-wander` | true | Mob の的をたまに少し動かす |
 | `solo.target.windcharge-cooldown-seconds` | 1 | ソロ中のウインドチャージのクールタイム（通常戦の `game.windcharge-cooldown-seconds` とは別） |
-| `solo.target.armor-stand-knockback` | 1.6 | 防具立てを風で飛ばす強さ（バニラでは防具立ては風で動かないため WindPvP 側で飛ばす） |
+| `solo.target.armor-stand-knockback` | 1.6 | 防具立てを風で飛ばす強さ（バニラでは防具立ては風で動かないため ウインドPvP 側で飛ばす） |
 | `solo.target.min-distance` | 3 | 的を出すとき挑戦者から最低何ブロック離すか |
 
 !!! note "ソロ看板とランキングの管理"
@@ -204,7 +204,7 @@ WindPvP の導入・地点設定・看板・config・権限・管理コマンド
 | キー | 既定値 | 説明 |
 |---|---|---|
 | `name-tag.enabled` | true | 名前表示を付けるか |
-| `name-tag.display-name` | WindPvP | 【】に入れる正式名 |
+| `name-tag.display-name` | ウインドPvP | 【】に入れる正式名 |
 | `name-tag.color` | GOLD | 【ゲーム名】の色（GOLD / AQUA / GREEN / RED / YELLOW など） |
 | `name-tag.announce-join` | true | サーバー全体への参加通知を出すか |
 
@@ -273,4 +273,4 @@ WindPvP の導入・地点設定・看板・config・権限・管理コマンド
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← WindPvP 概要へ](index.md){ .md-button }
+[← ウインドPvP 概要へ](index.md){ .md-button }

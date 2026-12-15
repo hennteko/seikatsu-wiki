@@ -11,7 +11,7 @@ Battleroyale の導入・初期設定・config・権限・管理コマンドを�
 | プラグイン名 | Battleroyale |
 | バージョン | 1.1.0 |
 | api-version | 26.1.2 |
-| メインコマンド | `/battleroyale`（エイリアス `/btr`） |
+| メインコマンド | `/battleroyale`（エイリアス `/btr`・`/バトルロアイヤル`・`/バトロワ`） |
 | 作者 | henry |
 | 依存プラグイン | なし（Geyser / Floodgate は任意。統合版対応に使用） |
 | 設定ファイル | `plugins/Battleroyale/config.yml` |

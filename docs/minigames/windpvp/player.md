@@ -1,6 +1,6 @@
 <div class="audience-banner player">👤 プレイヤー向けページ — サーバーで遊ぶ全員向けの内容です。設定や導入は <a href="op.html">🛠️ OP・運営向けページ</a> をご覧ください。</div>
 
-# WindPvP（ウインドチャージPVP） ― 遊び方 { .page-player #windpvp-player }
+# ウインドPvP（ウインドチャージPVP） ― 遊び方 { .page-player #windpvp-player }
 
 無限ウインドチャージで相手を吹き飛ばし、場外へ落として撃破する残機制の個人戦です。全員が同じ装備でスタートし、最後の1人を目指します。
 
@@ -75,6 +75,7 @@
 
 | コマンド | 説明 |
 |---|---|
+| `/windpvp help` | コマンドの一覧を表示する（全員可） |
 | `/windpvp join` | ロビーに参加する（参加看板と同等・全員可） |
 | `/windpvp leave` | ロビーから離脱する（離脱看板と同等・全員可） |
 | `/windpvp start` | ゲームを開始する（開始看板と同等・全員可） |
@@ -102,4 +103,4 @@
 このゲームの設定・導入については OP向けページをご覧ください。
 
 [🛠️ OP・運営向けページへ](op.md){ .md-button }
-[← WindPvP 概要へ](index.md){ .md-button }
+[← ウインドPvP 概要へ](index.md){ .md-button }

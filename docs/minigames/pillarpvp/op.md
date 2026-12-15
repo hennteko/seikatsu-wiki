@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | PillarPvP |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/pillar`（エイリアス `/ipp`） |
+| メインコマンド | `/pillar`（エイリアス `/ipp`・`/一本柱PvP`・`/一本柱`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/PillarPvP/config.yml` |

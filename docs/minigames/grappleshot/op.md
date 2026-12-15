@@ -10,7 +10,7 @@ GrappleShot の導入・ロビー／各モードのスポーン・アイテム�
 |---|---|
 | プラグイン名 | GrappleShot |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/grapple` |
+| メインコマンド | `/grapple`（別名 `/グラップルショット`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/GrappleShot/config.yml`・`items.yml`・`messages.yml`（地点・看板は `arena.yml`） |
@@ -209,7 +209,7 @@ GrappleShot の導入・ロビー／各モードのスポーン・アイテム�
 
 全ミニゲーム共通の改修が入り、本ゲームにも適用されています。
 
-- **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【GRAPPLE SHOT】名前」になり、離脱で元に戻ります（`name-tag.display-name` / `name-tag.color`）。
+- **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【グラップルショット】名前」になり、離脱で元に戻ります（`name-tag.display-name` / `name-tag.color`）。
 - **参加/離脱の全体告知** … 参加時にサーバー全体へ通知します（`name-tag.announce-join` で切替）。
 - **同時参加は1ゲームまで** … 他ミニゲームに参加中は参加が拒否されます。サーバー共通のスコアボードタグで所有権を管理しています。
 - **退避データのファイル保存（LobbyInventory）** … ロビー入場時に退避した所持品をファイルに保存し、**サーバークラッシュ後の再ログインでも復元** します。異常時はOPが `/grapple lobbyfix <プレイヤー> [force]` で復旧できます。
@@ -227,7 +227,7 @@ GrappleShot の導入・ロビー／各モードのスポーン・アイテム�
 | `lobby-inventory.reset-health` | true | ロビー入場時に体力・満腹度を回復 |
 | `lobby-inventory.reset-exp` | true | ロビー入場時に経験値・レベルを0に |
 | `name-tag.enabled` | true | 参加中の名前表示を付ける |
-| `name-tag.display-name` | GRAPPLE SHOT | 「【】」に入れる正式名 |
+| `name-tag.display-name` | グラップルショット | 「【】」に入れる正式名 |
 | `name-tag.color` | GOLD | ゲーム名の色 |
 | `name-tag.announce-join` | true | サーバー全体への参加通知 |
 | `bedrock.wax-signs` | true | 登録看板を蝋引き（統合版でタップ時に編集画面を開かせない） |

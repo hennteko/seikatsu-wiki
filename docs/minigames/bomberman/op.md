@@ -9,7 +9,7 @@
 | 項目 | 値 |
 |---|---|
 | プラグイン名 | Bomberman |
-| メインコマンド | `/bomberman`（エイリアス `/bm`・`/bomber`） |
+| メインコマンド | `/bomberman`（エイリアス `/bm`・`/bomber`・`/ボンバーマン`） |
 | 依存プラグイン | なし（Geyser / Floodgate は任意） |
 | api-version | 26.1.2 |
 | 設定ファイル | `plugins/Bomberman/config.yml`・`plugins/Bomberman/puzzles.yml` |

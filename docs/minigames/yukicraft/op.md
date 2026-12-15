@@ -10,7 +10,7 @@ Yukicraft の導入・地点セットアップ・config・権限・管理コマ�
 |---|---|
 | プラグイン名 | Yukicraft |
 | api-version | 26.1.2 |
-| メインコマンド | `/yukicraft <join\|leave\|start\|status\|solo\|ranking\|stop\|setstartspawn\|setlobby\|setspawn\|setfield\|setsign\|reload\|lobbyfix\|wand\|menu>` |
+| メインコマンド | `/yukicraft <join\|leave\|start\|status\|solo\|ranking\|stop\|setstartspawn\|setlobby\|setspawn\|setfield\|setsign\|reload\|lobbyfix\|wand\|menu>`（別名 `/雪クラフト`） |
 | 依存プラグイン | なし（統合版対応のため Floodgate / Geyser-Spigot があれば自動連携する softdepend） |
 | 設定ファイル | `plugins/Yukicraft/config.yml`／ソロの記録 `plugins/Yukicraft/solo-records.yml`／ロビー退避 `plugins/Yukicraft/vault/<UUID>.yml`（1人1ファイル） |
 

@@ -9,7 +9,7 @@
 | 項目 | 値 |
 |---|---|
 | プラグイン名 | Inoubattle |
-| メインコマンド | `/inou` |
+| メインコマンド | `/inou`（別名 `/異能バトル`） |
 | api-version | 26.1.2 |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/Inoubattle/config.yml` |

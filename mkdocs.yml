@@ -111,7 +111,7 @@ nav:
           - 👤 プレイヤー向け: minigames/soccer/player.md
           - 🛠️ OP・運営向け: minigames/soccer/op.md
   - 02 個人戦・バトロワ:
-      - 1vs1:
+      - タイマン（1vs1）:
           - minigames/1vs1/index.md
           - 👤 プレイヤー向け: minigames/1vs1/player.md
           - 🛠️ OP・運営向け: minigames/1vs1/op.md
@@ -139,7 +139,7 @@ nav:
           - minigames/yukicraft/index.md
           - 👤 プレイヤー向け: minigames/yukicraft/player.md
           - 🛠️ OP・運営向け: minigames/yukicraft/op.md
-      - WindPvP（ウインドチャージPVP）:
+      - ウインドPvP（ウインドチャージPVP）:
           - minigames/windpvp/index.md
           - 👤 プレイヤー向け: minigames/windpvp/player.md
           - 🛠️ OP・運営向け: minigames/windpvp/op.md
@@ -151,7 +151,7 @@ nav:
           - minigames/grappleshot/index.md
           - 👤 プレイヤー向け: minigames/grappleshot/player.md
           - 🛠️ OP・運営向け: minigames/grappleshot/op.md
-      - Infinitri（弓の対戦）:
+      - インフィニトリ（弓の対戦）:
           - minigames/infinitri/index.md
           - 👤 プレイヤー向け: minigames/infinitri/player.md
           - 🛠️ OP・運営向け: minigames/infinitri/op.md

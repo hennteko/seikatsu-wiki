@@ -1,8 +1,8 @@
 <div class="audience-banner op">🛠️ OP・運営向けページ — 運営スタッフ向けの導入・設定情報です。遊び方は <a href="player.html">👤 プレイヤー向けページ</a> をご覧ください。</div>
 
-# Infinitri ― OP・運営ガイド { .page-op #infinitri-op }
+# インフィニトリ ― OP・運営ガイド { .page-op #infinitri-op }
 
-Infinitri の導入・ロビーと会場（範囲・FFA地点）・看板の設定・管理メニュー・config・権限・管理コマンドをまとめます。地点・会場・看板は管理メニューかコマンドで登録すると、すぐに `arena.yml` へ保存されます。
+インフィニトリ の導入・ロビーと会場（範囲・FFA地点）・看板の設定・管理メニュー・config・権限・管理コマンドをまとめます。地点・会場・看板は管理メニューかコマンドで登録すると、すぐに `arena.yml` へ保存されます。
 
 ## 基本情報
 
@@ -10,7 +10,7 @@ Infinitri の導入・ロビーと会場（範囲・FFA地点）・看板の設�
 |---|---|
 | プラグイン名 | Infinitri |
 | バージョン | 0.1.0（pom.xml） |
-| メインコマンド | `/infinitri`（別名 `/inf`） |
+| メインコマンド | `/infinitri`（別名 `/inf`・`/インフィニトリ`） |
 | api-version | 26.1.2 |
 | depend | `MiniGameMenu`（管理メニュー・看板の表記・告知・共通設定・共通の初期スポーン） |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
@@ -75,8 +75,8 @@ Infinitri の導入・ロビーと会場（範囲・FFA地点）・看板の設�
 
 | キー | 既定値 | 説明 |
 |---|---|---|
-| `name-tag.display-name` | Infinitri | 正式名称（看板・告知・名前表示・管理ツールに使う） |
-| `name-tag.color` | GOLD | 【Infinitri】の文字の色 |
+| `name-tag.display-name` | インフィニトリ | 正式名称（看板・告知・名前表示・管理ツールに使う） |
+| `name-tag.color` | GOLD | 【インフィニトリ】の文字の色 |
 | `min-players` | 2 | 試合を始めるのに必要な最低人数 |
 | `max-players` | 0 | 1試合に入れる最大人数（0＝上限なし。超えた人はロビーで次の試合を待つ） |
 | `countdown` | 5 | 開始カウントダウンの秒数 |
@@ -136,4 +136,4 @@ Infinitri の導入・ロビーと会場（範囲・FFA地点）・看板の設�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← Infinitri 概要へ](index.md){ .md-button }
+[← インフィニトリ 概要へ](index.md){ .md-button }

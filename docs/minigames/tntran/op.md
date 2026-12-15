@@ -11,7 +11,7 @@ Tntran の導入・設定ツール・会場のセットアップ（複数会場�
 | プラグイン名 | Tntran |
 | バージョン | 1.3 |
 | api-version | 26.1.2 |
-| メインコマンド | `/tntran` |
+| メインコマンド | `/tntran`（別名 `/TNTラン`） |
 | 依存プラグイン | なし（floodgate / Geyser-Spigot は任意） |
 | 設定ファイル | `plugins/Tntran/config.yml` |
 | 記録ファイル | `plugins/Tntran/solo-records.yml`（ソロの記録） |
@@ -321,7 +321,7 @@ OP権限で、**設定したい場所に立って** 実行します（実行位�
 ## status の見方
 
 ```text
-=== TNTRAN 設定状況 ===
+=== TNTラン 設定状況 ===
 --- 地点設定 ---
 初期スポーン: 設定済み
 ロビー: 設定済み
