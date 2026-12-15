@@ -319,7 +319,7 @@ OP権限（`kakurenbo.admin`）で、設定したい場所に **立って／対�
 
 | 権限 | 既定 | 用途 |
 |---|---|---|
-| `kakurenbo.admin` | OP | wand・menu・setsign系・setlobby・setspawn系・setstage・setfield・setmax・setmin・settime・setdelay・addblock・removeblock・stop・reload・forceunlock・join/leave/solo の他プレイヤー指定・ranking reset |
+| `kakurenbo.admin` | OP | wand・menu・setsign系・setlobby・setspawn系・setstage・setfield・setmax・setmin・settime・setdelay・addblock・removeblock・stop・reload・lobbyfix・join/leave/solo の他プレイヤー指定・ranking reset |
 | `kakurenbo.play` | 全員 | ゲームへの参加（`join`） |
 
 !!! note "join / leave / start / status / solo / ranking は権限不要で全員可"
@@ -347,7 +347,7 @@ OP権限（`kakurenbo.admin`）で、設定したい場所に **立って／対�
 | `/kakurenbo addblock` / `removeblock` | `kakurenbo.admin` | 手持ちブロックを擬態パレットに追加 / 削除 |
 | `/kakurenbo stop` | `kakurenbo.admin` | 強制停止（通常戦・ソロとも）。勝敗・記録なしで止め、在籍者をロビーへ戻す（**在籍は解除しない**）。ソロ挑戦者にはソロメニューを開き直す |
 | `/kakurenbo reload` | `kakurenbo.admin` | config を再読み込み |
-| `/kakurenbo forceunlock <プレイヤー>` | `kakurenbo.admin` | 他ゲーム参加中フラグが異常に残った場合の強制解除（コンソール可） |
+| `/kakurenbo lobbyfix <プレイヤー> [force]` | `kakurenbo.admin` | 持ち物の手動復元と、異常で残った参加中フラグの解除（コンソール可）。ほかのゲームに参加中のときは `force` で確定（旧名 `forceunlock` も使えます） |
 
 ## トラブルシューティング
 
@@ -377,7 +377,7 @@ OP権限（`kakurenbo.admin`）で、設定したい場所に **立って／対�
 
 - **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【ゲーム名】名前」になり、離脱で元に戻ります（表示名は config の `display-name`）。
 - **参加/離脱の全体告知** … 参加・離脱時にサーバー全体へ「【ゲーム名】名前 が参加しました (N人)」等を通知します。
-- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/<コマンド> forceunlock <プレイヤー>` で解除できます。
+- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/<コマンド> lobbyfix <プレイヤー>` で解除できます。
 - **退避データのファイル保存** … ロビー入場時に退避した所持品を `plugins/<プラグイン>/vault/<UUID>.yml` に保存し、**サーバークラッシュ後の再ログインでも復元** します（退避・復元は各1回、試合終了時は復元しません）。
 
 ### 追加された config キー

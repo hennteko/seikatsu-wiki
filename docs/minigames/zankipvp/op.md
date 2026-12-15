@@ -193,7 +193,6 @@ OP権限で、設定したい場所に **その場に立って** 以下のコマ
 | `/zankipvp solo <名前> [モード] [難易度]` | 指定プレイヤーをソロに参加させる（コンソール・コマンドブロック可） |
 | `/zankipvp stop` | 進行中の試合を強制停止する。在籍者はロビーへ戻すが **在籍は維持**（ソロの挑戦者にはメニューを開く・コマンドブロック対応） |
 | `/zankipvp lobbyfix <名前> [force]` | 退避した持ち物を手動で復元する。`force` を付けると退避データを破棄し、参加中フラグ・名前表示も解除する |
-| `/zankipvp forceunlock <名前> [confirm]` | 参加中フラグ（他ゲーム参加ロック）を強制解除する（`lobbyfix` の旧名。他ゲームに参加中のときは `confirm` で確定） |
 | `/zankipvp ranking reset <名前\|all> [モード\|all] [難易度\|all]` | ソロの記録を消す（コンソール可・コマンドブロック不可） |
 | `/zankipvp setzanki <数字>` | 初期残機数を設定（1以上・config保存） |
 | `/zankipvp setprotection <秒>` | リスポーン無敵時間を設定（0以上・config保存） |
@@ -213,7 +212,7 @@ OP権限で、設定したい場所に **その場に立って** 以下のコマ
 | `zankipvp.admin` | OP | 設定・管理コマンドの使用権限、看板の登録・破壊、他プレイヤーの join/leave/solo 操作、ソロ記録のリセット |
 
 !!! note "実装と権限の対応について"
-    `join`・`leave`（自分自身）・`start`・`solo`（自分自身）・`ranking solo`・`status`・`stats` は **権限不要で全プレイヤーが実行可能** です（`join`・`leave`・`start`・`solo` は看板の右クリックと同等、`status`・`stats`・`ranking solo` は読み取り専用）。それ以外の設定・管理コマンド（`setspawn`・`setlobby`・`setfield`・`setstartspawn`・`setsign`（`delete` 含む）・`stop`・`lobbyfix`・`forceunlock`・`ranking reset`・`setzanki`・`setprotection`・`setmax`・`setmin`・`reload`）と、`join`・`leave`・`solo` への **他プレイヤー名指定** は `zankipvp.admin` が必要です。`stop` 等はコマンドブロック／コンソールからも実行できます（`ranking reset` はコマンドブロック不可）。
+    `join`・`leave`（自分自身）・`start`・`solo`（自分自身）・`ranking solo`・`status`・`stats` は **権限不要で全プレイヤーが実行可能** です（`join`・`leave`・`start`・`solo` は看板の右クリックと同等、`status`・`stats`・`ranking solo` は読み取り専用）。それ以外の設定・管理コマンド（`setspawn`・`setlobby`・`setfield`・`setstartspawn`・`setsign`（`delete` 含む）・`stop`・`lobbyfix`・`ranking reset`・`setzanki`・`setprotection`・`setmax`・`setmin`・`reload`）と、`join`・`leave`・`solo` への **他プレイヤー名指定** は `zankipvp.admin` が必要です。`stop` 等はコマンドブロック／コンソールからも実行できます（`ranking reset` はコマンドブロック不可）。
 
 ## ゲームの運営
 
@@ -247,7 +246,7 @@ OP権限で、設定したい場所に **その場に立って** 以下のコマ
 
 - **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【ゲーム名】名前」になり、離脱で元に戻ります（表示名は config の `display-name`）。
 - **参加/離脱の全体告知** … 参加・離脱時にサーバー全体へ「【ゲーム名】名前 が参加しました (N人)」等を通知します。
-- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/zankipvp lobbyfix <プレイヤー>`（または旧名 `/zankipvp forceunlock <プレイヤー>`）で解除・持ち物復元できます。
+- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/zankipvp lobbyfix <プレイヤー>`で解除・持ち物復元できます。
 - **退避データのファイル保存** … ロビー入場時に退避した所持品を `plugins/<プラグイン>/vault/<UUID>.yml` に保存し、**サーバークラッシュ後の再ログインでも復元** します（退避・復元は各1回、試合終了時は復元しません）。退避の書き込みに失敗した場合は参加を中止します（文言は `messages.vault-save-failed`）。
 - **統合版対応** … Geyser/Floodgate 環境の統合版プレイヤーを判定し、登録看板を waxed（編集画面が開かない）にする・発光の代わりに ActionBar や粒で方角を示す・ネザースターを持ってスニークでメニューを開くなど、統合版でも操作できるようにしています。
 

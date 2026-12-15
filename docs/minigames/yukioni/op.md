@@ -11,7 +11,7 @@ Yukioni の導入・初期設定・config・権限・管理コマンドをまと
 | プラグイン名 | Yukioni |
 | 説明 | 雪鬼ごっこミニゲームプラグイン |
 | api-version | 26.1.2 |
-| メインコマンド | `/yukioni <join\|leave\|start\|status\|stats\|setstartspawn\|setlobby\|setfield\|setsign\|setmax\|setmin\|settime\|setdelay\|wand\|menu\|stop\|reload\|forceunlock>`（join/leave/start/status/statsは全員可）／別名 `/雪鬼` |
+| メインコマンド | `/yukioni <join\|leave\|start\|status\|stats\|setstartspawn\|setlobby\|setfield\|setsign\|setmax\|setmin\|settime\|setdelay\|wand\|menu\|stop\|reload\|lobbyfix>`（join/leave/start/status/statsは全員可）／別名 `/雪鬼` |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/Yukioni/config.yml` |
 | 座標保存ファイル | `plugins/Yukioni/locations.yml`（自動生成・自動保存） |
@@ -166,7 +166,7 @@ game:
 | `/yukioni status` | 全員 | 設定状況を確認する（読み取り専用） |
 | `/yukioni stats [名前]` | 全員 | 成績を確認する（読み取り専用） |
 | `/yukioni reload` | `yukioni.admin` | config.yml を再読み込み |
-| `/yukioni forceunlock <名前>` | `yukioni.admin` | 他ゲーム参加中フラグが異常で残った場合に強制解除 |
+| `/yukioni lobbyfix <プレイヤー> [force]` | `yukioni.admin` | 持ち物の手動復元と、異常で残った参加中フラグの解除（コンソール可）。ほかのゲームに参加中のときは `force` で確定（旧名 `forceunlock` も使えます） |
 
 !!! note "ゲームの開始について"
     プレイヤーがロビー看板から参加し、`min-players` 以上集まったら `/yukioni start` で開始します。`start` は全員可（コンソール／コマンドブロックからも実行可）で、人数が不足している場合は開始できません。異常時は `/yukioni stop` で強制終了できます（`stop` はOP限定）。
@@ -203,7 +203,7 @@ game:
 
 - **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【ゲーム名】名前」になり、離脱で元に戻ります（表示名は config の `display-name`）。
 - **参加/離脱の全体告知** … 参加・離脱時にサーバー全体へ「【ゲーム名】名前 が参加しました (N人)」等を通知します。
-- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/<コマンド> forceunlock <プレイヤー>` で解除できます。
+- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/<コマンド> lobbyfix <プレイヤー>` で解除できます。
 - **退避データのファイル保存** … ロビー入場時に退避した所持品を `plugins/<プラグイン>/vault/<UUID>.yml` に保存し、**サーバークラッシュ後の再ログインでも復元** します（退避・復元は各1回、試合終了時は復元しません）。
 
 ### 追加された config キー

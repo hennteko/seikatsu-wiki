@@ -187,7 +187,7 @@
 | `/powerwash testwasher` | テスト用の高圧洗浄機を入手 |
 | `/powerwash status [識別子]` | 設定・洗浄状況を確認（全員可） |
 | `/powerwash reload` | 設定を再読み込み |
-| `/powerwash forceunlock <プレイヤー> [confirm]` | 参加中フラグの強制解除・退避データの復元（コンソール可） |
+| `/powerwash lobbyfix <プレイヤー> [force]` | 持ち物の手動復元と、異常で残った参加中フラグの解除（コンソール可）。ほかのゲームに参加中のときは `force` で確定（旧名 `forceunlock` も使えます） |
 
 プレイヤー用（全員可）は `/powerwash join`・`/powerwash leave`・`/powerwash start <識別子> [分]`・`/powerwash solo [ステージ\|retire]`・`/powerwash ranking [ステージ]`・`/powerwash status`・`/powerwash help` です。
 
@@ -195,7 +195,7 @@
 
 | 権限ノード | 既定 | 用途 |
 |---|---|---|
-| `powerwash.admin` | OP | セットアップ・運営系（wand/create/setfield/setspawn/scan/dirt/removecells/setlobby/setstartspawn/setsign/stop/`solo reset`/reload/testwasher/forceunlock） |
+| `powerwash.admin` | OP | セットアップ・運営系（wand/create/setfield/setspawn/scan/dirt/removecells/setlobby/setstartspawn/setsign/stop/`solo reset`/reload/testwasher/lobbyfix） |
 
 `/powerwash join`・`/powerwash leave`・`/powerwash start`・`/powerwash solo`・`/powerwash ranking`・`/powerwash status`・`/powerwash help` は権限不要で全員が使えます。
 
@@ -207,7 +207,7 @@
 
 - **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【ゲーム名】名前」になり、離脱で元に戻ります（表示名は config の `display-name`）。
 - **参加/離脱の全体告知** … 参加・離脱時にサーバー全体へ「【ゲーム名】名前 が参加しました (N人)」等を通知します。
-- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/<コマンド> forceunlock <プレイヤー>` で解除できます。
+- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/<コマンド> lobbyfix <プレイヤー>` で解除できます。
 - **退避データのファイル保存** … ロビー入場時に退避した所持品を `plugins/<プラグイン>/vault/<UUID>.yml` に保存し、**サーバークラッシュ後の再ログインでも復元** します（退避・復元は各1回、試合終了時は復元しません）。パワーウォッシュ は旧 `players.yml` を起動時に vault へ移行します（旧ファイルは `players.yml.migrated` へ改名）。
 
 ### 追加された config キー

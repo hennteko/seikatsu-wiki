@@ -365,7 +365,7 @@ v3.2 で、1人でも遊べる **ソロモード** が追加されました。�
 | `/dorokei setsign delete` | OP | 視線先の看板の登録を解除する |
 | `/dorokei stop` | OP | 進行中の試合（通常・ソロ）を強制停止する |
 | `/dorokei reload` | OP | config.yml を読み直す（看板・ソロ設定も再反映） |
-| `/dorokei forceunlock <名前> [confirm]` | OP | 他ゲーム参加中フラグが異常で残った場合に強制解除する |
+| `/dorokei lobbyfix <プレイヤー> [force]` | OP | 持ち物の手動復元と、異常で残った参加中フラグの解除（コンソール可）。ほかのゲームに参加中のときは `force` で確定（旧名 `forceunlock` も使えます） |
 | `/dorokei start` | 全員 | ゲームを開始する（コマンドブロック可・`gamestart` も可） |
 | `/dorokei solo [難易度]` | 全員 | ソロモードに入る（引数省略でメニュー・難易度指定で即開始） |
 | `/dorokei solotop [難易度]` | 全員 | ソロモードのランキングを表示する |
@@ -384,7 +384,7 @@ v3.2 で、1人でも遊べる **ソロモード** が追加されました。�
 
 | 権限 | 既定 | 用途 |
 |---|---|---|
-| `dorokei.admin` | OP | セットアップ系（`setstartspawn` / `setlobby` / `setfield` / `setjail` / `addchest` / `removechest`） / ソロ地点（`setspawn` / `sethideout` / `settreasure` / `setpatrol` / `setjailexit`） / 数値設定（`setcop` / `settime` / `setmax` / `setmin` / `setresultwait` / `loadout`） / 看板系（`setsign` join/leave/start/solo/delete） / `delete` / `wand` / `menu` / `stop` / `reload` / `forceunlock` / 他プレイヤーの `join` / `leave` の実行 |
+| `dorokei.admin` | OP | セットアップ系（`setstartspawn` / `setlobby` / `setfield` / `setjail` / `addchest` / `removechest`） / ソロ地点（`setspawn` / `sethideout` / `settreasure` / `setpatrol` / `setjailexit`） / 数値設定（`setcop` / `settime` / `setmax` / `setmin` / `setresultwait` / `loadout`） / 看板系（`setsign` join/leave/start/solo/delete） / `delete` / `wand` / `menu` / `stop` / `reload` / `lobbyfix` / 他プレイヤーの `join` / `leave` の実行 |
 
 !!! note "全員可コマンドについて"
     `/dorokei start`・`join`（自分）・`leave`（自分）・`solo`・`solotop`・`status`・`list`・`stats` は **権限不要で誰でも実行できます**（読み取りや自分の操作のため権限チェックなし）。他プレイヤーを指定する `/dorokei join <名前>` / `leave <名前>` のみ OP 限定です。看板の右クリック（参加／離脱／開始／ソロ）も従来どおり権限不要で利用できます。
@@ -453,7 +453,7 @@ v3.2 で、1人でも遊べる **ソロモード** が追加されました。�
 
 - **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【ゲーム名】名前」になり、離脱で元に戻ります（表示名は config の `display-name`）。
 - **参加/離脱の全体告知** … 参加・離脱時にサーバー全体へ「【ゲーム名】名前 が参加しました (N人)」等を通知します。
-- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/<コマンド> forceunlock <プレイヤー>` で解除できます。
+- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/<コマンド> lobbyfix <プレイヤー>` で解除できます。
 - **退避データのファイル保存** … ロビー入場時に退避した所持品を `plugins/<プラグイン>/vault/<UUID>.yml` に保存し、**サーバークラッシュ後の再ログインでも復元** します（退避・復元は各1回、試合終了時は復元しません）。
 
 ### 追加された config キー

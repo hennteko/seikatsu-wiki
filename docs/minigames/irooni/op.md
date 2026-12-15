@@ -222,10 +222,10 @@ OP権限（`colortag.admin`）で、設定したい場所に **立って／対�
 
 | 権限 | 既定 | 用途 |
 |---|---|---|
-| `colortag.admin` | OP | `/colortag` の **設定系**（setsign・setlobby・setspawn系・setstage・setfield・setzanki・settime・setdelay・setmax・setmin）、**`wand`・`menu`・`stop`・`reload`・`forceunlock`**、および `join` / `leave` での **他プレイヤー指定** |
+| `colortag.admin` | OP | `/colortag` の **設定系**（setsign・setlobby・setspawn系・setstage・setfield・setzanki・settime・setdelay・setmax・setmin）、**`wand`・`menu`・`stop`・`reload`・`lobbyfix`**、および `join` / `leave` での **他プレイヤー指定** |
 
 !!! note "join / leave / start / status / stats / solo / solotop は全員・設定系と stop/reload は権限必要"
-    `/colortag join` / `leave` / `start` / `status` / `stats` / `solo` / `solotop` は **権限不要で全員が使用可能** です（看板クリックでも join/leave/oni/start/solo の操作ができます）。鬼立候補は看板（鬼立候補看板）専用です。一方、設定系サブコマンド（setsign・setlobby・setstartspawn・setspawn・setstage・setfield・setzanki・settime・setdelay・setmax・setmin）と **`wand`・`menu`・`stop`・`reload`・`forceunlock`**、`join` / `leave` で **他プレイヤー名を指定** する操作は `colortag.admin`（既定OP）が必要です。`status`（設定状況）と `stats`（成績）は閲覧のみで全員可です。
+    `/colortag join` / `leave` / `start` / `status` / `stats` / `solo` / `solotop` は **権限不要で全員が使用可能** です（看板クリックでも join/leave/oni/start/solo の操作ができます）。鬼立候補は看板（鬼立候補看板）専用です。一方、設定系サブコマンド（setsign・setlobby・setstartspawn・setspawn・setstage・setfield・setzanki・settime・setdelay・setmax・setmin）と **`wand`・`menu`・`stop`・`reload`・`lobbyfix`**、`join` / `leave` で **他プレイヤー名を指定** する操作は `colortag.admin`（既定OP）が必要です。`status`（設定状況）と `stats`（成績）は閲覧のみで全員可です。
 
 ## コマンド一覧
 
@@ -266,10 +266,10 @@ OP権限（`colortag.admin`）で、設定したい場所に **立って／対�
 | `/colortag menu` | 管理メニュー（GUI）を開く |
 | `/colortag stop` | 進行中の試合を強制停止（結果発表・成績記録なしで即ロビーへ） |
 | `/colortag reload` | config.yml を再読み込み（ソロ設定・看板も再反映） |
-| `/colortag forceunlock <名前> [confirm]` | 他ゲーム参加中フラグが異常で残った場合に強制解除 |
+| `/colortag lobbyfix <プレイヤー> [force]` | 持ち物の手動復元と、異常で残った参加中フラグの解除（コンソール可）。ほかのゲームに参加中のときは `force` で確定（旧名 `forceunlock` も使えます） |
 
 !!! tip "TAB補完に対応"
-    `/colortag` のサブコマンド（管理者には設定系も表示）、`setsign` の種別（join/leave/oni/start/solo/delete）、`setfield` の番号（1/2）、`solo` / `solotop` の難易度、`join` / `leave` / `stats` / `forceunlock` のオンラインプレイヤー名はTAB補完できます。
+    `/colortag` のサブコマンド（管理者には設定系も表示）、`setsign` の種別（join/leave/oni/start/solo/delete）、`setfield` の番号（1/2）、`solo` / `solotop` の難易度、`join` / `leave` / `stats` / `lobbyfix` のオンラインプレイヤー名はTAB補完できます。
 
 ## 成績の記録（stats.yml）
 
@@ -313,7 +313,7 @@ OP権限（`colortag.admin`）で、設定したい場所に **立って／対�
 
 - **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【ゲーム名】名前」になり、離脱で元に戻ります（表示名は config の `display-name`）。
 - **参加/離脱の全体告知** … 参加・離脱時にサーバー全体へ「【ゲーム名】名前 が参加しました (N人)」等を通知します。
-- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/<コマンド> forceunlock <プレイヤー>` で解除できます。
+- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/<コマンド> lobbyfix <プレイヤー>` で解除できます。
 - **退避データのファイル保存** … ロビー入場時に退避した所持品を `plugins/<プラグイン>/vault/<UUID>.yml` に保存し、**サーバークラッシュ後の再ログインでも復元** します（退避・復元は各1回、試合終了時は復元しません）。
 
 ### 追加された config キー

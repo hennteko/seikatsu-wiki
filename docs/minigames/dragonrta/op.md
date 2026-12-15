@@ -262,7 +262,7 @@ DragonRTA の導入・ワールド作成／事前生成・シードプリセッ�
 | `/drta solo <プレイヤー> [rta [プリセット]]` | 指定した人をソロに参加させてメニューを開かせる（rta ですぐ開始）。コンソール・コマンドブロックからも可 |
 | `/drta ranking reset <プレイヤー\|all> [rta\|all] [プリセット\|all]` | ソロの記録を消す。絞らずに消すと「前回の結果」も消える |
 | `/drta stop` | チーム戦を強制終了（ソロRTAは止めない） |
-| `/drta forceunlock <プレイヤー>` | 参加ロック（他ゲーム参加中フラグ）を強制解除 |
+| `/drta lobbyfix <プレイヤー> [force]` | 持ち物の手動復元と、異常で残った参加中フラグの解除（コンソール可）。ほかのゲームに参加中のときは `force` で確定 |
 | `/drta check` | 設定・整合性のチェック |
 | `/drta status` | 設定状況・現在の状況を確認（全員可） |
 
@@ -270,14 +270,14 @@ DragonRTA の導入・ワールド作成／事前生成・シードプリセッ�
 
 | 権限ノード | 既定 | 用途 |
 |---|---|---|
-| `dragonrta.admin` | OP | ワールド作成・事前生成・プリセット・看板設置・強制停止・forceunlock・check など管理系すべて |
+| `dragonrta.admin` | OP | ワールド作成・事前生成・プリセット・看板設置・強制停止・lobbyfix・check など管理系すべて |
 
 !!! info "権限不要で全員が使えるコマンド"
     `/drta join`・`/drta leave`・`/drta start`・`/drta status`・`/drta team`・`/drta spectate`・`/drta surrender`・`/drta compass`・`/drta records`・`/drta solo`・`/drta solo rta`・`/drta ranking solo` は権限チェックがなく、全プレイヤーが使えます（`/drta solo <プレイヤー>` で他人を指定できるのは OP・コンソール・コマンドブロックだけ）。
 
 ## 全ゲーム共通の改修（2026-09）
 
-DragonRTA も全ミニゲーム共通の改修に対応しています（名前表示「【エンドラRTA】名前」、参加/離脱の全体告知、同時参加は1ゲームまで＝他ゲーム参加中は拒否・`/drta forceunlock` で解除、退避データの `plugins/DragonRTA/vault/` へのファイル保存とクラッシュ後復元）。config の `display-name`・`messages.*` は自動追記に対応します。
+DragonRTA も全ミニゲーム共通の改修に対応しています（名前表示「【エンドラRTA】名前」、参加/離脱の全体告知、同時参加は1ゲームまで＝他ゲーム参加中は拒否・`/drta lobbyfix` で解除、退避データの `plugins/DragonRTA/vault/` へのファイル保存とクラッシュ後復元）。config の `display-name`・`messages.*` は自動追記に対応します。
 
 ## トラブルシューティング
 
@@ -285,7 +285,7 @@ DragonRTA も全ミニゲーム共通の改修に対応しています（名前�
     `/drta status` と `/drta check` を確認してください。ロビー・試合用ワールド（`world create`）・プリセットが必要です。事前生成が終わっていないと開始に時間がかかることがあります。
 
 ??? failure "参加できない（他ゲーム参加中と出る）"
-    別のミニゲームに参加中です。そちらを離脱してください。異常でロックが残った場合は `/drta forceunlock <プレイヤー>` で解除できます。
+    別のミニゲームに参加中です。そちらを離脱してください。異常でロックが残った場合は `/drta lobbyfix <プレイヤー>` で解除できます。
 
 ??? failure "ソロRTAを始められない"
     ソロメニューの開始ボタンに理由が出ます。「チーム戦の参加者が待機中」の場合は、ロビーに残っているチーム戦の参加者が離脱するか `/drta solo` でソロに切り替えると始められます。「使用済み」の場合は `/drta world create <プリセット>` で作り直すか、`world.auto-recreate-after-end` を ON にしてください。

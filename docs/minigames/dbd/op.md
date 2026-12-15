@@ -298,7 +298,7 @@ killer-allocation:
 
 ## コマンド一覧
 
-`join` / `leave` / `start` / `status` / `perk` / `killer` / `solo` は **全プレイヤー** が利用でき、それ以外のセットアップ・管理コマンドは `dbd.admin`（既定OP）が必要です。地点・設備・看板系のコマンドは **ゲーム内（プレイヤー）** から実行してください（`stop` / `forceunlock` のみコンソールからも可）。
+`join` / `leave` / `start` / `status` / `perk` / `killer` / `solo` は **全プレイヤー** が利用でき、それ以外のセットアップ・管理コマンドは `dbd.admin`（既定OP）が必要です。地点・設備・看板系のコマンドは **ゲーム内（プレイヤー）** から実行してください（`stop` / `lobbyfix` のみコンソールからも可）。
 
 | コマンド | 必要権限 | 説明 |
 |---|---|---|
@@ -324,10 +324,10 @@ killer-allocation:
 | `/dbd setgate <1\|2>` | dbd.admin | 視線先のブロックを脱出ゲートに設定する |
 | `/dbd setsign <join\|leave\|start [識別子]\|perk\|solo\|delete>` | dbd.admin | 視線先の看板を各種看板（参加／離脱／開始／パーク／ソロ）に登録／解除する |
 | `/dbd stop` | dbd.admin | 試合を強制終了する（ソロ挑戦の中止・停止も含む／コンソール可） |
-| `/dbd forceunlock <プレイヤー> [confirm]` | dbd.admin | 他ゲーム参加中フラグを強制解除する（コンソール可） |
+| `/dbd lobbyfix <プレイヤー> [force]` | dbd.admin | 持ち物の手動復元と、異常で残った参加中フラグの解除（コンソール可）。ほかのゲームに参加中のときは `force` で確定（旧名 `forceunlock` も使えます） |
 
 !!! tip "タブ補完に対応しています"
-    `/dbd` の第1引数（サブコマンド）、`setspawn`（`killer` / `survivor`）、`setfield` / `setgate`（`1` / `2`）、`setsign`（`join` / `leave` / `start` / `perk` / `solo` / `delete`）、`setspawn survivor`（`clear`）、`solo`（`survivor`）、`solo survivor`（難易度）、`forceunlock`（プレイヤー名 / `confirm`）はタブ補完に対応しています。管理者用のサブコマンドは `dbd.admin` を持つ場合のみ補完候補に表示されます。
+    `/dbd` の第1引数（サブコマンド）、`setspawn`（`killer` / `survivor`）、`setfield` / `setgate`（`1` / `2`）、`setsign`（`join` / `leave` / `start` / `perk` / `solo` / `delete`）、`setspawn survivor`（`clear`）、`solo`（`survivor`）、`solo survivor`（難易度）、`lobbyfix`（プレイヤー名 / `force`）はタブ補完に対応しています。管理者用のサブコマンドは `dbd.admin` を持つ場合のみ補完候補に表示されます。
 
 ## 権限ノード
 
@@ -335,10 +335,10 @@ killer-allocation:
 
 | 権限 | 既定 | 用途 |
 |---|---|---|
-| `dbd.admin` | OP | セットアップ（地点・発電機・フック・板・窓・ゲート・ハッチ）・看板登録系・`wand`・`stop`・`forceunlock` |
+| `dbd.admin` | OP | セットアップ（地点・発電機・フック・板・窓・ゲート・ハッチ）・看板登録系・`wand`・`stop`・`lobbyfix` |
 
 !!! note "プレイヤー操作について"
-    `join` / `leave` / `start` / `status` / `perk` / `killer` / `solo` は **権限チェックを行わず全員が実行できます**（参加看板・開始看板・ソロ看板のクリックも同様）。`/dbd start` も誰でも実行できるため、開始を制限したい場合は運用でカバーするか、権限プラグイン等でコマンド自体を制限してください。セットアップ・`wand`・`stop`・`forceunlock` は `dbd.admin`（既定OP）が必要です。
+    `join` / `leave` / `start` / `status` / `perk` / `killer` / `solo` は **権限チェックを行わず全員が実行できます**（参加看板・開始看板・ソロ看板のクリックも同様）。`/dbd start` も誰でも実行できるため、開始を制限したい場合は運用でカバーするか、権限プラグイン等でコマンド自体を制限してください。セットアップ・`wand`・`stop`・`lobbyfix` は `dbd.admin`（既定OP）が必要です。
 
 ## 実装状況
 
@@ -394,7 +394,7 @@ killer-allocation:
 
 - **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【ゲーム名】名前」になり、離脱で元に戻ります（表示名は config の `display-name`）。
 - **参加/離脱の全体告知** … 参加・離脱時にサーバー全体へ「【ゲーム名】名前 が参加しました (N人)」等を通知します。
-- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/<コマンド> forceunlock <プレイヤー>` で解除できます。
+- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/<コマンド> lobbyfix <プレイヤー>` で解除できます。
 - **退避データのファイル保存** … ロビー入場時に退避した所持品を `plugins/<プラグイン>/vault/<UUID>.yml` に保存し、**サーバークラッシュ後の再ログインでも復元** します（退避・復元は各1回、試合終了時は復元しません）。
 
 ### 追加された config キー

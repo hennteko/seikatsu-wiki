@@ -170,7 +170,7 @@ Yukigassen の導入・地点のセットアップ・config・権限・管理コ
 | `/yukigassen wand` | 管理ツール（ブレイズロッド）を受け取る（右クリックで管理メニュー） |
 | `/yukigassen menu` | 管理メニューを開く（在籍中も可） |
 | `/yukigassen reload` | config.yml を再読み込みする（試合中は不可） |
-| `/yukigassen forceunlock <player> [confirm]` | 参加中フラグの強制解除・退避データの復元 |
+| `/yukigassen lobbyfix <プレイヤー> [force]` | 持ち物の手動復元と、異常で残った参加中フラグの解除（コンソール可）。ほかのゲームに参加中のときは `force` で確定 |
 | `/yukigassen setzanki <数>` | 初期残機数を設定する（config に保存） |
 | `/yukigassen setmax <数>` | 最大参加人数を設定する（config に保存） |
 | `/yukigassen setmin <数>` | 最小開始人数を設定する（config に保存） |
@@ -201,7 +201,7 @@ Yukigassen の導入・地点のセットアップ・config・権限・管理コ
 
 | 権限 | 既定 | 用途 |
 |---|---|---|
-| `yukigassen.admin` | OP | stop・wand・menu・reload・forceunlock・setzanki・setmax・setmin・setcpu・setstartspawn・setlobby・setspawn・setfield・setsign（delete含む）・ranking reset、および join/leave/solo での他プレイヤー指定。`join`/`leave`/`start`/`solo`（自分対象）/`ranking solo`/`status`/`stats`（自分対象）は権限不要 |
+| `yukigassen.admin` | OP | stop・wand・menu・reload・lobbyfix・setzanki・setmax・setmin・setcpu・setstartspawn・setlobby・setspawn・setfield・setsign（delete含む）・ranking reset、および join/leave/solo での他プレイヤー指定。`join`/`leave`/`start`/`solo`（自分対象）/`ranking solo`/`status`/`stats`（自分対象）は権限不要 |
 
 ## トラブルシューティング
 
@@ -225,7 +225,7 @@ Yukigassen の導入・地点のセットアップ・config・権限・管理コ
 
 - **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【ゲーム名】名前」になり、離脱で元に戻ります（表示名は config の `display-name`）。
 - **参加/離脱の全体告知** … 参加・離脱時にサーバー全体へ「【ゲーム名】名前 が参加しました (N人)」等を通知します。
-- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/<コマンド> forceunlock <プレイヤー>` で解除できます。
+- **同時参加は1ゲームまで** … 他ゲームに参加中は参加が拒否されます（「【○○】に参加中です」）。異常で参加ロックが残った場合はOPが `/<コマンド> lobbyfix <プレイヤー>` で解除できます。
 - **退避データのファイル保存** … ロビー入場時に退避した所持品を `plugins/<プラグイン>/vault/<UUID>.yml` に保存し、**サーバークラッシュ後の再ログインでも復元** します（退避・復元は各1回、試合終了時は復元しません）。
 
 ### 追加された config キー
