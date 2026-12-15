@@ -10,7 +10,7 @@ DanmakuRaid の導入・アリーナ設定・看板・弾幕パターン・ボ�
 |---|---|
 | プラグイン名 | DanmakuRaid |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/danmaku`（別名 `/dmk`） |
+| メインコマンド | `/danmaku`（別名 `/dmk`・`/弾幕レイド`・`/弾幕`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/DanmakuRaid/config.yml` ほか（下表） |
@@ -278,7 +278,7 @@ DanmakuRaid の導入・アリーナ設定・看板・弾幕パターン・ボ�
 
 全ミニゲーム共通の改修が入り、本ゲームにも適用されています（共通クラス `MinigameCommon`）。
 
-- **名前表示** … 参加中は名前が「【DANMAKU RAID】名前」になり、離脱で元に戻ります（`display-name`）。
+- **名前表示** … 参加中は名前が「【弾幕レイド】名前」になり、離脱で元に戻ります（`display-name`）。
 - **参加/離脱の全体告知** … 参加時にサーバー全体へ通知します（`messages.join-broadcast` / `leave-broadcast`）。
 - **同時参加は1ゲームまで** … 他ミニゲームに参加中は参加が拒否されます（`messages.already-in-other-game`）。
 - **退避データのファイル保存（PlayerVault）** … ロビー入場時に退避した所持品をファイルに保存し、クラッシュ後の再ログインでも復元します。異常時は `/danmaku lobbyfix <プレイヤー> [force]` で復旧できます。

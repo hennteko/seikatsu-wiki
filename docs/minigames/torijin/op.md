@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | ToriJin |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/tori`（別名 `/torijin`） |
+| メインコマンド | `/tori`（別名 `/torijin`・`/鳥人間コンテスト`・`/鳥人間`） |
 | api-version | 26.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/ToriJin/config.yml` |

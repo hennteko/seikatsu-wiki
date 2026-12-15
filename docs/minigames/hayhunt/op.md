@@ -10,7 +10,7 @@ HayHunt（干し草の針さがし）の導入・ロビー／山の設定・看�
 |---|---|
 | プラグイン名 | HayHunt |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/hayhunt`（短縮 `/hh`） |
+| メインコマンド | `/hayhunt`（短縮 `/hh`・別名 `/干し草の針さがし`・`/干し草`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/HayHunt/config.yml`（ほか `messages.yml`・`upgrades.yml`・`treasures.yml`・`peddler.yml`） |

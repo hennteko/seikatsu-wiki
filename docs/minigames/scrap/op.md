@@ -1,15 +1,15 @@
 <div class="audience-banner op">🛠️ OP・運営向けページ — 運営スタッフ向けの導入・設定情報です。遊び方は <a href="player.html">👤 プレイヤー向けページ</a> をご覧ください。</div>
 
-# SCRAP -回収屋- ― OP・運営ガイド { .page-op #scrap-op }
+# スクラップ -回収屋- ― OP・運営ガイド { .page-op #scrap-op }
 
-SCRAP の導入・エリア設定・看板・config・権限・管理コマンドをまとめます。地点・エリア・看板はコマンドで登録すると自動保存されます（手動編集は基本不要）。
+スクラップ の導入・エリア設定・看板・config・権限・管理コマンドをまとめます。地点・エリア・看板はコマンドで登録すると自動保存されます（手動編集は基本不要）。
 
 ## 基本情報
 
 | 項目 | 値 |
 |---|---|
 | プラグイン名 | Scrap |
-| メインコマンド | `/scrap`（エイリアス `/sc`） |
+| メインコマンド | `/scrap`（エイリアス `/sc`・`/スクラップ`） |
 | バージョン | 1.0.0 |
 | api-version | 26.1.2 |
 | 作者 | henry |
@@ -356,7 +356,7 @@ SCRAP の導入・エリア設定・看板・config・権限・管理コマン�
 | キー | 既定値 | 説明 |
 |---|---|---|
 | `name-tag.enabled` | true | `false` で名前表示を付けない |
-| `name-tag.display-name` | SCRAP | 【】に入れる正式名 |
+| `name-tag.display-name` | スクラップ | 【】に入れる正式名 |
 | `name-tag.color` | GOLD | 【ゲーム名】の色（GOLD / AQUA / GREEN / RED / YELLOW など） |
 | `name-tag.announce-join` | true | `false` でサーバー全体への参加通知を出さない |
 
@@ -429,4 +429,4 @@ Geyser / Floodgate 経由の統合版プレイヤー向けの互換設定です�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← SCRAP 概要へ](index.md){ .md-button }
+[← スクラップ 概要へ](index.md){ .md-button }

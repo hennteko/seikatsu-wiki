@@ -10,7 +10,7 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 |---|---|
 | プラグイン名 | RogueWave |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/roguewave`（別名 `/rw`） |
+| メインコマンド | `/roguewave`（別名 `/rw`・`/ローグウェーブ`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/RogueWave/config.yml` ほか（下表） |
@@ -284,7 +284,7 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 
 全ミニゲーム共通の改修が入り、本ゲームにも適用されています。config.yml に対応する項目があります。
 
-- **名前表示** … 参加中は名前が「【ROGUE WAVE】名前」になり、離脱で元に戻ります（`name-tag.display-name` / `name-tag.color`）。
+- **名前表示** … 参加中は名前が「【ローグウェーブ】名前」になり、離脱で元に戻ります（`name-tag.display-name` / `name-tag.color`）。
 - **参加/離脱の全体告知** … 参加時にサーバー全体へ通知します（`name-tag.announce-join`）。
 - **退避データのファイル保存（LobbyInventory）** … ロビー入場時に退避した所持品をファイルに保存し、クラッシュ後の再ログインでも復元します（`lobby-inventory.*`）。異常時は `/rw lobbyfix <プレイヤー> [force]` で復旧できます。
 - **config の自動追記（ConfigUpdater）** … 起動時に不足項目を既定値＋コメント付きで自動追記します（更新時は旧ファイルを `.bak` に退避）。
@@ -300,7 +300,7 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 | `lobby-inventory.reset-health` | true | ロビー入場時に体力・満腹度を回復 |
 | `lobby-inventory.reset-exp` | true | ロビー入場時に経験値を0に |
 | `name-tag.enabled` | true | 参加中の名前表示を付ける |
-| `name-tag.display-name` | ROGUE WAVE | 「【】」に入れる正式名 |
+| `name-tag.display-name` | ローグウェーブ | 「【】」に入れる正式名 |
 | `name-tag.color` | RED | ゲーム名の色 |
 | `name-tag.announce-join` | true | サーバー全体への参加通知 |
 | `bedrock.swing-to-use` | true | 統合版は空中タップでもアイテムを使える |

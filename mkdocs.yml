@@ -206,7 +206,7 @@ nav:
           - 👤 プレイヤー向け: minigames/midori/player.md
           - 🛠️ OP・運営向け: minigames/midori/op.md
   - 05 協力プレイ:
-      - Overcook（オーバークック風）:
+      - オーバークック（オーバークック風）:
           - minigames/overcook/index.md
           - 👤 プレイヤー向け: minigames/overcook/player.md
           - 🛠️ OP・運営向け: minigames/overcook/op.md
@@ -214,11 +214,11 @@ nav:
           - minigames/supermarket/index.md
           - 👤 プレイヤー向け: minigames/supermarket/player.md
           - 🛠️ OP・運営向け: minigames/supermarket/op.md
-      - PowerWash（協力洗浄）:
+      - パワーウォッシュ（協力洗浄）:
           - minigames/powerwash/index.md
           - 👤 プレイヤー向け: minigames/powerwash/player.md
           - 🛠️ OP・運営向け: minigames/powerwash/op.md
-      - SCRAP（回収屋・協力ホラー）:
+      - スクラップ（回収屋・協力ホラー）:
           - minigames/scrap/index.md
           - 👤 プレイヤー向け: minigames/scrap/player.md
           - 🛠️ OP・運営向け: minigames/scrap/op.md

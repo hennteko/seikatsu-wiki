@@ -1,6 +1,6 @@
 <div class="audience-banner player">👤 プレイヤー向けページ — サーバーで遊ぶ全員向けの内容です。設定や導入は <a href="op.html">🛠️ OP・運営向けページ</a> をご覧ください。</div>
 
-# PowerWash ― 遊び方 { .page-player #powerwash-player }
+# パワーウォッシュ ― 遊び方 { .page-player #powerwash-player }
 
 高圧洗浄機で汚れを落とす協力洗浄ミニゲームです。制限時間内に、みんなで手分けしてステージをピカピカにしましょう。
 
@@ -70,4 +70,4 @@
 このゲームの設定・導入については OP向けページをご覧ください。
 
 [🛠️ OP・運営向けページへ](op.md){ .md-button }
-[← PowerWash 概要へ](index.md){ .md-button }
+[← パワーウォッシュ 概要へ](index.md){ .md-button }

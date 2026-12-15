@@ -1,6 +1,6 @@
 <div class="audience-banner player">👤 プレイヤー向けページ — サーバーで遊ぶ全員向けの内容です。設定や導入は <a href="op.html">🛠️ OP・運営向けページ</a> をご覧ください。</div>
 
-# Overcook ― 遊び方 { .page-player #overcook-player }
+# オーバークック ― 遊び方 { .page-player #overcook-player }
 
 みんなで協力して注文をさばくオーバークック風の調理ゲームです。食材を切って・焼いて・盛り付けて、制限時間内にできるだけ多くの注文を提供しましょう。
 
@@ -111,6 +111,7 @@
 
 | コマンド | 説明 |
 |---|---|
+| `/overcook help` | コマンドの一覧を表示する（全員可） |
 | `/overcook join` | ロビーに参加する（参加看板と同等・全員可） |
 | `/overcook leave` | ロビーから離脱する（離脱看板と同等・全員可） |
 | `/overcook start <ステージ>` | ゲームを開始する（開始看板と同等・全員可） |
@@ -134,4 +135,4 @@
 このゲームの設定・導入については OP向けページをご覧ください。
 
 [🛠️ OP・運営向けページへ](op.md){ .md-button }
-[← Overcook 概要へ](index.md){ .md-button }
+[← オーバークック 概要へ](index.md){ .md-button }

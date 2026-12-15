@@ -9,7 +9,7 @@ Supermarket（協力スーパー経営ミニゲーム）の導入・地点／ス
 | 項目 | 値 |
 |---|---|
 | プラグイン名 | Supermarket |
-| メインコマンド | `/supermarket` |
+| メインコマンド | `/supermarket`（別名 `/スーパー経営`） |
 | api-version | 1.21 |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/Supermarket/config.yml`（全体設定・地点・看板・ステーション）ほかプリセット・商品データ |

@@ -1,15 +1,15 @@
 <div class="audience-banner op">🛠️ OP・運営向けページ — 運営スタッフ向けの導入・設定情報です。遊び方は <a href="player.html">👤 プレイヤー向けページ</a> をご覧ください。</div>
 
-# Overcook ― OP・運営ガイド { .page-op #overcook-op }
+# オーバークック ― OP・運営ガイド { .page-op #overcook-op }
 
-Overcook（オーバークック風・協力調理ミニゲーム）の導入・ステージ／ステーション設定・看板・config／recipes.yml・権限・管理コマンドをまとめます。地点・ステージ・ステーション・看板はコマンドまたは **設定ツール（`/overcook wand`）・管理メニュー（`/overcook menu`）** で登録すると自動保存されます。
+オーバークック（オーバークック風・協力調理ミニゲーム）の導入・ステージ／ステーション設定・看板・config／recipes.yml・権限・管理コマンドをまとめます。地点・ステージ・ステーション・看板はコマンドまたは **設定ツール（`/overcook wand`）・管理メニュー（`/overcook menu`）** で登録すると自動保存されます。
 
 ## 基本情報
 
 | 項目 | 値 |
 |---|---|
 | プラグイン名 | Overcook |
-| メインコマンド | `/overcook` |
+| メインコマンド | `/overcook`（別名 `/オーバークック`） |
 | api-version | 1.21 |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/Overcook/config.yml`（全体設定・地点・看板・ステージ）／`recipes.yml`（食材・料理） |
@@ -301,4 +301,4 @@ Overcook（オーバークック風・協力調理ミニゲーム）の導入・
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← Overcook 概要へ](index.md){ .md-button }
+[← オーバークック 概要へ](index.md){ .md-button }
