@@ -1,8 +1,8 @@
 <div class="audience-banner op">🛠️ OP・運営向けページ — 運営スタッフ向けの導入・設定情報です。遊び方は <a href="player.html">👤 プレイヤー向けページ</a> をご覧ください。</div>
 
-# CasinoPlugin ― OP・運営ガイド { .page-op #casino-plugin-op }
+# カジノと銀行（CasinoPlugin） ― OP・運営ガイド { .page-op #casino-plugin-op }
 
-CasinoPlugin の導入・共通設定・モジュール構成・権限・コマンドの全体像をまとめます。各ゲームの個別設定は、それぞれの個別ページを参照してください。
+CasinoPlugin の導入・共通設定・**銀行**・モジュール構成・権限・コマンドをまとめます。以前は別だった「銀行（EmeraldBank）」のページも、ここに統合しました。各ゲームの個別設定は、それぞれの個別ページを参照してください。
 
 ## 基本情報
 
@@ -11,12 +11,13 @@ CasinoPlugin の導入・共通設定・モジュール構成・権限・コマ�
 | プラグイン名 | CasinoPlugin |
 | api-version | 26.1.2 |
 | メインクラス | `jp.casinoplugin.CasinoPlugin` |
-| softdepend（任意連携） | WorldGuard（競馬・育成馬の領域用） |
+| softdepend（任意連携） | WorldGuard（競馬・育成馬の領域用）・Multiverse-Core・MiniGameMenu |
 | 共通設定 | `plugins/CasinoPlugin/config.yml`（全体設定とモジュール有効フラグ） |
-| データ | `plugins/CasinoPlugin/accounts.yml`、各モジュール用ファイル |
+| 口座の残高 | `plugins/CasinoPlugin/accounts.yml`（`accounts.<UUID>`）。**定期的にバックアップする** |
+| その他のデータ | 各モジュール用ファイル |
 
 !!! info "CasinoPlugin の構成"
-    CasinoPlugin は **銀行（bank）＋10ゲームの計11モジュール**（ポーカー／スロット／宝くじ／チンチロ／ブラックジャック／競馬／育成馬／クイズ／ルーレット／ヨット）を1つのjarに統合したプラグインです。加えて、カジノ共通の **イベント機能**（`/casino event`）を備えます。`ModuleRegistry` が `config.yml` の `modules.<id>.enabled` を見て、有効なモジュールだけを起動します。あるモジュールが起動に失敗しても他のモジュールは動き続ける設計です。
+    CasinoPlugin は **銀行（bank）＋10ゲーム＋ランキングの計12モジュール**を1つのjarに統合したプラグインです。加えて、カジノ共通の **イベント機能**（`/casino event`）を備えます。`ModuleRegistry` が `config.yml` の `modules.<id>.enabled` を見て、有効なモジュールだけを起動します。あるモジュールが起動に失敗しても他のモジュールは動き続ける設計です。
 
 ## 導入手順
 
@@ -44,13 +45,75 @@ CasinoPlugin の導入・共通設定・モジュール構成・権限・コマ�
 | 管理メニュー | 開き方 | 中身 |
 |---|---|---|
 | カジノ共通 | `/casino menu` | 各モジュールの管理ツールを受け取るボタン・イベントの開始／停止（種類ごと）・設定状況（`/casino event status`）・リロード・設定値（`config.yml`） |
-| 銀行 | `/emerald menu` | ATM 看板・所持金ランキング看板の登録・空のウォレット／通帳・口座一覧（[銀行のページ](../../economy/emeraldbank/op.md) 参照） |
+| 銀行 | `/emerald menu` | ATM 看板・所持金ランキング看板の登録・空のウォレット／通帳・口座一覧（下の「[銀行の管理](#bank)」） |
 | 各ゲーム | `/blackjack menu`・`/poker menu` など | ロビー・フィールド・看板・地点。数値は設定値ページ（`modules/〇〇.yml`） |
 
 - 各モジュールの管理メニューの最下段左端から、カジノ共通の管理メニューへ戻れます。MiniGameMenu の管理メニュー（`/mgmenu admin`）の「ゲーム一覧」にもカジノ共通・銀行が並びます。
 - 看板は **看板を見ながら（5ブロック以内）** 管理メニューの看板ボタンを押して登録します（登録数が表示されます）。
 - 開始ボタンは置いていません（開始は開始看板で）。初期スポーンは MiniGameMenu の共通の初期スポーンを使います。
 - 各モジュール共通のサブコマンド：`/〇〇 wand`・`/〇〇 menu`・`/〇〇 lobbyfix <プレイヤー> [force]`（そのモジュールの管理権限が必要）。
+
+## 銀行の管理 { #bank }
+
+プレイヤーは看板と、ウォレット・通帳だけで銀行を使います。**`/emerald`（`/eb`・`/銀行`）・`/ed`・`/ew` はすべて OP 専用**（`emerald.admin`）で、コマンドブロックからは実行できません。
+
+### 銀行の管理メニュー
+
+```text title="銀行の管理ツール（ブレイズロッド）を受け取る"
+/emerald wand
+```
+
+```text title="銀行の管理メニューを開く"
+/emerald menu
+```
+
+| ボタン | 内容 |
+|---|---|
+| ウォレット発行看板・通帳発行看板・銀行を開く看板・残高表示看板 | 見ている看板（5ブロック以内）を ATM 看板にする |
+| 所持金ランキング看板 | 見ている看板をランキング看板にする（登録数を表示） |
+| 看板の登録を解除 | 見ている ATM 看板・ランキング看板を解除して文字を消す |
+| 空のウォレット／空の通帳を受け取る | `/eb blankwallet`・`/eb blankbook` と同じ |
+| 口座一覧をチャットに表示 | `/eb list` と同じ |
+| 設定状況 | 口座数・ランキング看板の数 |
+| 設定値 | `config.yml` の項目 |
+
+### 看板を手書きで作る
+
+管理メニューを使わずに、看板の1行目に `[EmeraldBank]`、2行目に次の文字を書いても作れます。
+
+| 2行目 | 右クリックすると |
+|---|---|
+| `gui` | 銀行の画面を開く |
+| `money` | 自分の残高をチャットに表示 |
+| `wallet` | エメラルドウォレットを発行（持っていても、押すたびに発行される） |
+| `book` | エメラルド通帳を発行（同上） |
+
+ランキング看板は手書きではなく、管理メニューのボタンか `/eb ranking create`（看板を見ながら5ブロック以内）で作ります。壊せるのは `emerald.admin` を持つ人だけです。
+
+!!! warning "看板の文字は変えない"
+    銀行の看板は、1〜2行目の文字で見分けています。文字を変えると動かなくなります。
+
+### 銀行のコマンド（すべて OP 専用）
+
+| コマンド | 説明 |
+|---|---|
+| `/eb gui` | 銀行の画面を開く |
+| `/eb money` | 自分の残高を表示 |
+| `/eb deposit <数>`（`/ed <数>`） | 預ける |
+| `/eb withdraw <数>`（`/ew <数>`） | 引き出す |
+| `/eb send <数> <プレイヤー>` | **自分の残高から** 送金する。相手がオフラインでもよい（一度も参加していない人には送れない） |
+| `/eb wallet`・`/eb book` | 自分用のウォレット・通帳を受け取る |
+| `/eb blankwallet`・`/eb blankbook` | 持ち主が決まっていないウォレット・通帳を受け取る。最初に右クリックした人のものになるので、配布や村人取引での販売に使える |
+| `/eb list` | 全員の残高を順位付きで表示 |
+| `/eb ranking` | トップ10を表示 |
+| `/eb ranking create` | 見ている看板をランキング看板にする |
+| `/eb lobbyfix <プレイヤー> [force]` | 持ち物の手動復旧 |
+
+!!! warning "残高を直接書き換えるコマンドはありません"
+    調整が必要なときは、サーバーを止めてから `accounts.yml` の `accounts.<UUID>` を直します。先にバックアップを取ってください。
+
+!!! note "ほかのプラグインとの連携"
+    残高は `jp.casinoplugin.api.EmeraldAPI`（`isReady`・`getBalance`・`setBalance`・`deposit`・`withdraw`・`transact`）で読み書きします。自作プラグインからは、共通部品 `EmeraldBridge` を使えば CasinoPlugin の jar に依存せずに呼べます。
 
 ## 含まれるモジュール一覧
 
@@ -67,9 +130,7 @@ CasinoPlugin の導入・共通設定・モジュール構成・権限・コマ�
 | `quiz` | クイズ（デイリー＋タワー） | `quiz/` 配下 |
 | `roulette` | ルーレット（ヨーロピアン盤・ソロGUI＋マルチ卓） | `modules/roulette.yml` |
 | `yacht` | ヨット（ヤッツィー・クイックヨット＋ジャックポット） | `modules/yacht.yml` |
-
-!!! note "未記載モジュールは既定で有効"
-    `config.yml` の `modules:` ブロックには全11モジュール（`bank` / `poker` / `slot` / `lottery` / `tintiro` / `blackjack` / `horse` / `quiz` / `emhorse` / `roulette` / `yacht`）が記載されています。仮に何らかのモジュールの項目が未記載でも、未記載のモジュールは **既定で有効（true）** として起動します。無効化したい場合のみ `modules.<id>.enabled: false` を手動で追記してください。
+| `ranking` | ランキング（採掘・釣りなどの統計と報酬）。**既定は無効**。ミニゲーム鯖だけ有効にする（[ランキングのページ](../../economy/ranking/op.md)） | `modules/ranking.yml` |
 
 !!! note "各ゲームの詳細は個別ページへ"
     上記モジュールの個別設定（座標設定・配当率・確率調整など）は、このページでは深掘りしません。各ゲームの個別ページにまとめられています。
@@ -86,198 +147,68 @@ CasinoPlugin の導入・共通設定・モジュール構成・権限・コマ�
 | `debug.verbose` | `false` | true で各モジュールの詳細ログを出力（本番では false 推奨） |
 
 !!! tip "モジュールの ON / OFF"
-    `modules:` ブロックには `bank` / `poker` / `slot` / `lottery` / `tintiro` / `blackjack` / `horse` / `quiz` / `emhorse` / `roulette` / `yacht` の11項目があります。不要なゲームを `enabled: false` にすると、そのコマンドとリスナーは一切登録されず、サーバーが軽くなります。`bank` だけは前述の通り true 固定が前提です。
+    不要なゲームを `modules.<id>.enabled: false` にすると、そのコマンドとリスナーは登録されません。`bank` は他のモジュールが使うので、必ず `true` のままにします。
 
 !!! info "設定ファイルの自動更新"
     起動時に `config.yml` と `modules/*.yml`（サーバー上にあるもの）を jar 内の最新版と突き合わせ、**足りない項目だけ** を既定値＋コメント付きで追記します（設定済みの値は変えません）。追記したときは更新前のファイルを `config.yml.bak` ・ `modules/lottery.yml.bak` のように同じ場所へ保存し、コンソールに追記した項目を出します。一度追記した項目を運営が消した場合は、次回から復活させません（記録: `.config-update-state.yml`）。宝くじの景品表（`prizes`）・ソロの卓一覧（`solo.tables`）は、既にあれば中身を足しません。`config-auto-update: false` で止められます。以前の版が作っていた `config-backups/` フォルダはもう使いません（消して構いません）。
 
 ## 権限ノード
 
-ゲーム別に整理します。各モジュールごとに個別の権限ノードがあります。
-
-### カジノ共通（イベント）
+管理用の権限は、モジュールごとに1つです。
 
 | 権限 | 既定 | 用途 |
 |---|---|---|
-| `casino.admin` | OP | カジノ共通イベントの手動開始/停止・設定編集ツール（`/casino event start\|stop`・`/casino wand`・`/casino menu`）。イベント状況の確認（`/casino event status`）は全員可 |
+| `casino.admin` | OP | イベントの開始・停止、カジノ共通の管理ツール・管理メニュー |
+| `emerald.admin` | OP | 銀行の全コマンド・看板の設置 |
+| `poker.admin`・`blackjack.admin`・`tintiro.admin`・`yacht.admin`・`roulette.admin` | OP | 各ゲームの看板・地点・強制停止・管理メニュー・`lobbyfix` など |
+| `slot.admin` | OP | スロットの看板・管理 |
+| `slot.remote` | OP | スロット起動ロッドを受け取る |
+| `kuzi.admin` | OP | 宝くじの購入コマンド・看板・管理 |
+| `horseracing.admin`・`emhorse.admin` | OP | 競馬・育成馬の管理 |
+| `quiz.admin` | OP | クイズの管理 |
+| `quiz.use`（`quiz.daily`・`quiz.tower`・`quiz.ranking`） | 全員 | クイズを遊ぶ。遊ばせたくない人だけ `false` にする |
 
-### 銀行（bank）
+ランキングの権限（`ranking.*`）は[ランキングのページ](../../economy/ranking/op.md)を見てください。
 
-| 権限 | 既定 | 用途 |
-|---|---|---|
-| `emerald.list` | 全員 | 全プレイヤーの残高リストを表示 |
-| `emerald.admin` | OP | 管理者用コマンド（ATM 看板設置など） |
-
-### ポーカー（poker）
-
-| 権限 | 既定 | 用途 |
-|---|---|---|
-| `poker.admin` | OP | ポーカー管理コマンドの全権限（下記3つを含む） |
-| `poker.admin.setup` | OP | セットアップ系コマンド |
-| `poker.admin.control` | OP | ゲーム制御系コマンド |
-| `poker.admin.debug` | OP | デバッグ系コマンド |
-
-### スロット（slot）
-
-| 権限 | 既定 | 用途 |
-|---|---|---|
-| `slot.admin` | OP | スロットの管理（設置・設定） |
-| `slot.remote` | OP | リモートスロットアイテムを取得できる |
-
-!!! note "スロットの利用権限について"
-    `slot.use` という権限は存在しません。プレイヤーは `[スロット]` 看板からスロットを利用します（看板操作に専用権限は不要）。
-
-### 宝くじ（lottery）
-
-| 権限 | 既定 | 用途 |
-|---|---|---|
-| `kuzi.admin` | OP | 宝くじの管理（看板設置など） |
-| `kuzi.reload` | OP | 宝くじ機能のリロード権限 |
-
-### ブラックジャック（blackjack）
-
-| 権限 | 既定 | 用途 |
-|---|---|---|
-| `blackjack.start` | OP | ブラックジャックを開始する |
-| `blackjack.stop` | OP | ブラックジャックを強制終了する |
-| `blackjack.setup` | OP | 看板・地点の設定 |
-
-!!! note "プレイヤーは看板から参加"
-    `/blackjack` コマンドは原則 OP 専用です。プレイヤーは `[BlackJack]` 看板を経由して参加します。
-
-### チンチロ（tintiro）
-
-| 権限 | 既定 | 用途 |
-|---|---|---|
-| `tintiro.admin` | OP | チンチロの管理コマンド全権限 |
-
-!!! note "プレイヤーは看板から参加"
-    `/tintiro` コマンドは原則 OP 専用です。プレイヤーは `[チンチロ]` 看板（lobby/leave/金額/open）から参加します。
-
-### 競馬（horse）
-
-| 権限 | 既定 | 用途 |
-|---|---|---|
-| `horseracing.admin` | OP | 競馬の管理コマンド全権限 |
-| `horseracing.bet` | OP | `/horseracing bet` の実行権限（プレイヤーは getitem 看板で取得した馬券アイテムからベット） |
-| `horseracing.sign.create` | OP | 馬券販売所/結果掲示看板の設置 |
-
-### 育成馬（emhorse）
-
-| 権限 | 既定 | 用途 |
-|---|---|---|
-| `emhorse.admin` | OP | 育成馬の管理コマンド（`/emhorse ...`）全権限・看板設置 |
-
-!!! note "プレイヤーは看板・アイテムから操作"
-    `/emhorse` コマンドは OP 専用です。プレイヤーは `[馬ショップ]` / `[厩舎]` / `[出走受付]` 看板と、子馬券・呼び笛・エサのアイテムで育成・出走します。
-
-### クイズ（quiz）
-
-| 権限 | 既定 | 用途 |
-|---|---|---|
-| `quiz.use` | false | クイズ機能（デイリー / タワー / ランキング）を利用できる |
-| `quiz.daily` | false | デイリークイズを利用できる |
-| `quiz.tower` | false | クイズタワーを利用できる |
-| `quiz.ranking` | false | クイズランキングを利用できる |
-| `quiz.admin` | false | クイズ管理コマンド全権限 |
-| `quiz.admin.reload` | false | クイズの reload |
-| `quiz.admin.sign` | false | ランキング看板の管理 |
-
-!!! warning "クイズの権限は既定 false"
-    `quiz.*` 系の権限は **既定値が false** です。プレイヤーにクイズを遊ばせたい場合は、権限プラグイン（LuckPerms 等）で `quiz.use` を付与してください。
-
-### ヨット（yacht）
-
-| 権限 | 既定 | 用途 |
-|---|---|---|
-| `yacht.admin` | OP | 看板設置・reload・ジャックポット額の設定（`jackpot set`）。`/yacht`・`/yacht quick` はプレイヤー全員可 |
+!!! note "廃止した権限"
+    `poker.admin.setup`・`poker.admin.control`・`poker.admin.debug`・`kuzi.reload`・`emerald.list` などの細かい権限は、上の権限にまとめました。
 
 ## コマンド一覧
 
-ゲーム別に整理します。
-
 ### カジノ共通（イベント）
 
-| コマンド | エイリアス | 説明 |
+| コマンド | 説明 |
+|---|---|
+| `/casino event status` | イベントの状況を見る（全員可） |
+| `/casino event start <種別> [分]` | イベントを始める（`casino.admin`） |
+| `/casino event stop <種別>` | イベントを終える（`casino.admin`） |
+| `/casino wand`・`/casino menu` | 管理ツールを受け取る・管理メニューを開く（`casino.admin`） |
+| `/casino reload` | `config.yml` を読み直す（`casino.admin`） |
+
+`/カジノ` でも同じです。イベントの種別と、不定期に始まる確率は `config.yml` の `events:` で決めます。
+
+| 種別 | 内容 | 不定期開催の既定 |
 |---|---|---|
-| `/casino event <status\|start <種別> [分]\|stop <種別>>` | `/カジノ`（`/casino` 全体の別名） | カジノイベントの確認（status は全員可）／開始・停止（`casino.admin`） |
-| `/casino wand` | ― | カジノ共通の管理ツールを受け取る（`casino.admin`。`/casino admin item` も同じ） |
-| `/casino menu` | ― | カジノ共通の管理メニューを開く（`casino.admin`。`/casino admin open` も同じ） |
-| `/casino reload` | ― | `config.yml` を読み直す（`casino.admin`） |
+| `slot-fever` | スロットの当たり確率アップ | ON（30分ごとに25%で抽選、10分間） |
+| `horse-odds-up` | 競馬の的中配当 +50% | OFF |
+| `poker-no-rake` | ソロポーカーの手数料なし | OFF |
 
-### 銀行（bank）
+### 各ゲーム
 
-| コマンド | エイリアス | 説明 |
+詳しいサブコマンドは、ゲームごとのページにあります。
+
+| ゲーム | コマンド（別名） | プレイヤーが使えるもの |
 |---|---|---|
-| `/emerald` | `/eb`・`/銀行` | Emerald Bank メインコマンド（book / money / deposit / withdraw / send / list / wallet / gui / ranking / blankbook / blankwallet） |
-| `/ed <金額>` | ― | `/emerald deposit` のエイリアス（預け入れ） |
-| `/ew <金額>` | ― | `/emerald withdraw` のエイリアス（引き出し） |
-
-### ポーカー（poker）
-
-| コマンド | エイリアス | 説明 |
-|---|---|---|
-| `/poker <join\|leave\|setlobby\|setstartspawn\|setfield\|setsign\|bet\|raisemoney\|start\|stop\|status>` | `/pk` | テキサスホールデムポーカー（join/leave は全員可、その他は OP） |
-
-### スロット（slot）
-
-| コマンド | エイリアス | 説明 |
-|---|---|---|
-| `/slot [remote\|setsign]` | ― | スロットマシン GUI / 起動ロッド取得 / 看板登録（OP専用、権限 `slot.admin`） |
-
-### 宝くじ（lottery）
-
-| コマンド | エイリアス | 説明 |
-|---|---|---|
-| `/kuzi <種類> <枚数>` | `/lottery` | 宝くじ機能 |
-
-### チンチロ（tintiro）
-
-| コマンド | エイリアス | 説明 |
-|---|---|---|
-| `/tintiro [subcommand]` | `/ti` | チンチロゲームコマンド |
-
-### ブラックジャック（blackjack）
-
-| コマンド | エイリアス | 説明 |
-|---|---|---|
-| `/blackjack <join\|leave\|bet\|start\|stop\|setup>` | ― | ブラックジャックゲーム |
-
-### 競馬（horse）
-
-| コマンド | エイリアス | 説明 |
-|---|---|---|
-| `/horseracing <subcommand>` | ― | 競馬プラグインコマンド |
-
-### 育成馬（emhorse）
-
-| コマンド | エイリアス | 説明 |
-|---|---|---|
-| `/emhorse <subcommand>` | ― | 育成馬の管理（OP専用。看板設置・子馬券/エサ付与・調整など。詳細は育成馬ページ） |
-
-### クイズ（quiz）
-
-| コマンド | エイリアス | 説明 |
-|---|---|---|
-| `/quiz [daily\|tower\|ranking\|admin]` | `/q` | クイズメインコマンド（権限 `quiz.use`） |
-| `/qd` | ― | デイリークイズの直接起動（権限 `quiz.use`） |
-| `/qt` | ― | クイズタワーの直接起動（権限 `quiz.use`） |
-| `/quizsign [create\|remove\|update\|list]` | ― | ランキング看板の管理（権限 `quiz.admin`） |
-
-### ルーレット（roulette）
-
-| コマンド | エイリアス | 説明 |
-|---|---|---|
-| `/roulette [play\|join\|leave\|status\|start\|setwheel\|setsign\|reload]` | `/rl` | ルーレット（play/join/leave/status は全員可、start/setwheel/setsign/reload は OP）。詳細は[ルーレットの個別ページ](../roulette/op.md) |
-
-### ヨット（yacht）
-
-| コマンド | エイリアス | 説明 |
-|---|---|---|
-| `/yacht [quick [金額]\|jackpot [set <額>]\|setsign [delete]\|reload]` | ― | ヨット（ヤッツィー。quick は全員可、setsign/reload/jackpot set は OP）。詳細は[ヨットの個別ページ](../yacht/op.md) |
-
-!!! note "各ゲームのサブコマンドの詳細"
-    上記の各コマンドのサブコマンドの細かい使い方（座標設定・運営フローなど）は、それぞれのゲームの個別ページにまとめられています。
+| [ポーカー](../poker/op.md) | `/poker`（`/pk`・`/ポーカー`） | join・leave・start・status・action・doubleup・solo |
+| [ブラックジャック](../blackjack/op.md) | `/blackjack`（`/ブラックジャック`） | join・leave・bet・start・status・action・doubleup・solo |
+| [ルーレット](../roulette/op.md) | `/roulette`（`/rl`・`/ルーレット`） | solo・play・join・leave・start・status |
+| [チンチロ](../tintiro/op.md) | `/tintiro`（`/ti`・`/チンチロ`） | join・leave・start・status・action・bet・solo |
+| [ヨット](../yacht/op.md) | `/yacht`（`/ヨット`） | solo・quick・join・leave・start・status・action・jackpot |
+| [スロット](../slot/op.md) | `/slot`（`/スロット`） | solo・status |
+| [宝くじ](../lottery/op.md) | `/kuzi`（`/lottery`・`/宝くじ`） | solo・status |
+| [競馬](../horseracing/op.md) | `/horseracing`（`/競馬`） | join・leave・start・status |
+| [育成競馬](../emhorse/op.md) | `/emhorse`（`/育成馬`） | solo・status |
+| [クイズ](../quiz/op.md) | `/quiz`（`/q`・`/クイズ`）・`/qd`・`/qt` | solo・join・leave・daily・tower・ranking・status |
 
 ## ほかのミニゲーム・ミニゲーム案内・あだ名 との連携
 
@@ -305,10 +236,19 @@ CasinoPlugin の導入・共通設定・モジュール構成・権限・コマ�
     そのモジュールの onEnable で例外が発生しています。`ModuleRegistry` は例外を捕捉してログに残すため、他モジュールは動き続けますが、該当モジュールは停止状態です。スタックトレースを確認し、`modules/<name>.yml` の設定不備などを疑ってください。
 
 ??? failure "プレイヤーがクイズを遊べない"
-    `quiz.use` 系の権限は **既定 false** です。権限プラグインで `quiz.use` を付与してください。
+    `quiz.use` は最初から全員に許可されています。権限プラグインで `false` にしていないか確かめてください。
 
 ??? failure "賭け金の処理が動かない / 残高が反映されない"
     `bank` モジュールが有効になっているか確認してください。`bank` は共通通貨の基盤で、`modules.bank.enabled` が false だと他ゲームの賭け金・配当処理が機能しません。
+
+??? failure "銀行の看板が反応しない"
+    1行目が `[EmeraldBank]`、2行目が `gui`・`money`・`wallet`・`book`・`ランキング` のどれかになっているか確かめてください。文字を変えた看板は、管理メニューから登録し直します。
+
+??? failure "プレイヤーがエメラルドを預けられない"
+    名前・説明文・エンチャント・カスタムモデルが付いたエメラルドは預けられません。銀行の画面では数に入らず、`/eb deposit` では持っているだけで中止になります。
+
+??? failure "残高がマイナスになっている"
+    マイナスの残高を許す作りです。多発するときは、残高を書き換えている連携プラグインの設定を確かめてください（例：エフェクト祭壇の `ALLOW_NEGATIVE_BALANCE`）。
 
 ---
 

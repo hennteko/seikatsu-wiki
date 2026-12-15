@@ -99,8 +99,7 @@ nav:
       - レッドストーン連動: transport/redstonemover/player.md
       - 車: transport/customvehicles/player.md
   - 05 カジノ:
-      - カジノ共通: casino/casino-plugin/player.md
-      - 銀行: economy/emeraldbank/player.md
+      - カジノと銀行: casino/casino-plugin/player.md
       - ポーカー: casino/poker/player.md
       - ブラックジャック: casino/blackjack/player.md
       - ルーレット: casino/roulette/player.md
@@ -211,8 +210,7 @@ nav:
           - レッドストーン連動: transport/redstonemover/op.md
           - 車: transport/customvehicles/op.md
       - 05 カジノ:
-          - カジノ共通: casino/casino-plugin/op.md
-          - 銀行: economy/emeraldbank/op.md
+          - カジノと銀行: casino/casino-plugin/op.md
           - ポーカー: casino/poker/op.md
           - ブラックジャック: casino/blackjack/op.md
           - ルーレット: casino/roulette/op.md

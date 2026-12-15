@@ -6,7 +6,7 @@ search:
 
 # 銀行
 
-<meta http-equiv="refresh" content="0; url=player.html">
-<script>location.replace("player.html");</script>
+<meta http-equiv="refresh" content="0; url=../../casino/casino-plugin/player.html#bank">
+<script>location.replace("../../casino/casino-plugin/player.html#bank");</script>
 
-ページを移動します。移動しないときは [銀行のページ](player.md) を開いてください。
+銀行のページは「カジノと銀行」にまとめました。移動しないときは [カジノと銀行のページ](../../casino/casino-plugin/player.md#bank) を開いてください。
