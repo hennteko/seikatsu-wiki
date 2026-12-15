@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | StepDance |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/stepdance`（別名 `/sdance`） |
+| メインコマンド | `/stepdance`（別名 `/sdance`・`/ステップダンス`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/StepDance/config.yml` |

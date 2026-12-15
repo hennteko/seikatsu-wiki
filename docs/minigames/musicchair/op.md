@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | MusicChair |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/musicchair`（別名 `/mchair`） |
+| メインコマンド | `/musicchair`（別名 `/mchair`・`/椅子取りゲーム`・`/椅子取り`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/MusicChair/config.yml` |

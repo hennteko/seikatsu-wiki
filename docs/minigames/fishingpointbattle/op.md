@@ -1,6 +1,6 @@
 <div class="audience-banner op">🛠️ OP・運営向けページ — 運営スタッフ向けの導入・設定情報です。遊び方は <a href="player.html">👤 プレイヤー向けページ</a> をご覧ください。</div>
 
-# FishingPointBattle ― OP・運営ガイド { .page-op #fishingpointbattle-op }
+# 釣りポイントバトル ― OP・運営ガイド { .page-op #fishingpointbattle-op }
 
 FishingPointBattle の導入・エリア設定・config・権限・管理コマンドをまとめます。
 
@@ -9,7 +9,7 @@ FishingPointBattle の導入・エリア設定・config・権限・管理コマ�
 | 項目 | 値 |
 |---|---|
 | プラグイン名 | FishingPointBattle |
-| メインコマンド | `/fpb`（エイリアス `/fishingpointbattle`、`/fishing`） |
+| メインコマンド | `/fpb`（エイリアス `/fishingpointbattle`、`/fishing`、`/釣りポイントバトル`、`/釣り大会`） |
 | 設定ツール | `/fpb wand`（ブレイズロッド）・`/fpb menu`（設定メニュー） |
 | 依存プラグイン | なし（単独で動作） |
 | 設定ファイル | `plugins/FishingPointBattle/config.yml` |
@@ -118,7 +118,7 @@ FishingPointBattle の導入・エリア設定・config・権限・管理コマ�
 !!! tip "看板での参加導線を設置"
     プレイヤーの参加・退出・開始は看板で行えます。看板を設置し、**看板を見ながら（5ブロック以内）** `/fpb setsign join`（参加看板）・`/fpb setsign leave`（退出看板）・`/fpb setsign start`（開始看板）を実行して登録してください。
 
-    - 看板テキストはプラグインが自動で書き込みます（1行目 `[釣り大会]`、2行目 `クリック/タップで参加`／`クリック/タップで退出`／`クリック/タップで開始`。ソロ看板は `ソロ：今日の大物`。開始看板は3行目に識別子を表示）。
+    - 看板テキストはプラグインが自動で書き込みます（1行目 `[釣りポイントバトル]`、2行目 `クリック/タップで参加`／`クリック/タップで退出`／`クリック/タップで開始`。ソロ看板は `ソロ：今日の大物`。開始看板は3行目に識別子を表示）。
     - 位置は config.yml の `signs.join` / `signs.leave` / `signs.start` に保存され、再起動後も有効です。
     - クリック判定は **登録された位置との一致** で行われるため、手書きで同じ文字を書いた看板は機能しません（手書き登録は廃止）。
     - 登録を解除するには、対象の看板を見ながら `/fpb setsign delete` を実行します。

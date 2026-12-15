@@ -11,7 +11,7 @@ TwoDTreasure の導入・地点設定・config・看板・権限・管理コマ�
 | プラグイン名 | TwoDTreasure |
 | バージョン | 1.3 |
 | api-version | 26.1.2 |
-| メインコマンド | `/2dtreasure`（エイリアス `/2dt`・`/treasure2d`） |
+| メインコマンド | `/2dtreasure`（エイリアス `/2dt`・`/treasure2d`・`/2D宝探し`・`/宝探し`） |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/TwoDTreasure/config.yml` |
 

@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | GodField |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/godfield`（別名 `/gf`） |
+| メインコマンド | `/godfield`（別名 `/gf`・`/ゴッドフィールド`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/GodField/config.yml`・`plugins/GodField/cards.yml` |

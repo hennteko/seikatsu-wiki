@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | DengonShiritori |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/dengon` |
+| メインコマンド | `/dengon`（別名 `/伝言しりとり`） |
 | api-version | 26.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/DengonShiritori/config.yml` |

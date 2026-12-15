@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | LiarsTable |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/liarstable`（エイリアス `/lt`） |
+| メインコマンド | `/liarstable`（エイリアス `/lt`・`/ライアーズテーブル`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/LiarsTable/config.yml`（数値・地点・看板） |

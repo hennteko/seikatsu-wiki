@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | BabaNuki |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/babanuki`（別名 `/baba`） |
+| メインコマンド | `/babanuki`（別名 `/baba`・`/ババ抜き`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/BabaNuki/config.yml` |

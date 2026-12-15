@@ -256,15 +256,15 @@ nav:
           - 👤 プレイヤー向け: race/boatgp/player.md
           - 🛠️ OP・運営向け: race/boatgp/op.md
   - 07 テーブル・パーティー:
-      - Othello（オセロ）:
+      - オセロ:
           - minigames/othello/index.md
           - 👤 プレイヤー向け: minigames/othello/player.md
           - 🛠️ OP・運営向け: minigames/othello/op.md
-      - Shotgun（ショットガンルーレット）:
+      - ショットガンルーレット:
           - minigames/shotgun/index.md
           - 👤 プレイヤー向け: minigames/shotgun/player.md
           - 🛠️ OP・運営向け: minigames/shotgun/op.md
-      - FishingPointBattle（釣りイベント）:
+      - 釣りポイントバトル（釣りイベント）:
           - minigames/fishingpointbattle/index.md
           - 👤 プレイヤー向け: minigames/fishingpointbattle/player.md
           - 🛠️ OP・運営向け: minigames/fishingpointbattle/op.md
@@ -272,11 +272,11 @@ nav:
           - minigames/twodtreasure/index.md
           - 👤 プレイヤー向け: minigames/twodtreasure/player.md
           - 🛠️ OP・運営向け: minigames/twodtreasure/op.md
-      - 椅子取りゲーム（MusicChair）:
+      - 椅子取りゲーム:
           - minigames/musicchair/index.md
           - 👤 プレイヤー向け: minigames/musicchair/player.md
           - 🛠️ OP・運営向け: minigames/musicchair/op.md
-      - ステップダンス（StepDance）:
+      - ステップダンス:
           - minigames/stepdance/index.md
           - 👤 プレイヤー向け: minigames/stepdance/player.md
           - 🛠️ OP・運営向け: minigames/stepdance/op.md
@@ -320,7 +320,7 @@ nav:
           - minigames/daifugo/index.md
           - 👤 プレイヤー向け: minigames/daifugo/player.md
           - 🛠️ OP・運営向け: minigames/daifugo/op.md
-      - UNO（Uno）:
+      - ウノ（UNO）:
           - minigames/uno/index.md
           - 👤 プレイヤー向け: minigames/uno/player.md
           - 🛠️ OP・運営向け: minigames/uno/op.md

@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | TsumiBattle |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/tsumi` |
+| メインコマンド | `/tsumi`（別名 `/どうぶつ積みバトル`・`/どうぶつ積み`） |
 | api-version | 26.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/TsumiBattle/config.yml`・`messages.yml`・`pieces.yml` |

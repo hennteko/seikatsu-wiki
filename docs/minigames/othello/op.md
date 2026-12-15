@@ -9,7 +9,7 @@
 | 項目 | 値 |
 |---|---|
 | プラグイン名 | Othello |
-| メインコマンド | `/othello`（エイリアス `/oth`） |
+| メインコマンド | `/othello`（エイリアス `/oth`・`/オセロ`） |
 | api-version | 26.1.2 |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/Othello/config.yml` |

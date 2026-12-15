@@ -1,8 +1,8 @@
 <div class="audience-banner op">🛠️ OP・運営向けページ — 運営スタッフ向けの導入・設定情報です。遊び方は <a href="player.html">👤 プレイヤー向けページ</a> をご覧ください。</div>
 
-# UNO ― OP・運営ガイド { .page-op #uno-op }
+# ウノ ― OP・運営ガイド { .page-op #uno-op }
 
-UNO の導入・卓/席/看板の設定・CPU・config・権限・管理コマンドをまとめます。地点・卓・席・看板はコマンドや管理メニュー（`/uno menu`）で登録すると、即 config に自動保存されます。
+ウノ の導入・卓/席/看板の設定・CPU・config・権限・管理コマンドをまとめます。地点・卓・席・看板はコマンドや管理メニュー（`/uno menu`）で登録すると、即 config に自動保存されます。
 
 ## 基本情報
 
@@ -10,7 +10,7 @@ UNO の導入・卓/席/看板の設定・CPU・config・権限・管理コマ�
 |---|---|
 | プラグイン名 | Uno |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/uno` |
+| メインコマンド | `/uno`（別名 `/ウノ`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/Uno/config.yml` |
@@ -123,7 +123,7 @@ UNO の導入・卓/席/看板の設定・CPU・config・権限・管理コマ�
 | `rules.draw-then-play` | true | 引いたカードが出せればそのまま出せる |
 | `rules.first-card-number-only` | true | 最初の場札は数字カードになるまでめくり直す |
 
-### UNO 宣言（`uno-call`）
+### ウノ 宣言（`uno-call`）
 
 | キー | 既定値 | 説明 |
 |---|---|---|
@@ -222,7 +222,7 @@ UNO の導入・卓/席/看板の設定・CPU・config・権限・管理コマ�
 
 全ミニゲーム共通の改修が入り、本ゲームにも適用されています。
 
-- **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【UNO】名前」になり、離脱で元に戻ります（表示名・色は config の `name-tag.display-name` / `name-tag.color`）。あだ名プラグイン（Nickname）を入れている場合、チャット・Tab・参加告知はあだ名で表示されます。
+- **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【ウノ】名前」になり、離脱で元に戻ります（表示名・色は config の `name-tag.display-name` / `name-tag.color`）。あだ名プラグイン（Nickname）を入れている場合、チャット・Tab・参加告知はあだ名で表示されます。
 - **参加/離脱の全体告知** … 参加時にサーバー全体へ通知します（`name-tag.announce-join` で切替）。
 - **同時参加は1ゲームまで** … 他ミニゲームに参加中は参加が拒否されます（「他のミニゲーム ○○ に参加中です」）。サーバー共通のスコアボードタグで所有権を管理しています。
 - **退避データのファイル保存（LobbyInventory）** … ロビー入場時に退避した所持品をファイルに保存し、サーバークラッシュ後の再ログインでも復元します。異常で持ち物が戻らない・ロックが残った場合はOPが `/uno lobbyfix <プレイヤー> [force]` で復旧できます。
@@ -240,7 +240,7 @@ UNO の導入・卓/席/看板の設定・CPU・config・権限・管理コマ�
 | `lobby-inventory.reset-exp` | false | ロビー入場時に経験値・レベルを0に |
 | `lobby-inventory.expire-days` | 30 | 未復元の退避データの保持日数 |
 | `name-tag.enabled` | true | 参加中の名前表示を付ける |
-| `name-tag.display-name` | UNO | 「【】」に入れる正式名 |
+| `name-tag.display-name` | ウノ | 「【】」に入れる正式名 |
 | `name-tag.color` | RED | ゲーム名の色 |
 | `name-tag.announce-join` | true | サーバー全体への参加通知 |
 | `bedrock.wax-signs` | true | 登録看板を蝋引き（統合版でタップ時に編集画面を開かせない） |
@@ -250,4 +250,4 @@ UNO の導入・卓/席/看板の設定・CPU・config・権限・管理コマ�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← UNO 概要へ](index.md){ .md-button }
+[← ウノ 概要へ](index.md){ .md-button }

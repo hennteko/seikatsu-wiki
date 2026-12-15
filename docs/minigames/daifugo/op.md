@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | Daifugo |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/daifugo`（別名 `/dfg`） |
+| メインコマンド | `/daifugo`（別名 `/dfg`・`/大富豪`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/Daifugo/config.yml` |
