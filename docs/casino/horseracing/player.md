@@ -11,7 +11,7 @@
     - 能力は毎レース変わるので、予想のしがいがある
     - みんなで同じレースを見て、ゴールの瞬間に盛り上がれる
 
-OP がレースを開始すると、能力のちがう馬が複数頭そろってスタートラインに並びます。ベット期間のあいだに馬券を買い、レース結果を予想しましょう。的中すればオッズ倍率に応じたエメラルドの配当を受け取れます。賭け金も配当も、すべてエメラルド銀行の口座残高でやり取りされます。
+レースが始まると、能力のちがう馬が複数頭そろってスタートラインに並びます。ベット期間のあいだに馬券を買い、レース結果を予想しましょう。的中すればオッズ倍率に応じたエメラルドの配当を受け取れます。賭け金も配当も、すべてエメラルド銀行の口座残高でやり取りされます。
 
 <!-- 図:horseracing_流れ -->
 <ol class="fig-steps"><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(0.82)"><rect x="-18" y="-11" width="36" height="22" rx="3" fill="var(--f-y)" stroke="#3a3f4a" stroke-width="1.3"/><path d="M8 -11V11" fill="none" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/><text x="-5" y="5" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">券</text></g><g transform="translate(16 2) scale(0.82)"><rect x="-15" y="-5" width="26" height="12" rx="3" fill="#9b6536" stroke="#3a3f4a" stroke-width="1.2"/><path d="M8 -4L13 -16L21 -13L20 -8L14 -6L12 2Z" fill="#9b6536" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="-14" y="7" width="4" height="10" rx="1" fill="#9b6536" stroke="#3a3f4a" stroke-width="1"/><rect x="-8" y="7" width="4" height="10" rx="1" fill="#9b6536" stroke="#3a3f4a" stroke-width="1"/><rect x="2" y="7" width="4" height="10" rx="1" fill="#9b6536" stroke="#3a3f4a" stroke-width="1"/><rect x="7" y="7" width="4" height="10" rx="1" fill="#9b6536" stroke="#3a3f4a" stroke-width="1"/><path d="M-15 -3Q-21 2 -19 9" fill="none" stroke="#3a3f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="-12" r="1.2" fill="#3a3f4a"/></g></svg><b>ベット券をもらう</b><span>右クリックで画面を開く</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(0.85)"><rect x="-13" y="-16" width="26" height="32" rx="2" fill="var(--f-r)" stroke="#3a3f4a" stroke-width="1.4"/><rect x="-9" y="-16" width="2.5" height="32" rx="0" fill="#3a3f4a" opacity=".35"/><rect x="-3" y="-9" width="12" height="3" rx="1" fill="#ffffff"/><rect x="-3" y="-3" width="9" height="3" rx="1" fill="#ffffff"/></g><g transform="translate(16 2) scale(0.85)"><rect x="-15" y="-5" width="26" height="12" rx="3" fill="#d9a441" stroke="#3a3f4a" stroke-width="1.2"/><path d="M8 -4L13 -16L21 -13L20 -8L14 -6L12 2Z" fill="#d9a441" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="-14" y="7" width="4" height="10" rx="1" fill="#d9a441" stroke="#3a3f4a" stroke-width="1"/><rect x="-8" y="7" width="4" height="10" rx="1" fill="#d9a441" stroke="#3a3f4a" stroke-width="1"/><rect x="2" y="7" width="4" height="10" rx="1" fill="#d9a441" stroke="#3a3f4a" stroke-width="1"/><rect x="7" y="7" width="4" height="10" rx="1" fill="#d9a441" stroke="#3a3f4a" stroke-width="1"/><path d="M-15 -3Q-21 2 -19 9" fill="none" stroke="#3a3f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="-12" r="1.2" fill="#3a3f4a"/></g></svg><b>選ぶ</b><span>馬の能力を見て予想</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-14 -8) scale(0.7)"><rect x="-15" y="-5" width="26" height="12" rx="3" fill="#9b6536" stroke="#3a3f4a" stroke-width="1.2"/><path d="M8 -4L13 -16L21 -13L20 -8L14 -6L12 2Z" fill="#9b6536" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="-14" y="7" width="4" height="10" rx="1" fill="#9b6536" stroke="#3a3f4a" stroke-width="1"/><rect x="-8" y="7" width="4" height="10" rx="1" fill="#9b6536" stroke="#3a3f4a" stroke-width="1"/><rect x="2" y="7" width="4" height="10" rx="1" fill="#9b6536" stroke="#3a3f4a" stroke-width="1"/><rect x="7" y="7" width="4" height="10" rx="1" fill="#9b6536" stroke="#3a3f4a" stroke-width="1"/><path d="M-15 -3Q-21 2 -19 9" fill="none" stroke="#3a3f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="-12" r="1.2" fill="#3a3f4a"/></g><g transform="translate(8 10) scale(0.7)"><rect x="-15" y="-5" width="26" height="12" rx="3" fill="#4b4036" stroke="#3a3f4a" stroke-width="1.2"/><path d="M8 -4L13 -16L21 -13L20 -8L14 -6L12 2Z" fill="#4b4036" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="-14" y="7" width="4" height="10" rx="1" fill="#4b4036" stroke="#3a3f4a" stroke-width="1"/><rect x="-8" y="7" width="4" height="10" rx="1" fill="#4b4036" stroke="#3a3f4a" stroke-width="1"/><rect x="2" y="7" width="4" height="10" rx="1" fill="#4b4036" stroke="#3a3f4a" stroke-width="1"/><rect x="7" y="7" width="4" height="10" rx="1" fill="#4b4036" stroke="#3a3f4a" stroke-width="1"/><path d="M-15 -3Q-21 2 -19 9" fill="none" stroke="#3a3f4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="-12" r="1.2" fill="#3a3f4a"/></g></svg><b>レース</b><span>馬は自動で走る</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><path d="M-10 -15H10V-5Q10 5 0 6Q-10 5 -10 -5Z" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -12H-16Q-16 -2 -9 -2M10 -12H16Q16 -2 9 -2" fill="none" stroke="#e8b22e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2.5" y="6" width="5" height="6" rx="0" fill="#e8b22e"/><rect x="-9" y="12" width="18" height="5" rx="1" fill="#a9743f" stroke="#3a3f4a" stroke-width="1"/></g><g transform="translate(16 2) scale(1)"><ellipse cx="0" cy="9" rx="12" ry="5" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.2"/><ellipse cx="0" cy="4" rx="12" ry="5" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.2"/><ellipse cx="0" cy="-1" rx="12" ry="5" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.2"/><ellipse cx="0" cy="-6" rx="12" ry="5" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.2"/></g></svg><b>当たれば配当</b><span>難しい馬券ほど高い</span></li></ol>
@@ -22,8 +22,8 @@ OP がレースを開始すると、能力のちがう馬が複数頭そろっ�
     |---|---|
     | 通貨 | エメラルド（銀行の口座残高） |
     | 馬券の種類 | 7種類（単勝・複勝・馬連・馬単・ワイド・3連複・3連単） |
-    | ベット方法 | **競馬ベット券（紙アイテム）を右クリック**（`/horseracing` コマンドは原則 OP 専用） |
-    | ベットできる時間 | OP がレースを開始してから「レース発走」までの **ベット期間** のみ |
+    | ベット方法 | **競馬ベット券（紙アイテム）を右クリック** |
+    | ベットできる時間 | レースの準備が始まってから「発走」までの **ベット期間** のみ |
     | 配当 | パリミュチュエル方式（買われ方でオッズが変動） |
     | 馬の能力 | 脚力・スタミナ・賢さの3ステータスがレースごとに自動生成 |
 
@@ -67,7 +67,7 @@ OP がレースを開始すると、能力のちがう馬が複数頭そろっ�
 
 ベットは GUI（画面）で行います。手順は次のとおりです。
 
-1. **ベット画面を開く** — `[HorseRacing] getitem` 看板を右クリック（または OP から配布）して受け取った **競馬ベット券**（紙アイテム）を手に持って **右クリック** します。
+1. **ベット画面を開く** — `[HorseRacing] getitem` 看板を右クリックして受け取った **競馬ベット券**（紙アイテム）を手に持って **右クリック** します。
 2. **馬券タイプを選ぶ** — 「馬券タイプ選択」画面で、買いたい馬券（単勝〜3連単）をクリックします。各馬券のアイコンには選択頭数・難易度・説明が表示されます。
 3. **馬を選ぶ** — 「馬を選択」画面で、予想する馬をクリックします。選ぶと馬のマスが緑色（✓付き）に変わります。もう一度クリックすると選択を解除できます。
 4. **必要頭数を満たす** — 馬券タイプごとに選ぶ頭数が決まっています（単勝・複勝＝1頭、馬連・馬単・ワイド＝2頭、3連複・3連単＝3頭）。必要数を選ぶと「✓ 選択完了!」と表示されます。
@@ -79,19 +79,19 @@ OP がレースを開始すると、能力のちがう馬が複数頭そろっ�
     馬連・ワイド・3連複は順不同（順番が違っても的中）ですが、**馬単と3連単は着順どおり** に当てる必要があります。馬を選ぶ順番にも気をつけましょう。
 
 !!! warning "ベットはレース発走前まで"
-    馬券を買えるのは OP がレースを開始してから **発走（レーススタート）まで** のベット期間だけです。レースが始まると受付は締め切られ、選択途中のベット画面も閉じられます。早めに買いましょう。
+    馬券を買えるのは、レースの準備が始まってから **発走（レーススタート）まで** のベット期間だけです。レースが始まると受付は締め切られ、選択途中のベット画面も閉じられます。早めに買いましょう。
 
 ## レースの流れ
 
-1. **レース準備** — OP が `/horseracing start` を実行すると馬が召喚され、ベット期間が始まります。
+1. **レース準備** — **開始看板** を右クリックすると馬が現れ、ベット期間が始まります。
 2. **ベット期間** — この間に馬券を購入します。スコアボードに馬の情報が表示されます。
-3. **発走** — OP が再度 `/horseracing start` を実行するとレースがスタートし、ベット受付は締め切られます。
+3. **発走** — もう一度 **開始看板** を右クリックするとレースがスタートし、ベット受付は締め切られます（ベット期間は最低30秒あります）。
 4. **レース** — 馬がコースを自動で走ります。
 5. **結果発表** — 全馬がゴールすると、1〜3着の馬番号・オッズ、馬単（2連単）・3連単の結果がチャットに表示されます。
 6. **配当** — 的中した馬券の配当がエメラルド口座へ自動で入金され、的中メッセージが届きます。
 
 !!! note "レースが中止されたら"
-    OP が緊急停止した場合、購入済みの馬券の賭け金はすべて全額返金されます。
+    運営が緊急停止した場合、購入済みの馬券の賭け金はすべて全額返金されます。
 
 ## オッズと配当の仕組み
 
@@ -117,24 +117,14 @@ OP がレースを開始すると、能力のちがう馬が複数頭そろっ�
 
     これらは運営の設定で変更・無効化されている場合があります。
 
-## プレイヤー用コマンド
-
-`/horseracing` 系のコマンドはベット・運営系は原則 OP 専用ですが、次の4つは **一般プレイヤーも実行できます**（看板の代わりに使えます）。
-
-| コマンド | 説明 |
-|---|---|
-| `/horseracing join` | 競馬会場（ロビー地点）へ移動 |
-| `/horseracing leave` | 会場から退出（スポーン地点へ移動） |
-| `/horseracing start` | レースを進行（ベット期間開始→発走）。一般プレイヤーは開始から **最低30秒** 経過するまで発走させられません（OP は即時） |
-| `/horseracing status` | レースの設定状況（地点・看板）を確認（閲覧専用） |
-
-馬券の購入など、その他の `/horseracing` サブコマンドは OP 専用です。プレイヤーは以下の看板と馬券アイテムを使用します。
+## 会場の看板
 
 | 看板の種類（2行目） | 右クリックでできること |
 |---|---|
 | `lobby` | 競馬会場（ロビー）へ移動 |
 | `leave` | 会場の外（スポーン地点）へ移動 |
 | `getitem` | 競馬ベット券（紙アイテム）を1枚受け取る |
+| `start` | レースを進める（1回目でベット開始、2回目で発走） |
 
 馬券アイテムを手に持って右クリックすればベット画面が開きます。
 
@@ -144,7 +134,7 @@ OP がレースを開始すると、能力のちがう馬が複数頭そろっ�
     手に持った **競馬ベット券**（紙アイテム）を右クリックするとベット画面が開きます。馬券タイプ → 馬 → 賭け金（チャット入力）の順に選んで確定します。
 
 ??? question "ベット券を持っていません"
-    会場に設置された `[HorseRacing] getitem` 看板を右クリックすると競馬ベット券を1枚受け取れます。看板がない場合は OP から配布してもらってください（馬券の取得・購入系の `/horseracing` コマンドはプレイヤーは実行できません。プレイヤーが使えるのは `join` / `leave` / `start` / `status` のみです）。
+    会場に設置された `[HorseRacing] getitem` 看板を右クリックすると競馬ベット券を1枚受け取れます。見つからないときは運営に聞いてください。
 
 ??? question "何頭の馬を選べばいいですか？"
     馬券タイプによって決まっています。単勝・複勝は1頭、馬連・馬単・ワイドは2頭、3連複・3連単は3頭です。必要数を選ぶと「選択完了」と表示され、確定ボタンが出ます。
@@ -153,7 +143,7 @@ OP がレースを開始すると、能力のちがう馬が複数頭そろっ�
     馬連・3連複は **順不同**（順番が違っても当たり）、馬単・3連単は **着順どおり** に当てる必要があります。着順を当てるぶん、馬単・3連単のほうが高配当です。
 
 ??? question "ベットしたあとレースが中止されました"
-    OP がレースを緊急停止した場合、購入済みの馬券の賭け金は全額返金され、メッセージで通知されます。
+    運営がレースを緊急停止した場合、購入済みの馬券の賭け金は全額返金され、メッセージで通知されます。
 
 ??? question "オッズはどうやって決まりますか？"
     パリミュチュエル方式で、馬の能力と賭けの集まり具合によって変動します。多く買われた組み合わせほどオッズは下がり、買われていない組み合わせほど高くなります。馬券タイプごとに最小・最大の範囲が決まっています。
