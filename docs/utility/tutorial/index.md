@@ -1,9 +1,9 @@
-# Tutorial（チュートリアル） <span class="badge done">公開中</span>
+# チュートリアル <span class="badge done">公開中</span>
 
 ミニゲームサーバーに来た人を、**ホットバーのメニューを使って、数分で最初のミニゲームを遊び、Discord と連携する**ところまで案内するプラグインです。チュートリアルのあとも続けて遊んでもらえるように、**ミッション・ログインボーナス・Discord 連携（VC 報酬）** をまとめて持っています。報酬はすべて **E（エメラルド残高）** で受け取ります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧭 案内</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧭 案内・管理</span></div>
   <div class="quick-card"><span class="label">主な機能</span><span class="value">チュートリアル・ミッション・ログボ・Discord連携</span></div>
   <div class="quick-card"><span class="label">報酬</span><span class="value">E（CasinoPlugin の残高）</span></div>
   <div class="quick-card"><span class="label">バージョン</span><span class="value">2.0.0</span></div>

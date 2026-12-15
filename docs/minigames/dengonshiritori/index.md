@@ -1,9 +1,9 @@
-# 伝言しりとり（DengonShiritori） <span class="badge done">公開中</span>
+# 伝言しりとり <span class="badge done">公開中</span>
 
 **建築で伝える伝言ゲーム**と**しりとり**を組み合わせたパーティーゲームです。前の人が決めた「言葉」を区画に建築で表現し、次の人がそれを見て何かを当て、当てた言葉の最後の文字から次の言葉がつながっていく——伝言ゲームの「どこで勘違いが生まれるか」と、しりとりの連鎖が同時に楽しめます。最後は答え合わせで、1列ずつ「どう伝わっていったか」をみんなで見て盛り上がります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎨 テーブル・パーティー（建築伝言＋しりとり）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎲 テーブル・パーティー</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">得点制（伝わった数で加点・MVP・完全伝言ボーナス）</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">3〜8 人</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.2）</span></div>

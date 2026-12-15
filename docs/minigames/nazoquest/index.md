@@ -1,9 +1,9 @@
-# NazoQuest（謎解き館） <span class="badge done">公開中</span>
+# 謎解き館 <span class="badge done">公開中</span>
 
 いつでも遊びに行ける **常設の周遊型 謎解きアトラクション** です。謎解き館に入り、館内の章（ステージ）を選んで入場すると、部屋を調べて手がかりを集め、**合言葉や答えを入力しながら扉を開けて脱出** を目指します。対戦ではなく、**ソロ中心（1〜2人）** でじっくり楽しむ探索型。途中で中断しても進み具合が保存され、**続きから** 遊べます。クリアタイムは自己ベストとして残ります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🔍 常設・周遊型 謎解き（探索・脱出）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧩 パズル・ソロ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">ソロ中心（1〜2人）</span></div>
   <div class="quick-card"><span class="label">ゴール</span><span class="value">手がかりを集め、答えを入力して扉を開き脱出</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

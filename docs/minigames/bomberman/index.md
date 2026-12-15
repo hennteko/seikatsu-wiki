@@ -1,9 +1,9 @@
-# Bomberman（ボンバーマン） <span class="badge dev">v1.0 / 新規追加</span>
+# ボンバーマン <span class="badge done">公開中</span>
 
 格子状のフィールドで爆弾を置き、十字の爆風で軟ブロックを壊しながら相手を巻き込んで脱落させる、本家ボンバーマン風の **対戦アクションミニゲーム** です。最後の1人になれば勝ち。軟ブロックから出るパワーアップで火力・爆弾数・スピードを強化していきます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏹 個人戦・バトロワ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2人〜（スポーン数・最大人数で上限）／ソロ：1人</span></div>
   <div class="quick-card"><span class="label">勝敗</span><span class="value">最後の1人で勝利（一発脱落・リスポーンなし）</span></div>
   <div class="quick-card"><span class="label">ソロ</span><span class="value">CPU対戦（CPU ボマーを全員倒す）／パズル（決まった数のボムで全ブロックを壊す）</span></div>

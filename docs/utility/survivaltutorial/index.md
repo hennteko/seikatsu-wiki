@@ -1,9 +1,9 @@
-# SurvivalTutorial（サバイバルのルール案内） <span class="badge done">公開中</span>
+# サバイバル案内 <span class="badge done">公開中</span>
 
 はじめてサバイバルワールドに来た人に、**サーバーのルールを1行ずつ表示する** チュートリアルです。チュートリアル用の本を持ってクリックするたびに次の行が出て、最後まで読むと **初回だけパン64個** がもらえます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">📖 案内（サバイバルワールド）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧭 案内・管理</span></div>
   <div class="quick-card"><span class="label">対象</span><span class="value">まだ読んでいない人（自動で始まる）</span></div>
   <div class="quick-card"><span class="label">報酬</span><span class="value">パン ×64（初回のみ）</span></div>
   <div class="quick-card"><span class="label">統合版</span><span class="value">対応（タップで次へ）</span></div>

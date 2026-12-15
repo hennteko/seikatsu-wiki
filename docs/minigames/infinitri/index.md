@@ -1,9 +1,9 @@
-# インフィニトリ（インフィニトリ） <span class="badge done">公開中</span>
+# インフィニトリ <span class="badge done">公開中</span>
 
 **威力100の弓だけで戦う** 対戦ミニゲームです。矢は無限、当たればほぼ一撃。倒されても数秒で復活し、**先に目標キル数に届いた人が勝ち** の FFA（個人戦）で遊べます。CTF（旗取り合戦）は次の更新で追加予定です。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏹 弓だけの対戦（FFA 個人戦）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏹 個人戦・バトロワ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2人〜（上限なし・既定）</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">先に20キル／時間切れ（5分）は最多キル。同点なら延長戦</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 26.x（api-version 26.1.2）</span></div>

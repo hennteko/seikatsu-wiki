@@ -1,9 +1,9 @@
-# ステップダンス（StepDance） <span class="badge done">公開中</span>
+# ステップダンス <span class="badge done">公開中</span>
 
 座席に座り、壁を流れてくる **4色のノーツ** が一番下の光る判定ラインに来た瞬間に、**ホットバーの 1〜4 番** を押してタイミングを合わせるリズム（音ゲー）ミニゲームです。曲は `.nbs`（Note Block Studio）・`.mid`（MIDI）ファイルから自動で譜面を生成し、最大4人で同時に **点数を競います**。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎵 リズムゲーム（スコアアタック）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎲 テーブル・パーティー</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">曲が終わったときの合計点が高い人が上位</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">1〜4人（ブースの数まで・ロビー最大12人）</span></div>
   <div class="quick-card"><span class="label">操作</span><span class="value">ホットバーの 1・2・3・4 番キー</span></div>

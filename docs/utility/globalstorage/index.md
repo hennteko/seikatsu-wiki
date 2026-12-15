@@ -1,9 +1,9 @@
-# GlobalStorage2 <span class="badge done">公開中</span>
+# グローバルストレージ <span class="badge done">公開中</span>
 
 サーバー全体で共有できる **共有倉庫プラグイン** です。アイテムは個数の上限なく無限にスタックでき、JSON ファイルとして永続保存されます。専用の **GS スティック** や `/gs` コマンドから倉庫 GUI を開き、アイテムの預け入れ・取り出し・カテゴリ分類が行えます。さらに、ピックアップしたアイテムを自動で倉庫へ送る **自動転送フィルター** と、チェスト内の中身を自動で吸い上げる **自動収納チェスト** にも対応しています。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧰 ユーティリティ・基盤</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">📦 サバイバル</span></div>
   <div class="quick-card"><span class="label">主な機能</span><span class="value">共有倉庫 / 無限スタック</span></div>
   <div class="quick-card"><span class="label">便利機能</span><span class="value">自動転送 / 自動収納チェスト</span></div>
   <div class="quick-card"><span class="label">メインコマンド</span><span class="value">/gs（/globalstorage）</span></div>

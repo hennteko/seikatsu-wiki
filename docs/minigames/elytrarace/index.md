@@ -1,9 +1,9 @@
-# エリトラレース <span class="badge dev">新規追加</span>
+# エリトラレース <span class="badge done">公開中</span>
 
 **エリトラで飛ぶタイムアタック／レースミニゲーム**。スタートから **順番に光るリング（チェックポイント）をくぐり**、最後にゴールリングを通過するまでのタイムを競います。ロケット花火は自動で補充され続けるので、プレイヤーは飛行操作に集中できます。**複数人で順位を競う対戦レース** と、**1人でゴースト（過去の走り）と競うソロ** の2つが遊べ、ベストタイムは自動で記録・ランキング化されます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🪂 レース・タイムアタック</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏁 レース・アスレ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">最低1人〜（設定依存・上限なし）</span></div>
   <div class="quick-card"><span class="label">制限時間</span><span class="value">対戦は既定300秒／ソロは無制限</span></div>
   <div class="quick-card"><span class="label">勝敗</span><span class="value">全リング通過→ゴールの最速タイム</span></div>

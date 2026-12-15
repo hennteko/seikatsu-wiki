@@ -1,9 +1,9 @@
-# ウインドPvP（ウインドチャージPVP） <span class="badge done">公開中</span>
+# ウインドPvP <span class="badge done">公開中</span>
 
 **無限ウインドチャージ** で相手を吹き飛ばし、奈落や縮小する境界の外へ落として撃破する、**残機制の個人戦（FFA）落としあいPvP** です。全員が共通装備でスタートし、剣・弓・盾で戦いつつ、ウインドチャージの爆風で相手の体勢を崩して場外へ。残機が尽きた人から脱落し、最後の1人が勝者です。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム（個人戦）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏹 個人戦・バトロワ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜12人（config で変更可）</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">最後の1人になる</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

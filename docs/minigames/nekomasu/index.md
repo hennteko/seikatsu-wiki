@@ -1,9 +1,9 @@
-# ネコマス（Nekomasu） <span class="badge done">公開中</span>
+# ネコマス <span class="badge done">公開中</span>
 
 色分けされた床の盤面に、**ルールを守ってネコを置いていく** ロジックパズルです。N×N の盤面に N 匹のネコを、「1色エリアに1匹・1行1列に1匹・ネコ同士は隣り合わない」の3ルールを全部守って置けばクリア。答えは必ず1つに決まります。**ソロ（レベル制）・対戦（早解き）・協力（みんなで1面）** を遊べます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🐈 ロジックパズル（ソロ / 対戦 / 協力）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧩 パズル・ソロ</span></div>
   <div class="quick-card"><span class="label">ルール</span><span class="value">1色1匹・1行1列1匹・隣接禁止（周囲8マス）</span></div>
   <div class="quick-card"><span class="label">難易度</span><span class="value">かんたん 5×5 / ふつう 6〜7 / むずかしい 8 / 鬼 9</span></div>
   <div class="quick-card"><span class="label">メインコマンド</span><span class="value"><code>/nekomasu</code>（<code>/neko</code>）</span></div>

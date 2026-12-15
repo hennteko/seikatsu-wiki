@@ -1,9 +1,9 @@
-# マインスイーパー（Minesweeper） <span class="badge done">公開中</span>
+# マインスイーパー <span class="badge done">公開中</span>
 
 マスの地面に敷かれた **実物大のマインスイーパー** を、シャベルで開き、旗を立てて攻略するミニゲームです。ソロでタイムを競うほか、**対戦（よーいドンで別々の盤面を競う）**・**協力（みんなで1つの盤面を攻略）**・**交代制（順番に1マスずつ）** の4モードを1つのステージ単位で遊べます。地雷を踏まないよう、数字を手がかりに安全マスを読み解きましょう。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧩 テーブル・パズル（ソロ / 対戦 / 協力 / 交代制）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧩 パズル・ソロ</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">安全マスを全部開けたら成功（地雷を踏むと失敗・脱落）</span></div>
   <div class="quick-card"><span class="label">難易度</span><span class="value">初級 9×9 / 中級 16×16 / 上級 30×16</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

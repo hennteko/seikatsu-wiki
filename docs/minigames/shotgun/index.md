@@ -3,7 +3,7 @@
 円卓に着いた2〜4人が、実弾と空砲を混ぜて装填された1丁のショットガンを順番に回す、**ターン制の心理戦ミニゲーム**です（Buckshot Roulette 風）。装填時に「実弾が何発・空砲が何発」だけが公開され、順序は誰にも分かりません。自分か他人を撃ち、アイテムで情報と順番を操作しながら、最後の1人になるまで生き残ります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎲 ターン制・心理戦ミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎲 テーブル・パーティー</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜4人（config で変更可）</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">最後の1人になる（モードにより異なる）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

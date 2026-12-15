@@ -1,9 +1,9 @@
-# Irooni（色鬼・改造版） <span class="badge done">v1.1 / 公開中</span>
+# 色鬼 <span class="badge done">v1.1 / 公開中</span>
 
 鬼が選んだ **色のコンクリート床だけが残り、それ以外の床が消える** 残機制サバイバルゲームです。安全色の上に乗っていないと床が抜けて落下し、残機を失います。制限時間まで生き残ったプレイヤーは全員勝利、全員が残機0になれば鬼の完全勝利です。**CPU鬼と1人で遊べるソロモード** も搭載しています。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏃 鬼ごっこ・逃走</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2人以上（鬼1人＋逃走者）</span></div>
   <div class="quick-card"><span class="label">1試合の長さ</span><span class="value">既定3分（180秒）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 1.21）</span></div>

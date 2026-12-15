@@ -3,7 +3,7 @@
 **攻撃側 vs 防衛側** に分かれ、攻撃側は **スパイク（爆弾）を設置**、防衛側は **設置されたスパイクを解除** して競う、Valorant 風のチーム対戦ミニゲームです。ラウンドごとに攻守が入れ替わり、**5ラウンド先取** で勝利。購入フェーズに貯めたクレジットでアーマーを買い、銃と剣で撃ち合います。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎯 チーム対戦（赤 vs 青・攻守交代制）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ チーム対戦</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">先に5ラウンド先取したチーム（延長なし）</span></div>
   <div class="quick-card"><span class="label">チーム分け</span><span class="value">ランダム / 自由選択（開始時に指定）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

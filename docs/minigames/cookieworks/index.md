@@ -1,9 +1,9 @@
-# クッキー工房（CookieWorks） <span class="badge done">公開中</span>
+# クッキー工房 <span class="badge done">公開中</span>
 
 工房の真ん中の **巨大クッキーをクリックしてクッキーを焼き**、そのクッキーで **施設** を買うと、何もしなくても毎秒クッキーが増えていく **放置・増殖型** のミニゲームです。数字がどんどん大きくなる気持ちよさと、工房の外にいる間も少しずつ焼けている「放置の楽しさ」が中心。**1人でいつでも出入り自由** で、勝ち負けはありません。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🍪 放置・増殖（ソロ・出入り自由）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧩 パズル・ソロ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">1人から（工房は全員で共有・クッキーは個人ごと）</span></div>
   <div class="quick-card"><span class="label">目標</span><span class="value">クッキーを増やし、転生して星のかけらを集める</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 26.x（api-version 26.1.2）</span></div>

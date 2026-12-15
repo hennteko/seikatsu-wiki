@@ -1,9 +1,9 @@
-# GrappleShot <span class="badge done">公開中</span>
+# グラップルショット <span class="badge done">公開中</span>
 
 全員が **グラップリングフック（フックショット）** を持ち、壁やプレイヤーに引っかけて空中を飛び回りながら戦う対戦ミニゲームです。マップに落ちている **剣・斧・弓・ピストル・スナイパー・ロケット・手榴弾** などを拾って撃ち合い、**個人FFA・チームFFA・バトルロワイヤル・増え鬼** の4モードで遊べます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🔫 個人戦・バトロワ（フック移動＋拾得武器）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏹 個人戦・バトロワ</span></div>
   <div class="quick-card"><span class="label">モード</span><span class="value">個人FFA / チームFFA / バトロワ / 増え鬼</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">モードごと（キル数・生き残り・逃げ切り）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

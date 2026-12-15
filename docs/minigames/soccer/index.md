@@ -1,9 +1,9 @@
-# スライムサッカー（Soccer） <span class="badge done">公開中</span>
+# スライムサッカー <span class="badge done">公開中</span>
 
 スライムを **ボール** に見立て、**赤チーム vs 青チーム** で相手ゴールへの得点を競うチーム対戦ミニゲームです。蹴る・溜めてシュート・ドリブル・スライディングを駆使してゴールを狙います。落ち着いて遊べる **ノーマル** と、ボールが増えたり爆発したりする **カオス** の2モードがあります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚽ チーム対戦（赤 vs 青）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ チーム対戦</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">試合時間内に多く得点したチーム</span></div>
   <div class="quick-card"><span class="label">モード</span><span class="value">ノーマル / カオス</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

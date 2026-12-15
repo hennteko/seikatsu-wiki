@@ -1,9 +1,9 @@
-# ブロックフォール（BlockFall） <span class="badge done">公開中</span>
+# ブロックフォール <span class="badge done">公開中</span>
 
 ワールドに建てた大きな盤面の前に座り、上から落ちてくる **7種類のピース** を回して並べ、**横一列をそろえて消していく** 落ち物パズルのミニゲームです。1人で遊べる **マラソン**（スコアアタック）と **スプリント**（40ラインのタイムアタック）があり、記録はランキングに残ります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧩 パズル（スコアアタック・タイムアタック）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧩 パズル・ソロ</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">マラソン＝高いスコア／スプリント＝40ラインを早く消す</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">1人（ブースの数だけ同時に遊べる）</span></div>
   <div class="quick-card"><span class="label">操作</span><span class="value">ホットバーの 1〜9 番キー（Java 版は移動キーも可）</span></div>

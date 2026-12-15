@@ -3,7 +3,7 @@
 **FFA（全員対戦）・チーム戦（先取ラウンド制）・大将戦（勝ち抜き）** の3モードを1つのアリーナで切り替えて遊べる、PvP ミニゲームです。参加者はロビーに集まり、開始看板やコマンドでモードを選んで開戦。装備は config のローダウトから自動で配られ、持ち物は参加時に安全に預かられます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ PvP（個人戦・チーム戦の両対応）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ チーム対戦</span></div>
   <div class="quick-card"><span class="label">モード</span><span class="value">FFA / チーム戦 / 大将戦 の3種</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">最低2人〜最大24人（config で変更可）</span></div>
   <div class="quick-card"><span class="label">メインコマンド</span><span class="value"><code>/pvpbattle</code>（別名 <code>pvpb</code>）</span></div>

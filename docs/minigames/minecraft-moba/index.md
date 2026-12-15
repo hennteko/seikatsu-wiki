@@ -1,9 +1,9 @@
-# MinecraftMOBA <span class="badge dev">チャンピオン制MOBA</span>
+# MOBA <span class="badge done">公開中</span>
 
 LOL風の **MOBA対戦ミニゲーム**。2チームに分かれ、**5チャンピオンから1つを選んでスキルで戦い**、ミニオンを率いて敵のタワーを攻略し、最終的に敵の **コア** を破壊したチームが勝利します。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクション</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ チーム対戦</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">最大10人 (5vs5)</span></div>
   <div class="quick-card"><span class="label">チャンピオン</span><span class="value">5職 (各スキル3種＋パッシブ)</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

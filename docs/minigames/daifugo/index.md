@@ -1,9 +1,9 @@
-# 大富豪（Daifugo） <span class="badge done">公開中</span>
+# 大富豪 <span class="badge done">公開中</span>
 
 テーブルの席について遊ぶ、おなじみのトランプ **大富豪** です。トランプ52枚＋ジョーカーを配り、場より **強いカードを出していき**、手札を先に0枚にした人から上がって階級が決まります。1試合は **3ラウンド** で、2ラウンド目からはカード交換あり。合計点で優勝が決まります。**革命・8切り・縛り・階段・スペ3返し・都落ち** などのローカルルール入り（OPが ON/OFF 可）。**3〜6人** の対人戦と **CPU練習** を遊べます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🃏 テーブルゲーム（対人戦 / CPU練習）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎲 テーブル・パーティー</span></div>
   <div class="quick-card"><span class="label">勝敗</span><span class="value">3ラウンドの合計点で最終順位（大富豪〜大貧民）</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">3〜6人（CPUで人数を補充可）</span></div>
   <div class="quick-card"><span class="label">メインコマンド</span><span class="value"><code>/daifugo</code>（<code>/dfg</code>）</span></div>

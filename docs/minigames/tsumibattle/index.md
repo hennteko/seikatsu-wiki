@@ -1,9 +1,9 @@
-# どうぶつ積みバトル（TsumiBattle） <span class="badge done">公開中</span>
+# どうぶつ積みバトル <span class="badge done">公開中</span>
 
 **順番に動物のかたちのピースを土台へ積み上げ**、自分の番にタワーを **崩した人／ピースを落とした人が負け** になる、2〜4人用のテーブル・パーティーゲームです。カメ・ウシ・パンダなどのピースが1手ごとに配られ、左右移動・回転・落下だけで慎重に積みます。最後まで残った1人が勝ち、タワーが高さの上限に届いたら引き分けです。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧩 テーブル・パーティー（2〜4人・手番制）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎲 テーブル・パーティー</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">最後まで崩さず残った1人（上限到達で引き分け）</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜4人（config で調整）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.2）</span></div>

@@ -4,7 +4,7 @@
 エメラルドを賭けて1対1のPvP対戦を楽しむミニゲームプラグインです。2人が待機キューに並んで対戦し、勝者は賞金とランクアップを獲得します。観戦者は選手にエメラルドを賭けることもできます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏹 個人戦・バトロワ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2人（観戦・賭けは何人でも）／ソロ：1人（CPU道場）</span></div>
   <div class="quick-card"><span class="label">勝敗</span><span class="value">相手を倒せば勝利（1本勝負）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

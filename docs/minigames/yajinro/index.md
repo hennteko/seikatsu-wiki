@@ -1,9 +1,9 @@
-# 弓人狼（Yajinro） <span class="badge done">公開中</span>
+# 弓人狼 <span class="badge done">公開中</span>
 
 全員が **一撃必殺の弓** を持って戦う、**戦闘型のマイクラ人狼**ミニゲームです。昼夜・投票・追放はなく、決着はすべて直接戦闘。矢が当たれば誰でも一撃で倒れます。会話と推理で敵を見抜きつつ、撃ち合いで相手陣営を全滅させれば勝ちです。クォーツを集めての強化、マップのボタンで手に入る特殊アイテム、占い・霊媒・騎士の能力など、人狼らしい駆け引きとアクションを両立しています。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム（個人戦）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🕵️ 人狼・推理</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">4〜15人（既定・config で変更可）</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">相手陣営を全滅させる</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

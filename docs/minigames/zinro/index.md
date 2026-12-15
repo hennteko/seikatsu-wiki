@@ -1,9 +1,9 @@
-# Zinro <span class="badge done">公開中</span>
+# 人狼 <span class="badge done">公開中</span>
 
 Minecraft上で本格的な **人狼ゲーム** が遊べるミニゲームプラグインです。昼夜のサイクルの中で議論・投票・特殊能力を駆使し、人狼陣営と村人陣営、そして第三陣営が勝利を争います。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🕵️ 人狼・推理</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜20人（推奨7〜10人）</span></div>
   <div class="quick-card"><span class="label">1試合の長さ</span><span class="value">昼夜サイクル制（既定 各60秒）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

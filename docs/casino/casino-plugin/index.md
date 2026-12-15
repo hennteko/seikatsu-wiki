@@ -1,9 +1,9 @@
-# CasinoPlugin <span class="badge done">公開中</span>
+# カジノ共通 <span class="badge done">公開中</span>
 
 エメラルド銀行と **10のゲーム**（ポーカー / スロット / 宝くじ / チンチロ / ブラックジャック / 競馬 / 育成馬 / クイズ / ルーレット / ヨット）を1つのjarに統合した **カジノ基盤プラグイン** です。生活鯖ではこれ1本でサーバーの経済とカジノ・クイズが動いています。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎰 カジノ・ギャンブル</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎰 カジノ</span></div>
   <div class="quick-card"><span class="label">構成</span><span class="value">銀行＋10ゲーム（11モジュール）</span></div>
   <div class="quick-card"><span class="label">共通通貨</span><span class="value">エメラルド</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

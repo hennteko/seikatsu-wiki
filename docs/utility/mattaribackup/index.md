@@ -1,9 +1,9 @@
-# MattariBackup（定時バックアップ） <span class="badge done">公開中</span>
+# 自動バックアップ <span class="badge done">公開中</span>
 
 **サーバーを止めずに**、決まった時刻にワールドとプラグインのデータを **zip で保存** するバックアッププラグインです。古いものは自動で消し、別ドライブへのコピーもできます。プレイヤーが操作することはありません（OP向けのプラグインです）。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🛠️ サーバー管理</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧭 案内・管理</span></div>
   <div class="quick-card"><span class="label">既定の時刻</span><span class="value">毎日 5:00（複数可）</span></div>
   <div class="quick-card"><span class="label">残す数</span><span class="value">7個（古いものから自動で削除）</span></div>
   <div class="quick-card"><span class="label">メインコマンド</span><span class="value">/mbackup（OP専用）</span></div>

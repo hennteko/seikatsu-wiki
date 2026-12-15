@@ -1,9 +1,9 @@
-# Kakurenbo（かくれんぼ） <span class="badge dev">v1.2 / 設定ツール追加</span>
+# かくれんぼ <span class="badge done">公開中</span>
 
 隠れる側が **ブロックに擬態** して隠れ、鬼が探し出す **ブロック擬態かくれんぼ（増え鬼）ミニゲーム** です。捕まった隠れ側は鬼に転向して増えていき、制限時間まで1人でも隠れ残れば隠れ側の勝ち、全員見つかれば鬼の勝ちです。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏃 鬼ごっこ・逃走</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜16人（ソロ：1人）</span></div>
   <div class="quick-card"><span class="label">1試合の長さ</span><span class="value">既定5分（300秒）＋隠れ時間30秒</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

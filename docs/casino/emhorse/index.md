@@ -1,9 +1,9 @@
-# EmeraldHorse（育成馬） <span class="badge done">公開中</span>
+# 育成競馬 <span class="badge done">公開中</span>
 
 CasinoPlugin の **育成馬システム** です。子馬券から自分専用の愛馬を手に入れ、エサで育てて強くし、既存の **競馬（HorseRacing）** に出走させて賞金を狙います。ウマ娘風に「素質グレード＋育成レベル＋専門化＋体調」で馬を育てるのが特徴です。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎰 カジノ・ギャンブル（CasinoPlugin モジュール）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎰 カジノ</span></div>
   <div class="quick-card"><span class="label">所持数</span><span class="value">1人最大5頭（既定 / config で変更可）</span></div>
   <div class="quick-card"><span class="label">共通通貨</span><span class="value">エメラルド（銀行口座）</span></div>
   <div class="quick-card"><span class="label">前提</span><span class="value">CasinoPlugin の bank・horse モジュール</span></div>

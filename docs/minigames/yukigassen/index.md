@@ -1,9 +1,9 @@
-# Yukigassen <span class="badge done">公開中</span>
+# 雪合戦 <span class="badge done">公開中</span>
 
 雪玉を投げ合って戦う、2チーム対抗の **雪合戦ミニゲーム** です。赤チームと青チームに分かれ、相手チームのプレイヤーを雪玉で全員リタイアさせたチームが勝利します。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ チーム対戦</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2チーム制（赤 vs 青）</span></div>
   <div class="quick-card"><span class="label">勝敗</span><span class="value">相手チーム全滅で勝利</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

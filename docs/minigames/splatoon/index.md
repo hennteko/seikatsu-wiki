@@ -1,9 +1,9 @@
-# SplatoonPlugin <span class="badge done">公開中</span>
+# スプラ <span class="badge done">公開中</span>
 
 Minecraft上でスプラトゥーンを再現した **塗り合いミニゲーム** です。オレンジとブルーの2チームに分かれ、自分で編成したブキで床を塗り合います。**メイン9種・サブ6種・スペシャル8種** から編成でき、**ナワバリ／ガチエリア／ガチホコ／ガチヤグラ** の4モードに対応しています。イカに変身しての高速移動やスペシャル技も実装されています。さらに **サーモンラン（PvE協力モード）** を搭載し、シャケの群れと戦いながら金イクラを集める協力プレイも楽しめます。加えて、1人で遊べる **ソロモード**（ブキを試せる試し撃ち場と、制限時間内の塗り率を競う塗りチャレンジ）も用意しています。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ チーム対戦</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜8人（2チーム対戦・config で変更可）／サーモンランは1人〜</span></div>
   <div class="quick-card"><span class="label">モード</span><span class="value">ナワバリ／ガチエリア／ガチホコ／ガチヤグラ＋サーモンラン</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

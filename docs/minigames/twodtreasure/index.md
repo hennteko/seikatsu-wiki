@@ -1,9 +1,9 @@
-# TwoDTreasure <span class="badge done">公開中</span>
+# 2D宝探し <span class="badge done">公開中</span>
 
 Terraria風の **2D宝探しミニゲーム** プラグインです。横スクロールゲームのようにZ軸が固定された2D平面でマップを掘り進め、ランダムに埋まった **宝箱を最初に開けた人** が勝者になります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎲 テーブル・パーティー</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2人〜（既定の最低2人 / 看板表示は最大10人）・ソロ1人</span></div>
   <div class="quick-card"><span class="label">1試合の長さ</span><span class="value">宝箱発見で即終了（マップ確認20秒＋探索）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

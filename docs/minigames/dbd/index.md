@@ -1,9 +1,9 @@
-# デドバ（デッドバイデイライト風） <span class="badge dev">v1.11.1 / ソロモード追加</span>
+# デドバ <span class="badge done">公開中</span>
 
 1人（以上）の **鬼（キラー）** と複数の **逃げ（サバイバー）** に分かれる **非対称ホラー鬼ごっこ「デドバ（Dead by Daylight 風）」ミニゲーム**。逃げは発電機を修理して通電させ、脱出ゲートから逃げ切れば勝ち。鬼は逃げをダウンさせて担ぎ、フック（処刑台）に3回吊るして全員を処刑すれば勝ちです。板・窓・スキルチェック・救助・パークなど、デドバ ならではの駆け引きが詰まっています。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム（非対称）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏃 鬼ごっこ・逃走</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜20人（最低2人・鬼1＋逃げ1〜）／ソロは1人</span></div>
   <div class="quick-card"><span class="label">役割</span><span class="value">鬼（キラー）／逃げ（サバイバー）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 1.21）</span></div>

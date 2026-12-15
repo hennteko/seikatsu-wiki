@@ -1,9 +1,9 @@
-# RogueDepths <span class="badge done">公開中</span>
+# ローグデプス <span class="badge done">公開中</span>
 
 マス目のダンジョンを1階ずつ降りていく、**ソロ専用のターン制ダンジョン探索** ゲームです。**あなたが1マス動く（または行動する）と、敵も1回動きます**。立ち止まっていれば敵も止まります。落ちているアイテムを拾い、正体のわからないアイテムを試しながら、最下層を目指しましょう。真上からの見下ろし視点で、8方向に1マスずつ進みます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🗺️ ソロ専用・ターン制ダンジョン探索</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧩 パズル・ソロ</span></div>
   <div class="quick-card"><span class="label">視点</span><span class="value">真上からの見下ろし固定・8方向移動</span></div>
   <div class="quick-card"><span class="label">目標</span><span class="value">階段を降りて最下層のクリアを目指す</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

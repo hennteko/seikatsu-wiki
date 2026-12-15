@@ -1,9 +1,9 @@
-# Yukioni <span class="badge done">公開中</span>
+# 雪鬼 <span class="badge done">公開中</span>
 
 雪ブロックを投げ合って遊ぶ **雪鬼ごっこミニゲーム** です。鬼が雪ブロックを投げて市民を捕まえ、当たった市民は次々と鬼になっていきます。制限時間内に市民が逃げ切るか、全員が鬼になるかで勝敗が決まります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏃 鬼ごっこ・逃走</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜16人（既定）</span></div>
   <div class="quick-card"><span class="label">1試合の長さ</span><span class="value">7分（既定 420秒）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

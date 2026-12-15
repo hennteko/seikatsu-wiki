@@ -1,9 +1,9 @@
-# 異能バトル（Inoubattle） <span class="badge done">公開中</span>
+# 異能バトル <span class="badge done">公開中</span>
 
 弓と、プレイヤーごとにランダムで配られる **異能** を使って戦う **バトルロイヤル** です。体力はハート3つと少なく、弓の被弾は常に固定1ダメージ。縮小する安全地帯の中で異能を活かして立ち回り、最後の1人を目指します。矢を当てるほど基礎能力が強化され、上空にはケアパケも投下されます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム（個人戦）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏹 個人戦・バトロワ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">1〜24人（config で変更可・v1はソロ）</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">最後の1人になる</span></div>
   <div class="quick-card"><span class="label">ソロ</span><span class="value">異能トライアル（異能を選んで Mob のウェーブと戦う）</span></div>

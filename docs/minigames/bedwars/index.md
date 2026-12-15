@@ -1,9 +1,9 @@
-# ベッドウォーズ <span class="badge dev">開発中</span>
+# ベッドウォーズ <span class="badge done">公開中</span>
 
 Minecraft上で **ベッドウォーズ（BedWars）** を再現した **チーム戦PvGミニゲーム** です。最大8色のチームに分かれ、各チームは自分の **ベッド** を守りながら、資源で装備・チーム強化を整えて敵チームを攻めます。**自分のベッドが破壊されると復活できなくなり、全滅したチームから敗退** します。最後まで生き残ったチームの勝利です。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム（チーム戦）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ チーム対戦</span></div>
   <div class="quick-card"><span class="label">チーム</span><span class="value">2〜8チーム（有効化した色ぶん・自動振り分け）</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">敵チームのベッドを壊し、全チームを全滅させる</span></div>
   <div class="quick-card"><span class="label">ソロ</span><span class="value">ソロ防衛・協力防衛（2〜4人）― ソロ専用ステージで、通常戦と同時に遊べる</span></div>

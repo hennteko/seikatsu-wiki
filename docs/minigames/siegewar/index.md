@@ -1,9 +1,9 @@
-# 攻城戦（SiegeWar） <span class="badge done">公開中</span>
+# 攻城戦 <span class="badge done">公開中</span>
 
 **攻撃側 vs 防御側** に分かれ、攻撃側は城門・城壁を破って城の奥にある **コア** を壊せば勝ち、防御側は制限時間までコアを守りきれば勝ちの、チーム対戦ミニゲームです。生活鯖ワールドにある既存の城をそのまま舞台に使い、試合中に自由な建築・破壊で攻防を繰り広げ、試合が終わるとステージ（城）は試合前の状態へ **自動で復元** されます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏰 チーム対戦（攻撃側 vs 防御側）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ チーム対戦</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">攻撃側＝コア破壊 / 防御側＝時間まで防衛</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">最低4人〜最大40人（config で変更可）</span></div>
   <div class="quick-card"><span class="label">メインコマンド</span><span class="value"><code>/siege</code></span></div>

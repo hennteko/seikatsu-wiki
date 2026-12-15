@@ -3,7 +3,7 @@
 制限時間内に魚を釣ってポイントを競う **釣りミニゲーム** です。コンボ・ゴールデンタイム・釣りスポットなどの倍率要素を駆使してハイスコアを狙い、特殊アイテムでライバルを妨害しながら上位入賞を目指します。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎲 テーブル・パーティー</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">1人以上（既定 min-players 1）</span></div>
   <div class="quick-card"><span class="label">1試合の長さ</span><span class="value">既定5分（1〜60分で指定可）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

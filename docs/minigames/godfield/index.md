@@ -1,9 +1,9 @@
-# ゴッドフィールド（GodField） <span class="badge done">公開中</span>
+# ゴッドフィールド <span class="badge done">公開中</span>
 
 HP・MP・¥（お金）を持ち寄り、毎ターン **神器（カード）を授かって** 武器・奇跡・雑貨を使い合う、ゴッドフィールド風のターン制カードバトルです。最後まで生き残った人（チーム戦なら最後まで残ったチーム）が勝ち。**最大9人** で、**個人戦・チーム戦・CPU戦** を遊べます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🃏 ターン制カードバトル（個人戦 / チーム戦 / CPU戦）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎲 テーブル・パーティー</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">最後まで生き残った人（チーム戦は最後まで残ったチーム）</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜9人（CPUで人数を補充可）</span></div>
   <div class="quick-card"><span class="label">メインコマンド</span><span class="value"><code>/godfield</code>（<code>/gf</code>）</span></div>

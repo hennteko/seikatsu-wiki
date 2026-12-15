@@ -1,9 +1,9 @@
-# Aooni（青鬼） <span class="badge dev">v1.8 / ソロ脱出・館モード対応</span>
+# 青鬼 <span class="badge done">公開中</span>
 
 暗いマップを青鬼から逃げながら鍵を集め、脱出ドアを目指す **脱出型ホラー鬼ごっこ「青鬼（あおおに）」ミニゲーム**。逃走者は隠れ場所をうまく使って鍵を集め（既定3本）、脱出ドアにたどり着けば個人で脱出成功（以降は観戦）。青鬼は逃走者を捕まえて **残機** を削り、逃走中の逃走者を全滅させれば勝ちです。残機が尽きた逃走者は鍵を没収されて **復帰アスレ** に送られ、クリアすれば逃走者として復活できます（復帰アスレ未設定のサーバーでは残機0で青鬼になります）。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏃 鬼ごっこ・逃走</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">3〜16人（ソロ脱出は1人）</span></div>
   <div class="quick-card"><span class="label">1試合の長さ</span><span class="value">既定6分（360秒）＋開始カウント15秒</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

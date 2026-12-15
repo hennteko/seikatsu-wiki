@@ -1,9 +1,9 @@
-# Battleroyale <span class="badge done">公開中</span>
+# バトルロアイヤル <span class="badge done">公開中</span>
 
 最後の1チームになるまで戦い抜く **バトルロイヤル系のミニゲーム** プラグインです。プレイヤーは広大なゲームエリアにランダムスポーンし、チェストから集めた装備で戦います。時間経過とともにワールドボーダー（安全地帯）が縮小していき、生き残ったチームが勝者となります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏹 個人戦・バトロワ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">最大16人（既定・変更可）</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">最後の1チームになる</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

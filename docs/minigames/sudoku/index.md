@@ -1,9 +1,9 @@
-# ナンプレ（Sudoku） <span class="badge done">公開中</span>
+# ナンプレ <span class="badge done">公開中</span>
 
 床に **実物大の 9×9 盤面** を敷き、ホットバーの数字を持ち替えてマスに入れていく、おなじみの **ナンプレ（数独）** です。問題は毎回自動で作られ、答えは必ず1つに決まります。**ソロ（タイムアタック）・対戦（同じ問題で早解き）・協力（1つの盤面を全員で）・陣取り（共有盤面で取り合い）** の4モードを遊べます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧩 ロジックパズル（ソロ / 対戦 / 協力 / 陣取り）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧩 パズル・ソロ</span></div>
   <div class="quick-card"><span class="label">モード</span><span class="value">ソロ・対戦・協力・陣取り</span></div>
   <div class="quick-card"><span class="label">難易度</span><span class="value">初級・中級・上級（自動生成・解は一意）</span></div>
   <div class="quick-card"><span class="label">メインコマンド</span><span class="value"><code>/sudoku</code></span></div>

@@ -1,9 +1,9 @@
-# CustomRailway <span class="badge done">公開中</span>
+# 駅拡張 <span class="badge done">公開中</span>
 
 トロッコを連結して列車を作り、駅を登録して運行できる **鉄道システムプラグイン**。鎖（IRON_CHAIN）で複数のトロッコを連結し、線路下のブロック（金/鉄/石炭/ダイヤ/エメラルド）で速度を制御。駅は現在地に作成・GUIで一覧表示・テレポート（管理者）まで対応します。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🚂 移動・乗り物・テレポート</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">📦 サバイバル</span></div>
   <div class="quick-card"><span class="label">最大連結数</span><span class="value">5 両（既定）</span></div>
   <div class="quick-card"><span class="label">速度制御</span><span class="value">線路下ブロックで切替</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x</span></div>

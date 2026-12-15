@@ -1,9 +1,9 @@
-# 椅子取りゲーム（MusicChair） <span class="badge done">公開中</span>
+# 椅子取りゲーム <span class="badge done">公開中</span>
 
 音楽が流れている間はステージを歩き回り、**曲が止まったら椅子に座る** 定番の椅子取りゲームです。椅子は毎ラウンド **生存者よりも1脚少なく** 置かれ、座れなかった人が脱落。最後に残った1人が優勝です。曲は **.nbs（Note Block Studio）ファイル** を自由に追加でき、ラウンドが進むほどテンポが速くなったり、曲が一瞬だけ止まる **フェイクストップ** で引っかけたりと、本家さながらの駆け引きが楽しめます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎵 パーティー（サバイバル勝ち抜き）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎲 テーブル・パーティー</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">最後まで座り続けて残った1人</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">3〜16人（既定。下限2／上限50）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

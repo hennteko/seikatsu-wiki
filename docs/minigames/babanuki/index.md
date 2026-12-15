@@ -1,9 +1,9 @@
-# ババ抜き（BabaNuki） <span class="badge done">公開中</span>
+# ババ抜き <span class="badge done">公開中</span>
 
 トランプ **52枚＋ジョーカー1枚** を配り、同じ数字のペアを捨てながら手札を減らしていく、おなじみの **ババ抜き** です。手札が早く0枚になった人から上がり、最後まで **ジョーカー（ババ）** を持っていた人が負け。**2〜6人** で、対人戦と **CPU練習** を遊べます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🃏 テーブルゲーム（対人戦 / CPU練習）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎲 テーブル・パーティー</span></div>
   <div class="quick-card"><span class="label">勝敗</span><span class="value">早く上がった順に順位・最後にジョーカーが残った人が負け</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜6人（CPUで人数を補充可）</span></div>
   <div class="quick-card"><span class="label">メインコマンド</span><span class="value"><code>/babanuki</code>（<code>/baba</code>）</span></div>

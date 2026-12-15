@@ -1,9 +1,9 @@
-# EnchantPack <span class="badge done">公開中 / 統合プラグイン</span>
+# エンチャントパック <span class="badge done">公開中 / 統合プラグイン</span>
 
 エンチャント系2プラグイン（**EnchantPlus** ＋ **CustomEnchants**）を1つの jar にまとめた **拡張エンチャントパック** です。カスタム金床GUI・19種類の独自エンチャント（旧 EnchantPlus）と、村人取引で配布される6種類の別系統独自エンチャント（旧 CustomEnchants）を、モジュール式で同時に提供します。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">✨ エンチャント・アイテム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">📦 サバイバル</span></div>
   <div class="quick-card"><span class="label">構成</span><span class="value">2モジュール（enchantplus / customenchants）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 26.1.2</span></div>
   <div class="quick-card"><span class="label">由来</span><span class="value">EnchantPlus + CustomEnchants 統合</span></div>

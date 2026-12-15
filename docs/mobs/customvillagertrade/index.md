@@ -1,9 +1,9 @@
-# CustomVillagerTrade <span class="badge custom">自作プラグイン</span>
+# 村人取引 <span class="badge custom">自作プラグイン</span>
 
 村人の取引内容を **自由にカスタマイズ** できる管理者向けプラグインです。GUIで取引を編集し、プリセットとして保存・配布し、任意の場所にプリセット村人を **スポーン** できます。CasinoPlugin が導入されていれば、エメラルド残高を使った取引（EmeraldAPI連携）にも対応します。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🐄 村人・モブ</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">📦 サバイバル</span></div>
   <div class="quick-card"><span class="label">対象モブ</span><span class="value">村人（Villager）</span></div>
   <div class="quick-card"><span class="label">主な機能</span><span class="value">取引編集／プリセット／スポーン</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper api-version 26.1.2</span></div>

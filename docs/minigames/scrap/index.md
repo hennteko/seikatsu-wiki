@@ -1,9 +1,9 @@
-# スクラップ -回収屋- <span class="badge done">公開中</span>
+# スクラップ <span class="badge done">公開中</span>
 
 暗闇の廃墟に潜り、散らばった **回収物** をそっと運んで搬出カートに納品し、ノルマ金額を稼いで生還する **協力型ホラー回収ゲーム** です（R.E.P.O. 風）。怪異（かいい）は倒せません。逃げる・隠れる・静かに歩く・仲間を運ぶ——チームで協力して全ラウンド（既定10・設定でエンドレスも可）を生き延びれば勝ちです。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">👻 協力・ホラーミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🤝 協力プレイ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">4〜8人想定（config で変更可）</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">全ラウンド（既定10）のノルマを達成して生還</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

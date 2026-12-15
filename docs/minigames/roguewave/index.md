@@ -1,9 +1,9 @@
-# RogueWave <span class="badge done">公開中</span>
+# ローグウェーブ <span class="badge done">公開中</span>
 
 次々に押し寄せる敵のウェーブを倒し続け、ウェーブをクリアするたびに **3つの強化から1つを選んで** 強くなっていく **ウェーブ制ローグライク・サバイバル** です。死んだら終わり。**何ウェーブまで耐えられたか** をランキングで競います。ソロのほか、協力（2〜16人）・デイリーチャレンジ・週替わりモードで遊べます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🌊 ウェーブ制ローグライク・サバイバル</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🤝 協力プレイ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">ソロ／協力（2〜16人）</span></div>
   <div class="quick-card"><span class="label">目標</span><span class="value">強化を重ねて、できるだけ深いウェーブまで耐える</span></div>
   <div class="quick-card"><span class="label">モード</span><span class="value">ソロ・協力・デイリー・週替わり</span></div>

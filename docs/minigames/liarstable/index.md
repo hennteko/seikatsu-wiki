@@ -1,9 +1,9 @@
-# ライアーズテーブル（LiarsTable） <span class="badge done">公開中</span>
+# ライアーズテーブル <span class="badge done">公開中</span>
 
 はったりカードを **伏せて出し**、怪しいと思ったら「ライアー！」で **めくって** 嘘を見破る、2〜4人用のテーブルゲームです。嘘を見破られた人、または疑いが外れた人が **ゾギー（歯のあるモブ）** の歯を1本抜き、ハズレの歯を抜くと噛まれます。**2回噛まれると脱落**、最後まで残った1人が勝ちです。操作はすべてチェスト画面で、Java版・統合版で共通です。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🃏 テーブル・パーティー</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎲 テーブル・パーティー</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">1テーブル 2〜4人</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">最後まで脱落せずに残った1人</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

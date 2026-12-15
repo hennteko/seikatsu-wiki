@@ -1,16 +1,16 @@
-# Ranking <span class="badge dev">開発中</span>
+# ランキング <span class="badge done">公開中</span>
 
-採掘・釣り・討伐などプレイヤーの行動を **7種類の統計** としてカウントし、ランキング表示とエメラルド報酬を提供する **統計・ランキングプラグイン** です。一定回数の行動ごとにエメラルドが自動で支払われ、ランキングは月初に自動リセットされます。報酬の支払いは **CasinoPlugin（EmeraldAPI）** を経由するため、CasinoPlugin の導入が必須です。
+採掘・釣り・討伐などプレイヤーの行動を **7種類の統計** としてカウントし、ランキング表示とエメラルド報酬を提供する **統計ランキング** です。カジノ（CasinoPlugin）の機能の1つとして、ミニゲーム鯖で動いています。一定回数の行動ごとにエメラルドが自動で支払われ、ランキングは月初に自動リセットされます。報酬はカジノの銀行に入ります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">📊 経済・ランキング</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎰 カジノ</span></div>
   <div class="quick-card"><span class="label">主な機能</span><span class="value">統計カウント・ランキング・報酬</span></div>
   <div class="quick-card"><span class="label">統計の種類</span><span class="value">採掘・釣りなど7種</span></div>
-  <div class="quick-card"><span class="label">バージョン</span><span class="value">1.1.0</span></div>
+  <div class="quick-card"><span class="label">動いているサーバー</span><span class="value">ミニゲーム鯖だけ</span></div>
 </div>
 
-!!! info "CasinoPlugin への依存について"
-    Ranking は単独のプラグイン（jar）ですが、エメラルド報酬の支払いに **CasinoPlugin に内包された銀行（bank）モジュール** を利用します。`plugin.yml` で `depend: [CasinoPlugin]` を宣言しているため、サーバー起動時には CasinoPlugin が先に有効化されている必要があります。CasinoPlugin が無い場合、統計カウントとランキング表示は動作しますが、報酬の支払いは行われません。
+!!! info "ミニゲームのランキングとは別です"
+    ここで説明しているのは、採掘や釣りなどの回数を競うランキングです。各ミニゲームの順位は `/〇〇 ranking`（例：`/bedwars ranking`）で見られます。
 
 ## ページを選ぶ
 

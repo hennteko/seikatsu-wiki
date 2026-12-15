@@ -1,9 +1,9 @@
-# HayHunt <span class="badge done">公開中</span>
+# 干し草の針さがし <span class="badge done">公開中</span>
 
 巨大な **干し草の山** をみんなで崩し、中に隠れた **針（ニードル）** を探し当てて、最後は山を崩しきる **協力タイムアタック** ミニゲームです。崩した干し草やお宝で **コイン** を稼ぎ、クワや探知道具を強化しながら、より速いクリアタイムを目指します。1人でも、何人でも、同じ山をみんなで掘ります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🤝 協力プレイ（タイムアタック・対戦なし）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🤝 協力プレイ</span></div>
   <div class="quick-card"><span class="label">クリア条件</span><span class="value">山の干し草をすべて崩しきる</span></div>
   <div class="quick-card"><span class="label">モード</span><span class="value">通常 / 素手チャレンジ</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

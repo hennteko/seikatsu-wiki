@@ -1,9 +1,9 @@
-# CustomVehicles <span class="badge done">公開中</span>
+# 車 <span class="badge done">公開中</span>
 
 カスタマイズ可能な車両システム。カタログGUIからエメラルドで **スポーツカー／SUV／バン** を購入し、エンジン・タイヤ・サスペンション・ブースト・カラーなどを段階的にアップグレードしながら、ブースト・ジャンプ・段差登りといった特殊能力で街を駆け抜けられます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🚗 移動・乗り物・テレポート</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">📦 サバイバル</span></div>
   <div class="quick-card"><span class="label">車種</span><span class="value">3種類（スポーツカー / SUV / バン）</span></div>
   <div class="quick-card"><span class="label">通貨</span><span class="value">エメラルド（CasinoPlugin連携）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x</span></div>

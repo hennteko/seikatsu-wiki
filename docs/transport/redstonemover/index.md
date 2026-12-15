@@ -1,9 +1,9 @@
-# RedstoneMover <span class="badge done">公開中</span>
+# レッドストーン連動 <span class="badge done">公開中</span>
 
 **レッドストーン回路（音ブロック演奏）の速さに合わせて、乗り物を経路に沿って動かす** ギミックプラグイン。プレイヤーを乗せた乗り物（可動体）が、回路のクロックや音ブロックの演奏テンポに同期して進みます。音楽が速ければ速く、ゆっくりならゆっくり動く「演奏ライド」を、看板・ボタンひとつで誰でも体験できます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎢 乗り物・演奏連動ギミック</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">📦 サバイバル</span></div>
   <div class="quick-card"><span class="label">動力</span><span class="value">レッドストーン回路（クロック / 音ブロック演奏）</span></div>
   <div class="quick-card"><span class="label">乗車方法</span><span class="value">乗り場の看板・ボタンを右クリック</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.2）</span></div>

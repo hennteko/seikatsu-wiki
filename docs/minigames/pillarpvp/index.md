@@ -3,7 +3,7 @@
 **細い柱の上** で、一定間隔で配られる **ランダムアイテムだけ** を使って戦う、バトロワ形式の個人戦ミニゲームです。参加者ぶんの柱が自動生成され、全員が自分の柱の頂上からスタート。落ちたら（または倒されたら）脱落で、最後の1人、または時間切れ時に最多キルの生存者が勝者です。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 個人戦・バトロワ（FFA）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏹 個人戦・バトロワ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜16人（config で変更可）</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">最後の1人、または時間切れ時に最多キルの生存者</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

@@ -1,9 +1,9 @@
-# シノビ鬼（ShinobiOni） <span class="badge done">公開中</span>
+# シノビ鬼 <span class="badge done">公開中</span>
 
 逃げる **シノビ** と追う **オニ** に分かれる **非対称の鬼ごっこ** です。シノビは **壁キック** で高所へ逃げ、捕まった仲間を **救助** し、**忍術（空蝉・縄引き）** で仲間のもとへ駆けつけながら最後まで生き残ることを目指します。本編のタイマーが0になると最終局面 **百鬼夜行** に入り、オニが強くなってシノビの位置がばれやすくなります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏃 鬼ごっこ・逃走（非対称）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏃 鬼ごっこ・逃走</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">4〜16人（推奨8〜12人）</span></div>
   <div class="quick-card"><span class="label">1試合の長さ</span><span class="value">既定 本編5分＋百鬼夜行1分</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.2）</span></div>

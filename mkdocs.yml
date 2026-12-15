@@ -63,187 +63,307 @@ markdown_extensions:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
+# 整地ツールに移った案内だけのページ（古いリンク用。メニューには出さない）
+not_in_nav: |
+  /transport/traveltools/
+
+# 分類と順番は作業フォルダ（02〜13）と games.yml に合わせる。名前は日本語の正式名称
 nav:
   - ホーム: index.md
-  - ミニゲームメニュー（はじめに）:
+  - 01 ミニゲームメニュー（はじめに）:
       - minigamemenu/index.md
       - 👤 プレイヤー向け: minigamemenu/player.md
       - 🛠️ OP・運営向け: minigamemenu/op.md
-  - 01 チーム対戦:
-      - SplatoonPlugin（スプラトゥーン）:
-          - minigames/splatoon/index.md
-          - 👤 プレイヤー向け: minigames/splatoon/player.md
-          - 🛠️ OP・運営向け: minigames/splatoon/op.md
+  - 02 案内・管理:
+      - チュートリアル:
+          - utility/tutorial/index.md
+          - 👤 プレイヤー向け: utility/tutorial/player.md
+          - 🛠️ OP・運営向け: utility/tutorial/op.md
+      - サバイバル案内:
+          - utility/survivaltutorial/index.md
+          - 👤 プレイヤー向け: utility/survivaltutorial/player.md
+          - 🛠️ OP・運営向け: utility/survivaltutorial/op.md
+      - あだ名:
+          - utility/nickname/index.md
+          - 👤 プレイヤー向け: utility/nickname/player.md
+          - 🛠️ OP・運営向け: utility/nickname/op.md
+      - 自動バックアップ:
+          - utility/mattaribackup/index.md
+          - 🛠️ OP・運営向け: utility/mattaribackup/op.md
+  - 03 MMO（まったりMMO）:
+      - mmo/index.md
+      - 職業・スキル: mmo/jobs.md
+      - 戦闘・ダンジョン: mmo/combat.md
+      - 装備・アイテム: mmo/equipment.md
+      - 生産・採集: mmo/gathering.md
+      - ショップ・経済: mmo/economy.md
+      - クエスト: mmo/quests.md
+      - 🛠️ OP・運営向け: mmo/op.md
+  - 04 サバイバル:
+      - グローバルストレージ:
+          - utility/globalstorage/index.md
+          - 👤 プレイヤー向け: utility/globalstorage/player.md
+          - 🛠️ OP・運営向け: utility/globalstorage/op.md
+      - 個人ストレージ:
+          - utility/personalstorage/index.md
+          - 👤 プレイヤー向け: utility/personalstorage/player.md
+          - 🛠️ OP・運営向け: utility/personalstorage/op.md
+      - 村人取引:
+          - mobs/customvillagertrade/index.md
+          - 👤 プレイヤー向け: mobs/customvillagertrade/player.md
+          - 🛠️ OP・運営向け: mobs/customvillagertrade/op.md
+      - エンチャントパック:
+          - items/enchantpack/index.md
+          - 👤 プレイヤー向け: items/enchantpack/player.md
+          - 🛠️ OP・運営向け: items/enchantpack/op.md
+      - エンチャント祭壇: items/effectsaidan.md
+      - クラフト戻し:
+          - items/uncraft/index.md
+          - 👤 プレイヤー向け: items/uncraft/player.md
+          - 🛠️ OP・運営向け: items/uncraft/op.md
+      - 整地ツール:
+          - 👤 プレイヤー向け: terrain/terraintools-player.md
+          - 🛠️ OP・運営向け: terrain/terraintools.md
+      - 駅拡張:
+          - transport/customrailway/index.md
+          - 👤 プレイヤー向け: transport/customrailway/player.md
+          - 🛠️ OP・運営向け: transport/customrailway/op.md
+      - モブボール:
+          - mobs/mobball/index.md
+          - 👤 プレイヤー向け: mobs/mobball/player.md
+          - 🛠️ OP・運営向け: mobs/mobball/op.md
+      - レッドストーン連動:
+          - transport/redstonemover/index.md
+          - 👤 プレイヤー向け: transport/redstonemover/player.md
+          - 🛠️ OP・運営向け: transport/redstonemover/op.md
+      - 車:
+          - transport/customvehicles/index.md
+          - 👤 プレイヤー向け: transport/customvehicles/player.md
+          - 🛠️ OP・運営向け: transport/customvehicles/op.md
+  - 05 カジノ:
+      - カジノ共通:
+          - casino/casino-plugin/index.md
+          - 👤 プレイヤー向け: casino/casino-plugin/player.md
+          - 🛠️ OP・運営向け: casino/casino-plugin/op.md
+      - 銀行:
+          - economy/emeraldbank/index.md
+          - 👤 プレイヤー向け: economy/emeraldbank/player.md
+          - 🛠️ OP・運営向け: economy/emeraldbank/op.md
+      - ポーカー:
+          - casino/poker/index.md
+          - 👤 プレイヤー向け: casino/poker/player.md
+          - 🛠️ OP・運営向け: casino/poker/op.md
+      - ブラックジャック:
+          - casino/blackjack/index.md
+          - 👤 プレイヤー向け: casino/blackjack/player.md
+          - 🛠️ OP・運営向け: casino/blackjack/op.md
+      - ルーレット:
+          - casino/roulette/index.md
+          - 👤 プレイヤー向け: casino/roulette/player.md
+          - 🛠️ OP・運営向け: casino/roulette/op.md
+      - チンチロ:
+          - casino/tintiro/index.md
+          - 👤 プレイヤー向け: casino/tintiro/player.md
+          - 🛠️ OP・運営向け: casino/tintiro/op.md
+      - ヨット:
+          - casino/yacht/index.md
+          - 👤 プレイヤー向け: casino/yacht/player.md
+          - 🛠️ OP・運営向け: casino/yacht/op.md
+      - スロット:
+          - casino/slot/index.md
+          - 👤 プレイヤー向け: casino/slot/player.md
+          - 🛠️ OP・運営向け: casino/slot/op.md
+      - 宝くじ:
+          - casino/lottery/index.md
+          - 👤 プレイヤー向け: casino/lottery/player.md
+          - 🛠️ OP・運営向け: casino/lottery/op.md
+      - 競馬:
+          - casino/horseracing/index.md
+          - 👤 プレイヤー向け: casino/horseracing/player.md
+          - 🛠️ OP・運営向け: casino/horseracing/op.md
+      - 育成競馬:
+          - casino/emhorse/index.md
+          - 👤 プレイヤー向け: casino/emhorse/player.md
+          - 🛠️ OP・運営向け: casino/emhorse/op.md
+      - クイズ:
+          - casino/quiz/index.md
+          - 👤 プレイヤー向け: casino/quiz/player.md
+          - 🛠️ OP・運営向け: casino/quiz/op.md
+      - ランキング:
+          - economy/ranking/index.md
+          - 👤 プレイヤー向け: economy/ranking/player.md
+          - 🛠️ OP・運営向け: economy/ranking/op.md
+  - 06 チーム対戦:
       - ベッドウォーズ:
           - minigames/bedwars/index.md
           - 👤 プレイヤー向け: minigames/bedwars/player.md
           - 🛠️ OP・運営向け: minigames/bedwars/op.md
-      - MinecraftMOBA（LOL）:
-          - minigames/minecraft-moba/index.md
-          - 👤 プレイヤー向け: minigames/minecraft-moba/player.md
-          - 🛠️ OP・運営向け: minigames/minecraft-moba/op.md
-      - Zankipvp（残機制PvP）:
-          - minigames/zankipvp/index.md
-          - 👤 プレイヤー向け: minigames/zankipvp/player.md
-          - 🛠️ OP・運営向け: minigames/zankipvp/op.md
-      - Yukigassen（雪合戦）:
-          - minigames/yukigassen/index.md
-          - 👤 プレイヤー向け: minigames/yukigassen/player.md
-          - 🛠️ OP・運営向け: minigames/yukigassen/op.md
-      - DragonRTA（エンドラRTA）:
+      - エンドラRTA:
           - minigames/dragonrta/index.md
           - 👤 プレイヤー向け: minigames/dragonrta/player.md
           - 🛠️ OP・運営向け: minigames/dragonrta/op.md
-      - スパイク（スパイク設置・解除）:
-          - minigames/spike/index.md
-          - 👤 プレイヤー向け: minigames/spike/player.md
-          - 🛠️ OP・運営向け: minigames/spike/op.md
-      - PvPバトル（FFA・チーム戦・大将戦）:
+      - MOBA:
+          - minigames/minecraft-moba/index.md
+          - 👤 プレイヤー向け: minigames/minecraft-moba/player.md
+          - 🛠️ OP・運営向け: minigames/minecraft-moba/op.md
+      - PvPバトル:
           - minigames/pvpbattle/index.md
           - 👤 プレイヤー向け: minigames/pvpbattle/player.md
           - 🛠️ OP・運営向け: minigames/pvpbattle/op.md
-      - 攻城戦（SiegeWar）:
-          - minigames/siegewar/index.md
-          - 👤 プレイヤー向け: minigames/siegewar/player.md
-          - 🛠️ OP・運営向け: minigames/siegewar/op.md
-      - スライムサッカー（Soccer）:
+      - スパイク:
+          - minigames/spike/index.md
+          - 👤 プレイヤー向け: minigames/spike/player.md
+          - 🛠️ OP・運営向け: minigames/spike/op.md
+      - スライムサッカー:
           - minigames/soccer/index.md
           - 👤 プレイヤー向け: minigames/soccer/player.md
           - 🛠️ OP・運営向け: minigames/soccer/op.md
-  - 02 個人戦・バトロワ:
-      - タイマン（1vs1）:
-          - minigames/1vs1/index.md
-          - 👤 プレイヤー向け: minigames/1vs1/player.md
-          - 🛠️ OP・運営向け: minigames/1vs1/op.md
-      - Tntran（TNT Run）:
-          - minigames/tntran/index.md
-          - 👤 プレイヤー向け: minigames/tntran/player.md
-          - 🛠️ OP・運営向け: minigames/tntran/op.md
-      - Sniper（スナイパーバトロワ）:
-          - minigames/sniper/index.md
-          - 👤 プレイヤー向け: minigames/sniper/player.md
-          - 🛠️ OP・運営向け: minigames/sniper/op.md
-      - Battleroyale（バトルロイヤル）:
-          - minigames/battleroyale/index.md
-          - 👤 プレイヤー向け: minigames/battleroyale/player.md
-          - 🛠️ OP・運営向け: minigames/battleroyale/op.md
-      - Bomberman（ボンバーマン）:
-          - minigames/bomberman/index.md
-          - 👤 プレイヤー向け: minigames/bomberman/player.md
-          - 🛠️ OP・運営向け: minigames/bomberman/op.md
-      - Inoubattle（異能バトル）:
-          - minigames/inoubattle/index.md
-          - 👤 プレイヤー向け: minigames/inoubattle/player.md
-          - 🛠️ OP・運営向け: minigames/inoubattle/op.md
-      - Yukicraft（雪クラフト）:
-          - minigames/yukicraft/index.md
-          - 👤 プレイヤー向け: minigames/yukicraft/player.md
-          - 🛠️ OP・運営向け: minigames/yukicraft/op.md
-      - ウインドPvP（ウインドチャージPVP）:
-          - minigames/windpvp/index.md
-          - 👤 プレイヤー向け: minigames/windpvp/player.md
-          - 🛠️ OP・運営向け: minigames/windpvp/op.md
-      - PillarPvP（一本柱PvP）:
-          - minigames/pillarpvp/index.md
-          - 👤 プレイヤー向け: minigames/pillarpvp/player.md
-          - 🛠️ OP・運営向け: minigames/pillarpvp/op.md
-      - GrappleShot（フックショット対戦）:
+      - スプラ:
+          - minigames/splatoon/index.md
+          - 👤 プレイヤー向け: minigames/splatoon/player.md
+          - 🛠️ OP・運営向け: minigames/splatoon/op.md
+      - 攻城戦:
+          - minigames/siegewar/index.md
+          - 👤 プレイヤー向け: minigames/siegewar/player.md
+          - 🛠️ OP・運営向け: minigames/siegewar/op.md
+      - 残機制PVP:
+          - minigames/zankipvp/index.md
+          - 👤 プレイヤー向け: minigames/zankipvp/player.md
+          - 🛠️ OP・運営向け: minigames/zankipvp/op.md
+      - 雪合戦:
+          - minigames/yukigassen/index.md
+          - 👤 プレイヤー向け: minigames/yukigassen/player.md
+          - 🛠️ OP・運営向け: minigames/yukigassen/op.md
+  - 07 個人戦・バトロワ:
+      - グラップルショット:
           - minigames/grappleshot/index.md
           - 👤 プレイヤー向け: minigames/grappleshot/player.md
           - 🛠️ OP・運営向け: minigames/grappleshot/op.md
-      - インフィニトリ（弓の対戦）:
+      - タイマン:
+          - minigames/1vs1/index.md
+          - 👤 プレイヤー向け: minigames/1vs1/player.md
+          - 🛠️ OP・運営向け: minigames/1vs1/op.md
+      - TNTラン:
+          - minigames/tntran/index.md
+          - 👤 プレイヤー向け: minigames/tntran/player.md
+          - 🛠️ OP・運営向け: minigames/tntran/op.md
+      - ウインドPvP:
+          - minigames/windpvp/index.md
+          - 👤 プレイヤー向け: minigames/windpvp/player.md
+          - 🛠️ OP・運営向け: minigames/windpvp/op.md
+      - インフィニトリ:
           - minigames/infinitri/index.md
           - 👤 プレイヤー向け: minigames/infinitri/player.md
           - 🛠️ OP・運営向け: minigames/infinitri/op.md
-  - 03 鬼ごっこ・逃走:
-      - Yukioni（雪鬼）:
-          - minigames/yukioni/index.md
-          - 👤 プレイヤー向け: minigames/yukioni/player.md
-          - 🛠️ OP・運営向け: minigames/yukioni/op.md
-      - Kakurenbo（かくれんぼ）:
-          - minigames/kakurenbo/index.md
-          - 👤 プレイヤー向け: minigames/kakurenbo/player.md
-          - 🛠️ OP・運営向け: minigames/kakurenbo/op.md
-      - デドバ（デッドバイデイライト）:
-          - minigames/dbd/index.md
-          - 👤 プレイヤー向け: minigames/dbd/player.md
-          - 🛠️ OP・運営向け: minigames/dbd/op.md
-      - Irooni（色鬼）:
+      - スナイパーバトロワ:
+          - minigames/sniper/index.md
+          - 👤 プレイヤー向け: minigames/sniper/player.md
+          - 🛠️ OP・運営向け: minigames/sniper/op.md
+      - バトルロアイヤル:
+          - minigames/battleroyale/index.md
+          - 👤 プレイヤー向け: minigames/battleroyale/player.md
+          - 🛠️ OP・運営向け: minigames/battleroyale/op.md
+      - ボンバーマン:
+          - minigames/bomberman/index.md
+          - 👤 プレイヤー向け: minigames/bomberman/player.md
+          - 🛠️ OP・運営向け: minigames/bomberman/op.md
+      - 一本柱PvP:
+          - minigames/pillarpvp/index.md
+          - 👤 プレイヤー向け: minigames/pillarpvp/player.md
+          - 🛠️ OP・運営向け: minigames/pillarpvp/op.md
+      - 異能バトル:
+          - minigames/inoubattle/index.md
+          - 👤 プレイヤー向け: minigames/inoubattle/player.md
+          - 🛠️ OP・運営向け: minigames/inoubattle/op.md
+      - 雪クラフト:
+          - minigames/yukicraft/index.md
+          - 👤 プレイヤー向け: minigames/yukicraft/player.md
+          - 🛠️ OP・運営向け: minigames/yukicraft/op.md
+  - 08 鬼ごっこ・逃走:
+      - 色鬼:
           - minigames/irooni/index.md
           - 👤 プレイヤー向け: minigames/irooni/player.md
           - 🛠️ OP・運営向け: minigames/irooni/op.md
-      - DorokeiGame（ドロケイ）:
-          - minigames/dorokei/index.md
-          - 👤 プレイヤー向け: minigames/dorokei/player.md
-          - 🛠️ OP・運営向け: minigames/dorokei/op.md
-      - Aooni（青鬼）:
-          - minigames/aooni/index.md
-          - 👤 プレイヤー向け: minigames/aooni/player.md
-          - 🛠️ OP・運営向け: minigames/aooni/op.md
-      - シノビ鬼（ShinobiOni）:
+      - デドバ:
+          - minigames/dbd/index.md
+          - 👤 プレイヤー向け: minigames/dbd/player.md
+          - 🛠️ OP・運営向け: minigames/dbd/op.md
+      - かくれんぼ:
+          - minigames/kakurenbo/index.md
+          - 👤 プレイヤー向け: minigames/kakurenbo/player.md
+          - 🛠️ OP・運営向け: minigames/kakurenbo/op.md
+      - シノビ鬼:
           - minigames/shinobioni/index.md
           - 👤 プレイヤー向け: minigames/shinobioni/player.md
           - 🛠️ OP・運営向け: minigames/shinobioni/op.md
-  - 04 人狼・推理:
-      - WaJinro（人狼RPG）:
-          - minigames/wajinro/index.md
-          - 👤 プレイヤー向け: minigames/wajinro/player.md
-          - 🛠️ OP・運営向け: minigames/wajinro/op.md
-      - Zinro（人狼）:
-          - minigames/zinro/index.md
-          - 👤 プレイヤー向け: minigames/zinro/player.md
-          - 🛠️ OP・運営向け: minigames/zinro/op.md
-      - Yajinro（弓人狼）:
-          - minigames/yajinro/index.md
-          - 👤 プレイヤー向け: minigames/yajinro/player.md
-          - 🛠️ OP・運営向け: minigames/yajinro/op.md
-      - アモアス（Impostor）:
-          - minigames/impostor/index.md
-          - 👤 プレイヤー向け: minigames/impostor/player.md
-          - 🛠️ OP・運営向け: minigames/impostor/op.md
-      - みどろんぱ（Midori）:
+      - ドロケイ:
+          - minigames/dorokei/index.md
+          - 👤 プレイヤー向け: minigames/dorokei/player.md
+          - 🛠️ OP・運営向け: minigames/dorokei/op.md
+      - 雪鬼:
+          - minigames/yukioni/index.md
+          - 👤 プレイヤー向け: minigames/yukioni/player.md
+          - 🛠️ OP・運営向け: minigames/yukioni/op.md
+      - 青鬼:
+          - minigames/aooni/index.md
+          - 👤 プレイヤー向け: minigames/aooni/player.md
+          - 🛠️ OP・運営向け: minigames/aooni/op.md
+  - 09 人狼・推理:
+      - みどろんぱ:
           - minigames/midori/index.md
           - 👤 プレイヤー向け: minigames/midori/player.md
           - 🛠️ OP・運営向け: minigames/midori/op.md
-  - 05 協力プレイ:
-      - オーバークック（オーバークック風）:
-          - minigames/overcook/index.md
-          - 👤 プレイヤー向け: minigames/overcook/player.md
-          - 🛠️ OP・運営向け: minigames/overcook/op.md
-      - Supermarket（スーパー経営）:
-          - minigames/supermarket/index.md
-          - 👤 プレイヤー向け: minigames/supermarket/player.md
-          - 🛠️ OP・運営向け: minigames/supermarket/op.md
-      - パワーウォッシュ（協力洗浄）:
-          - minigames/powerwash/index.md
-          - 👤 プレイヤー向け: minigames/powerwash/player.md
-          - 🛠️ OP・運営向け: minigames/powerwash/op.md
-      - スクラップ（回収屋・協力ホラー）:
-          - minigames/scrap/index.md
-          - 👤 プレイヤー向け: minigames/scrap/player.md
-          - 🛠️ OP・運営向け: minigames/scrap/op.md
-      - 鳥人間コンテスト（ToriJin）:
-          - minigames/torijin/index.md
-          - 👤 プレイヤー向け: minigames/torijin/player.md
-          - 🛠️ OP・運営向け: minigames/torijin/op.md
-      - RogueDepths（ターン制ダンジョン）:
-          - minigames/roguedepths/index.md
-          - 👤 プレイヤー向け: minigames/roguedepths/player.md
-          - 🛠️ OP・運営向け: minigames/roguedepths/op.md
-      - DanmakuRaid（協力弾幕シューティング）:
+      - アモアス:
+          - minigames/impostor/index.md
+          - 👤 プレイヤー向け: minigames/impostor/player.md
+          - 🛠️ OP・運営向け: minigames/impostor/op.md
+      - 人狼:
+          - minigames/zinro/index.md
+          - 👤 プレイヤー向け: minigames/zinro/player.md
+          - 🛠️ OP・運営向け: minigames/zinro/op.md
+      - 人狼RPG:
+          - minigames/wajinro/index.md
+          - 👤 プレイヤー向け: minigames/wajinro/player.md
+          - 🛠️ OP・運営向け: minigames/wajinro/op.md
+      - 弓人狼:
+          - minigames/yajinro/index.md
+          - 👤 プレイヤー向け: minigames/yajinro/player.md
+          - 🛠️ OP・運営向け: minigames/yajinro/op.md
+  - 10 協力プレイ:
+      - 弾幕レイド:
           - minigames/danmakuraid/index.md
           - 👤 プレイヤー向け: minigames/danmakuraid/player.md
           - 🛠️ OP・運営向け: minigames/danmakuraid/op.md
-      - RogueWave（ウェーブ制ローグライク）:
-          - minigames/roguewave/index.md
-          - 👤 プレイヤー向け: minigames/roguewave/player.md
-          - 🛠️ OP・運営向け: minigames/roguewave/op.md
-      - HayHunt（干し草の針さがし）:
+      - 干し草の針さがし:
           - minigames/hayhunt/index.md
           - 👤 プレイヤー向け: minigames/hayhunt/player.md
           - 🛠️ OP・運営向け: minigames/hayhunt/op.md
-  - 06 レース・タイムアタック:
-      - AsureTimer:
+      - オーバークック:
+          - minigames/overcook/index.md
+          - 👤 プレイヤー向け: minigames/overcook/player.md
+          - 🛠️ OP・運営向け: minigames/overcook/op.md
+      - パワーウォッシュ:
+          - minigames/powerwash/index.md
+          - 👤 プレイヤー向け: minigames/powerwash/player.md
+          - 🛠️ OP・運営向け: minigames/powerwash/op.md
+      - ローグウェーブ:
+          - minigames/roguewave/index.md
+          - 👤 プレイヤー向け: minigames/roguewave/player.md
+          - 🛠️ OP・運営向け: minigames/roguewave/op.md
+      - スクラップ:
+          - minigames/scrap/index.md
+          - 👤 プレイヤー向け: minigames/scrap/player.md
+          - 🛠️ OP・運営向け: minigames/scrap/op.md
+      - スーパー経営:
+          - minigames/supermarket/index.md
+          - 👤 プレイヤー向け: minigames/supermarket/player.md
+          - 🛠️ OP・運営向け: minigames/supermarket/op.md
+      - 鳥人間コンテスト:
+          - minigames/torijin/index.md
+          - 👤 プレイヤー向け: minigames/torijin/player.md
+          - 🛠️ OP・運営向け: minigames/torijin/op.md
+  - 11 レース・アスレ:
+      - アスレタイマー:
           - race/asuretimer/index.md
           - 👤 プレイヤー向け: race/asuretimer/player.md
           - 🛠️ OP・運営向け: race/asuretimer/op.md
@@ -255,23 +375,39 @@ nav:
           - race/boatgp/index.md
           - 👤 プレイヤー向け: race/boatgp/player.md
           - 🛠️ OP・運営向け: race/boatgp/op.md
-  - 07 テーブル・パーティー:
-      - オセロ:
-          - minigames/othello/index.md
-          - 👤 プレイヤー向け: minigames/othello/player.md
-          - 🛠️ OP・運営向け: minigames/othello/op.md
+      - トラップラン:
+          - minigames/traprun/index.md
+          - 👤 プレイヤー向け: minigames/traprun/player.md
+          - 🛠️ OP・運営向け: minigames/traprun/op.md
+  - 12 テーブル・パーティー:
+      - ウノ:
+          - minigames/uno/index.md
+          - 👤 プレイヤー向け: minigames/uno/player.md
+          - 🛠️ OP・運営向け: minigames/uno/op.md
+      - 大富豪:
+          - minigames/daifugo/index.md
+          - 👤 プレイヤー向け: minigames/daifugo/player.md
+          - 🛠️ OP・運営向け: minigames/daifugo/op.md
+      - ババ抜き:
+          - minigames/babanuki/index.md
+          - 👤 プレイヤー向け: minigames/babanuki/player.md
+          - 🛠️ OP・運営向け: minigames/babanuki/op.md
+      - ゴッドフィールド:
+          - minigames/godfield/index.md
+          - 👤 プレイヤー向け: minigames/godfield/player.md
+          - 🛠️ OP・運営向け: minigames/godfield/op.md
+      - ライアーズテーブル:
+          - minigames/liarstable/index.md
+          - 👤 プレイヤー向け: minigames/liarstable/player.md
+          - 🛠️ OP・運営向け: minigames/liarstable/op.md
       - ショットガンルーレット:
           - minigames/shotgun/index.md
           - 👤 プレイヤー向け: minigames/shotgun/player.md
           - 🛠️ OP・運営向け: minigames/shotgun/op.md
-      - 釣りポイントバトル（釣りイベント）:
-          - minigames/fishingpointbattle/index.md
-          - 👤 プレイヤー向け: minigames/fishingpointbattle/player.md
-          - 🛠️ OP・運営向け: minigames/fishingpointbattle/op.md
-      - TwoDTreasure（2D宝探し）:
-          - minigames/twodtreasure/index.md
-          - 👤 プレイヤー向け: minigames/twodtreasure/player.md
-          - 🛠️ OP・運営向け: minigames/twodtreasure/op.md
+      - オセロ:
+          - minigames/othello/index.md
+          - 👤 プレイヤー向け: minigames/othello/player.md
+          - 🛠️ OP・運営向け: minigames/othello/op.md
       - 椅子取りゲーム:
           - minigames/musicchair/index.md
           - 👤 プレイヤー向け: minigames/musicchair/player.md
@@ -280,192 +416,56 @@ nav:
           - minigames/stepdance/index.md
           - 👤 プレイヤー向け: minigames/stepdance/player.md
           - 🛠️ OP・運営向け: minigames/stepdance/op.md
+      - 伝言しりとり:
+          - minigames/dengonshiritori/index.md
+          - 👤 プレイヤー向け: minigames/dengonshiritori/player.md
+          - 🛠️ OP・運営向け: minigames/dengonshiritori/op.md
+      - どうぶつ積みバトル:
+          - minigames/tsumibattle/index.md
+          - 👤 プレイヤー向け: minigames/tsumibattle/player.md
+          - 🛠️ OP・運営向け: minigames/tsumibattle/op.md
+      - 釣りポイントバトル:
+          - minigames/fishingpointbattle/index.md
+          - 👤 プレイヤー向け: minigames/fishingpointbattle/player.md
+          - 🛠️ OP・運営向け: minigames/fishingpointbattle/op.md
+      - 2D宝探し:
+          - minigames/twodtreasure/index.md
+          - 👤 プレイヤー向け: minigames/twodtreasure/player.md
+          - 🛠️ OP・運営向け: minigames/twodtreasure/op.md
+  - 13 パズル・ソロ:
+      - ローグデプス:
+          - minigames/roguedepths/index.md
+          - 👤 プレイヤー向け: minigames/roguedepths/player.md
+          - 🛠️ OP・運営向け: minigames/roguedepths/op.md
+      - ナンプレ:
+          - minigames/sudoku/index.md
+          - 👤 プレイヤー向け: minigames/sudoku/player.md
+          - 🛠️ OP・運営向け: minigames/sudoku/op.md
+      - ネコマス:
+          - minigames/nekomasu/index.md
+          - 👤 プレイヤー向け: minigames/nekomasu/player.md
+          - 🛠️ OP・運営向け: minigames/nekomasu/op.md
+      - マインスイーパー:
+          - minigames/minesweeper/index.md
+          - 👤 プレイヤー向け: minigames/minesweeper/player.md
+          - 🛠️ OP・運営向け: minigames/minesweeper/op.md
       - ブロックフォール:
           - minigames/blockfall/index.md
           - 👤 プレイヤー向け: minigames/blockfall/player.md
           - 🛠️ OP・運営向け: minigames/blockfall/op.md
-      - 伝言しりとり（DengonShiritori）:
-          - minigames/dengonshiritori/index.md
-          - 👤 プレイヤー向け: minigames/dengonshiritori/player.md
-          - 🛠️ OP・運営向け: minigames/dengonshiritori/op.md
-      - マインスイーパー（Minesweeper）:
-          - minigames/minesweeper/index.md
-          - 👤 プレイヤー向け: minigames/minesweeper/player.md
-          - 🛠️ OP・運営向け: minigames/minesweeper/op.md
-      - どうぶつ積みバトル（TsumiBattle）:
-          - minigames/tsumibattle/index.md
-          - 👤 プレイヤー向け: minigames/tsumibattle/player.md
-          - 🛠️ OP・運営向け: minigames/tsumibattle/op.md
-      - ライアーズテーブル（LiarsTable）:
-          - minigames/liarstable/index.md
-          - 👤 プレイヤー向け: minigames/liarstable/player.md
-          - 🛠️ OP・運営向け: minigames/liarstable/op.md
-      - ゴッドフィールド（GodField）:
-          - minigames/godfield/index.md
-          - 👤 プレイヤー向け: minigames/godfield/player.md
-          - 🛠️ OP・運営向け: minigames/godfield/op.md
-      - ババ抜き（BabaNuki）:
-          - minigames/babanuki/index.md
-          - 👤 プレイヤー向け: minigames/babanuki/player.md
-          - 🛠️ OP・運営向け: minigames/babanuki/op.md
-      - ナンプレ（Sudoku）:
-          - minigames/sudoku/index.md
-          - 👤 プレイヤー向け: minigames/sudoku/player.md
-          - 🛠️ OP・運営向け: minigames/sudoku/op.md
-      - ネコマス（Nekomasu）:
-          - minigames/nekomasu/index.md
-          - 👤 プレイヤー向け: minigames/nekomasu/player.md
-          - 🛠️ OP・運営向け: minigames/nekomasu/op.md
-      - 大富豪（Daifugo）:
-          - minigames/daifugo/index.md
-          - 👤 プレイヤー向け: minigames/daifugo/player.md
-          - 🛠️ OP・運営向け: minigames/daifugo/op.md
-      - ウノ（UNO）:
-          - minigames/uno/index.md
-          - 👤 プレイヤー向け: minigames/uno/player.md
-          - 🛠️ OP・運営向け: minigames/uno/op.md
-      - TrapRun（ワナ置きアスレ）:
-          - minigames/traprun/index.md
-          - 👤 プレイヤー向け: minigames/traprun/player.md
-          - 🛠️ OP・運営向け: minigames/traprun/op.md
-      - NazoQuest（謎解き館）:
-          - minigames/nazoquest/index.md
-          - 👤 プレイヤー向け: minigames/nazoquest/player.md
-          - 🛠️ OP・運営向け: minigames/nazoquest/op.md
-      - クッキー工房:
-          - minigames/cookieworks/index.md
-          - 👤 プレイヤー向け: minigames/cookieworks/player.md
-          - 🛠️ OP・運営向け: minigames/cookieworks/op.md
       - ペアくずし:
           - minigames/paircrush/index.md
           - 👤 プレイヤー向け: minigames/paircrush/player.md
           - 🛠️ OP・運営向け: minigames/paircrush/op.md
-  - 10 カジノ・ギャンブル:
-      - CasinoPlugin（カジノ共通）:
-          - casino/casino-plugin/index.md
-          - 👤 プレイヤー向け: casino/casino-plugin/player.md
-          - 🛠️ OP・運営向け: casino/casino-plugin/op.md
-      - 銀行（EmeraldBank）:
-          - economy/emeraldbank/index.md
-          - 👤 プレイヤー向け: economy/emeraldbank/player.md
-          - 🛠️ OP・運営向け: economy/emeraldbank/op.md
-      - ポーカー:
-          - casino/poker/index.md
-          - 👤 プレイヤー向け: casino/poker/player.md
-          - 🛠️ OP・運営向け: casino/poker/op.md
-      - スロット:
-          - casino/slot/index.md
-          - 👤 プレイヤー向け: casino/slot/player.md
-          - 🛠️ OP・運営向け: casino/slot/op.md
-      - 宝くじ:
-          - casino/lottery/index.md
-          - 👤 プレイヤー向け: casino/lottery/player.md
-          - 🛠️ OP・運営向け: casino/lottery/op.md
-      - チンチロ:
-          - casino/tintiro/index.md
-          - 👤 プレイヤー向け: casino/tintiro/player.md
-          - 🛠️ OP・運営向け: casino/tintiro/op.md
-      - ブラックジャック:
-          - casino/blackjack/index.md
-          - 👤 プレイヤー向け: casino/blackjack/player.md
-          - 🛠️ OP・運営向け: casino/blackjack/op.md
-      - 競馬:
-          - casino/horseracing/index.md
-          - 👤 プレイヤー向け: casino/horseracing/player.md
-          - 🛠️ OP・運営向け: casino/horseracing/op.md
-      - 育成競馬（EmeraldHorse）:
-          - casino/emhorse/index.md
-          - 👤 プレイヤー向け: casino/emhorse/player.md
-          - 🛠️ OP・運営向け: casino/emhorse/op.md
-      - クイズ:
-          - casino/quiz/index.md
-          - 👤 プレイヤー向け: casino/quiz/player.md
-          - 🛠️ OP・運営向け: casino/quiz/op.md
-      - ルーレット:
-          - casino/roulette/index.md
-          - 👤 プレイヤー向け: casino/roulette/player.md
-          - 🛠️ OP・運営向け: casino/roulette/op.md
-      - ヨット（ヤッツィー）:
-          - casino/yacht/index.md
-          - 👤 プレイヤー向け: casino/yacht/player.md
-          - 🛠️ OP・運営向け: casino/yacht/op.md
-  - 11 経済・保管:
-      - ランキング:
-          - economy/ranking/index.md
-          - 👤 プレイヤー向け: economy/ranking/player.md
-          - 🛠️ OP・運営向け: economy/ranking/op.md
-      - グローバルストレージ:
-          - utility/globalstorage/index.md
-          - 👤 プレイヤー向け: utility/globalstorage/player.md
-          - 🛠️ OP・運営向け: utility/globalstorage/op.md
-      - 個人ストレージ:
-          - utility/personalstorage/index.md
-          - 👤 プレイヤー向け: utility/personalstorage/player.md
-          - 🛠️ OP・運営向け: utility/personalstorage/op.md
-      - CustomVillagerTrade（村人取引）:
-          - mobs/customvillagertrade/index.md
-          - 👤 プレイヤー向け: mobs/customvillagertrade/player.md
-          - 🛠️ OP・運営向け: mobs/customvillagertrade/op.md
-  - 12 装備・強化・ボス:
-      - エフェクト祭壇: items/effectsaidan.md
-      - クラフト戻し（Uncraft2）:
-          - items/uncraft/index.md
-          - 👤 プレイヤー向け: items/uncraft/player.md
-          - 🛠️ OP・運営向け: items/uncraft/op.md
-      - エンチャントパック（統合）:
-          - items/enchantpack/index.md
-          - 👤 プレイヤー向け: items/enchantpack/player.md
-          - 🛠️ OP・運営向け: items/enchantpack/op.md
-      - BossPlugin:
-          - mobs/bossplugin/index.md
-          - 👤 プレイヤー向け: mobs/bossplugin/player.md
-          - 🛠️ OP・運営向け: mobs/bossplugin/op.md
-  - 13 ワールド・移動:
-      - CustomRailway（駅拡張）:
-          - transport/customrailway/index.md
-          - 👤 プレイヤー向け: transport/customrailway/player.md
-          - 🛠️ OP・運営向け: transport/customrailway/op.md
-      - MobBall（統合）:
-          - mobs/mobball/index.md
-          - 👤 プレイヤー向け: mobs/mobball/player.md
-          - 🛠️ OP・運営向け: mobs/mobball/op.md
-      - TerrainTools（統合）: terrain/terraintools.md
-      - WorldEdit: terrain/worldedit.md
-      - RedstoneMover（レッドストーン連動移動）:
-          - transport/redstonemover/index.md
-          - 👤 プレイヤー向け: transport/redstonemover/player.md
-          - 🛠️ OP・運営向け: transport/redstonemover/op.md
-      - TravelTools（移動・テレポート統合）:
-          - transport/traveltools/index.md
-          - 👤 プレイヤー向け: transport/traveltools/player.md
-          - 🛠️ OP・運営向け: transport/traveltools/op.md
-      - CustomVehicles（車）:
-          - transport/customvehicles/index.md
-          - 👤 プレイヤー向け: transport/customvehicles/player.md
-          - 🛠️ OP・運営向け: transport/customvehicles/op.md
-  - 14 案内:
-      - Tutorial（チュートリアル）:
-          - utility/tutorial/index.md
-          - 👤 プレイヤー向け: utility/tutorial/player.md
-          - 🛠️ OP・運営向け: utility/tutorial/op.md
-      - Nickname（あだ名）:
-          - utility/nickname/index.md
-          - 👤 プレイヤー向け: utility/nickname/player.md
-          - 🛠️ OP・運営向け: utility/nickname/op.md
-      - SurvivalTutorial（サバイバルのルール案内）:
-          - utility/survivaltutorial/index.md
-          - 👤 プレイヤー向け: utility/survivaltutorial/player.md
-          - 🛠️ OP・運営向け: utility/survivaltutorial/op.md
-  - MMO（まったりMMO）:
-      - mmo/index.md
-      - 職業・スキル: mmo/jobs.md
-      - 戦闘・ダンジョン: mmo/combat.md
-      - 装備・アイテム: mmo/equipment.md
-      - 生産・採集: mmo/gathering.md
-      - ショップ・経済: mmo/economy.md
-      - クエスト: mmo/quests.md
-      - 🛠️ OP・運営向け: mmo/op.md
-  - サーバー管理・外部プラグイン:
+      - クッキー工房:
+          - minigames/cookieworks/index.md
+          - 👤 プレイヤー向け: minigames/cookieworks/player.md
+          - 🛠️ OP・運営向け: minigames/cookieworks/op.md
+      - 謎解き館:
+          - minigames/nazoquest/index.md
+          - 👤 プレイヤー向け: minigames/nazoquest/player.md
+          - 🛠️ OP・運営向け: minigames/nazoquest/op.md
+  - 外部プラグイン:
       - LuckPerms（権限管理）: utility/luckperms.md
       - Multiverse-Core: utility/multiverse-core.md
       - Multiverse-Inventories: utility/multiverse-inventories.md
@@ -474,6 +474,4 @@ nav:
           - utility/lwc/index.md
           - 👤 プレイヤー向け: utility/lwc/player.md
           - 🛠️ OP・運営向け: utility/lwc/op.md
-      - MattariBackup（定時バックアップ）:
-          - utility/mattaribackup/index.md
-          - 🛠️ OP・運営向け: utility/mattaribackup/op.md
+      - WorldEdit: terrain/worldedit.md

@@ -1,9 +1,9 @@
-# アモアス（Impostor） <span class="badge done">公開中</span>
+# アモアス <span class="badge done">公開中</span>
 
 宇宙船を舞台にした **人狼系の推理ゲーム**（Among Us 風）です。多くの **クルー（船員）** の中に隠れた少数の **インポスター（偽物）** がいて、クルーはマップ各所の **タスク** をこなし、インポスターは **こっそりキル** してバレないように立ち回ります。死体を見つけたら通報、怪しいときは緊急ボタンで **会議** を開き、話し合って投票で追放。インポスターは **サボタージュ** や **ベント（通気口）移動** で妨害・移動します。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🕵️ 人狼・推理（宇宙船人狼）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🕵️ 人狼・推理</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">クルー＝全タスク完了 or 偽物を全員追放／インポスター＝人数で上回る or 原子炉妨害</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">4〜15 人（偽物は AUTO で1〜3人）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.2）</span></div>

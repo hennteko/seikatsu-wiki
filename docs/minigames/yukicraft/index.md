@@ -1,9 +1,9 @@
-# Yukicraft <span class="badge done">公開中</span>
+# 雪クラフト <span class="badge done">公開中</span>
 
 雪ブロックを掘って相手を **最下層へ落とす** サバイバル系のミニゲームプラグインです。プレイヤーは雪のフィールドに立ち、足元の雪をシャベルで掘りながら、自分は落ちないように立ち回って最後の1人を目指します。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏹 個人戦・バトロワ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">最大16人（既定）／ソロ：1人</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">最後の1人になる（バトルロイヤル）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

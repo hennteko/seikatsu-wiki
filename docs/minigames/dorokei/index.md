@@ -1,9 +1,9 @@
-# DorokeiGame <span class="badge done">v3.2 / 公開中</span>
+# ドロケイ <span class="badge done">v3.2 / 公開中</span>
 
 泥棒（市民）と警察（警官）に分かれて鬼ごっこを楽しむ **ドロケイ（どろけい）ミニゲーム**。市民は制限時間まで逃げ切れば勝ち、警官は全市民を捕まえて牢獄に送り込めば勝ちです。捕まった仲間は他の市民が助け出すこともできます。**CPU警察から逃げて宝を集める1人用のソロモード** も搭載しています。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏃 鬼ごっこ・逃走</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜20人（ロビー既定上限20人）</span></div>
   <div class="quick-card"><span class="label">1試合の長さ</span><span class="value">既定8分（480秒）＋準備30秒</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

@@ -1,9 +1,9 @@
-# DragonRTA（エンドラRTA） <span class="badge done">公開中</span>
+# エンドラRTA <span class="badge done">公開中</span>
 
 チームに分かれて、**どのチームが一番早くエンダードラゴンを倒せるか** を競う協力＆対抗レースです。各チームには **専用のオーバーワールド・ネザー・エンド** が用意され、序盤の資源集めからネザー攻略、要塞探し、エンド突入までを駆け抜けます。他チームの進捗はサーバー全体に実況され、白熱の同時進行RTAになります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🐉 チーム対抗・協力レース</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ チーム対戦</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">最大8チーム（config で変更可）</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">最初にエンダードラゴンを討伐したチーム</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

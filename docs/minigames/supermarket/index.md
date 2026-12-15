@@ -1,9 +1,9 @@
-# Supermarket <span class="badge done">公開中</span>
+# スーパー経営 <span class="badge done">公開中</span>
 
 みんなで力を合わせてお店を切り盛りする、**協力型のスーパーマーケット経営ミニゲーム** です。搬入口に届いた商品を棚に補充し、来店した客が商品を選び、レジで会計——**準備→営業→精算** の営業日サイクルを回して売上を伸ばします。品切れや会計待ちを起こさないよう、役割分担でお店を回しましょう。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🛒 協力・経営ミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🤝 協力プレイ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">最大8人（config で変更可）</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">営業日を通して売上（スコア）を伸ばす</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.21.x（api-version 1.21）</span></div>

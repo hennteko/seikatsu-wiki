@@ -1,9 +1,9 @@
-# TrapRun <span class="badge done">公開中</span>
+# トラップラン <span class="badge done">公開中</span>
 
 全員で **ワナや足場を置き合ってコースを作り**、できあがったコースを **みんなで一斉に走ってゴールを目指す**、ワナ置きアスレチックのパーティーゲームです。毎ラウンド、パーティーボックスから1人1つアイテムを選び、設置タイムで置き、走行タイムでゴールへ。ゴール点に加え、一番乗り・ソロ・自分のワナで誰かをアウトにした点が入り、**目標点に先に届いた人がいるラウンド** で試合終了です。2〜16人で遊べます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏃 ワナ置きアスレ（全員で設置→全員で走行）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏁 レース・アスレ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜16人</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">目標点（既定50点）に最初に届いた人がいるラウンドで終了・最多得点者が優勝</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

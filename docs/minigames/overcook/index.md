@@ -3,7 +3,7 @@
 みんなで協力して注文をさばく、**オーバークック風の協力調理ミニゲーム** です。食材を取り、切って・焼いて・皿に盛り付け、次々に入る注文を制限時間内に提供してスコアを稼ぎます。手が足りないキッチンで役割分担と声かけがカギ。到達したスコアで星評価（3段階）が決まり、パーティごとのハイスコアが記録されます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🍳 協力・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🤝 協力プレイ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">最大8人（config で変更可）</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">制限時間内に目標スコアを達成（星評価）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.21.x（api-version 1.21）</span></div>

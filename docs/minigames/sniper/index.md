@@ -3,7 +3,7 @@
 望遠鏡型のスナイパーライフル1本だけで戦い抜く、**狙撃特化のバトルロイヤル**ミニゲームです。プレイヤーはステージにランダムスポーンし、チェストから弾丸やアイテムを集めて撃ち合います。1発ごとにリロードが必要な緊張感のある銃撃戦で、ヘッドショットは即キル。時間経過とともに安全地帯（ワールドボーダー）が縮小し、最後の1人が勝者となります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム（個人戦）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🏹 個人戦・バトロワ</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜16人（既定・変更可）／ソロ：1人</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">最後の1人になる</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

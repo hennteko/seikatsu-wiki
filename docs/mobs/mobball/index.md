@@ -1,9 +1,9 @@
-# MobBall <span class="badge done">公開中 / 統合プラグイン</span>
+# モブボール <span class="badge done">公開中 / 統合プラグイン</span>
 
 旧 **VillagerBall** と **Monsterball** を 1 つの jar に統合し、さらに **全モブ対応の単一捕獲ボール** へと一新した「モブ捕獲」プラグインです。`config.yml` のフラグで起動する単一の **capture モジュール** が、`ENDER_PEARL` ベースの 1 種類のボールであらゆるモブ（ボス・プレイヤーを除く）を捕獲・解放します。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🐄 村人・モブ</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">📦 サバイバル</span></div>
   <div class="quick-card"><span class="label">構成</span><span class="value">1 モジュール（capture）</span></div>
   <div class="quick-card"><span class="label">対象モブ</span><span class="value">あらゆるモブ（Mob）</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

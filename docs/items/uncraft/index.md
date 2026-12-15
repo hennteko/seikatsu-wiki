@@ -1,9 +1,9 @@
-# Uncraft2 <span class="badge done">公開中</span>
+# クラフト戻し <span class="badge done">公開中</span>
 
 クラフト済みアイテムを **素材に戻せる** アンクラフトプラグイン。`/uncraft` で専用GUIを開き、入れたアイテムのレシピを検索して逆算した素材を返却します。配布用の「アンクラフトステーション」アイテム（右クリックでGUIを開く作業台）も用意されています。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">✨ エンチャント・アイテム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">📦 サバイバル</span></div>
   <div class="quick-card"><span class="label">メインコマンド</span><span class="value">/uncraft</span></div>
   <div class="quick-card"><span class="label">対応レシピ</span><span class="value">Shaped / Shapeless</span></div>
   <div class="quick-card"><span class="label">プラグイン版数</span><span class="value">v1.1.2</span></div>

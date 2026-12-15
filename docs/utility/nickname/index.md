@@ -1,9 +1,9 @@
-# Nickname（あだ名） <span class="badge done">公開中</span>
+# あだ名 <span class="badge done">公開中</span>
 
 サーバーの中で **あだ名** を使えるようにするプラグインです。チャット・Tab リスト・**頭の上の名前** が、ID の代わりにあだ名になります。あだ名には色も付けられます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧭 案内・表示</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🧭 案内・管理</span></div>
   <div class="quick-card"><span class="label">コマンド</span><span class="value">/nick</span></div>
   <div class="quick-card"><span class="label">費用</span><span class="value">最初は無料・2回目から 500E</span></div>
   <div class="quick-card"><span class="label">対象</span><span class="value">ミニゲームサーバー</span></div>

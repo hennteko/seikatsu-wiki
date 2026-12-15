@@ -3,7 +3,7 @@
 おなじみの **ウノ** を、席に座ってチェスト型の手札画面で遊ぶカードゲームです。手札の色・数字・記号を場札に合わせて出し、**早く手札を0枚にした人** が勝ち。2〜8人で遊べ、人が足りないときは **CPU** が入るので1人でも練習できます。1つのサーバーに **複数の卓** を置けます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🃏 テーブル・カードゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🎲 テーブル・パーティー</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜8人（人間＋CPU）</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">先に手札を0枚にする</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

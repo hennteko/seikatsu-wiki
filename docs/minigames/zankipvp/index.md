@@ -1,9 +1,9 @@
-# Zankipvp <span class="badge done">公開中</span>
+# 残機制PVP <span class="badge done">公開中</span>
 
 残機（ライフ）制の **チームPvPミニゲーム** です。最大4チームに分かれ、決められた残機を使い切るまで戦い、最後まで生き残ったチームが勝利します。倒されても残機がある限り自動でリスポーンするため、初心者でも気軽に乱戦を楽しめます。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ 対戦・アクションミニゲーム</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ チーム対戦</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">2〜16人（既定・OPが変更可）</span></div>
   <div class="quick-card"><span class="label">チーム</span><span class="value">赤・青・黄・緑の最大4チーム</span></div>
   <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>

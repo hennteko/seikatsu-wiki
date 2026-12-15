@@ -1,9 +1,9 @@
-# みどろんぱ（Midori） <span class="badge done">公開中</span>
+# みどろんぱ <span class="badge done">公開中</span>
 
 配られた **「標的」** と **「捜索」** を両方達成して生き残る、**個人戦の推理PvP** です。誰が何のカードを持っているかは秘密。頭上の名前もチャットの発言者も伏せられた中で、情報を集め、殺してよい相手（敵）だけを倒し、目的のキーアイテムを手に入れましょう。35種類の能力と60種類以上のアイテムで毎回違う展開になります。
 
 <div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🕵️ 人狼・推理（個人戦PvP）</span></div>
+  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">🕵️ 人狼・推理</span></div>
   <div class="quick-card"><span class="label">勝利条件</span><span class="value">終了時に生存し、標的と捜索を両方達成</span></div>
   <div class="quick-card"><span class="label">人数</span><span class="value">6〜16 人</span></div>
   <div class="quick-card"><span class="label">制限時間</span><span class="value">900 秒（15分）</span></div>
