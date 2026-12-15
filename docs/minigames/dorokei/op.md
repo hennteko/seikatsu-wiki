@@ -12,7 +12,7 @@ DorokeiGame の導入・会場（ロビー＋エリア）の設定・config・�
 | バージョン | 3.2（ソロモード〈CPU警察〉追加版） |
 | api-version | 26.1.2 |
 | 作者 | へんりー |
-| メインコマンド | `/dorokei`（エイリアス `/dk`） |
+| メインコマンド | `/dorokei`（エイリアス `/dk`・`/ドロケイ`） |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/DorokeiGame/config.yml` |
 

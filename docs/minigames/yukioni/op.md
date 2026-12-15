@@ -11,7 +11,7 @@ Yukioni の導入・初期設定・config・権限・管理コマンドをまと
 | プラグイン名 | Yukioni |
 | 説明 | 雪鬼ごっこミニゲームプラグイン |
 | api-version | 26.1.2 |
-| メインコマンド | `/yukioni <join\|leave\|start\|status\|stats\|setstartspawn\|setlobby\|setfield\|setsign\|setmax\|setmin\|settime\|setdelay\|wand\|menu\|stop\|reload\|forceunlock>`（join/leave/start/status/statsは全員可） |
+| メインコマンド | `/yukioni <join\|leave\|start\|status\|stats\|setstartspawn\|setlobby\|setfield\|setsign\|setmax\|setmin\|settime\|setdelay\|wand\|menu\|stop\|reload\|forceunlock>`（join/leave/start/status/statsは全員可）／別名 `/雪鬼` |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/Yukioni/config.yml` |
 | 座標保存ファイル | `plugins/Yukioni/locations.yml`（自動生成・自動保存） |

@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | ShinobiOni |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/shinobi`（エイリアス `/shinobioni`） |
+| メインコマンド | `/shinobi`（エイリアス `/shinobioni`・`/シノビ鬼`） |
 | api-version | 26.2 |
 | softdepend | `floodgate`（統合版の判定に使用） |
 | 設定ファイル | `plugins/ShinobiOni/config.yml`（数値・地点・看板） |

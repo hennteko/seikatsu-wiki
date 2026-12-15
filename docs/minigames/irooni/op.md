@@ -12,7 +12,7 @@
 | バージョン | 1.1.0 |
 | api-version | 1.21 |
 | 作者 | henry |
-| メインコマンド | `/colortag`（エイリアス `/ct`／`join`・`leave`・`start`・`status`・`stats`・`solo`・`solotop` は全員、設定系・`stop`・`reload` は管理者） |
+| メインコマンド | `/colortag`（エイリアス `/ct`・`/色鬼`／`join`・`leave`・`start`・`status`・`stats`・`solo`・`solotop` は全員、設定系・`stop`・`reload` は管理者） |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/ColorTag/config.yml`（設定・座標・看板・ソロ設定をすべて格納） |
 | 成績ファイル | `plugins/ColorTag/stats.yml`（通常戦）／`plugins/ColorTag/solo-stats.yml`（ソロ）（自動生成） |
