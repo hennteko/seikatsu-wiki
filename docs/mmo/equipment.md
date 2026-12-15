@@ -13,6 +13,10 @@
 
 ## 装備スロット
 
+<!-- 図:equipment_図1 -->
+<figure class="fig"><svg viewBox="0 0 360 180" role="img" aria-label="装備する場所"><g transform="translate(180 86) scale(2.6)"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="var(--f-b)"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/></g><path d="M118 42H158" fill="none" stroke="var(--f-sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M118 78H150" fill="none" stroke="var(--f-sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M118 118H158" fill="none" stroke="var(--f-sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M242 60H212" fill="none" stroke="var(--f-sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M242 90H212" fill="none" stroke="var(--f-sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M242 136H202" fill="none" stroke="var(--f-sub)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="112" y="46" font-size="12.5" fill="var(--f-ink)" text-anchor="end" font-weight="700">頭</text><text x="112" y="82" font-size="12.5" fill="var(--f-ink)" text-anchor="end" font-weight="700">胴</text><text x="112" y="122" font-size="12.5" fill="var(--f-ink)" text-anchor="end" font-weight="700">脚</text><text x="248" y="64" font-size="12.5" fill="var(--f-ink)" text-anchor="start" font-weight="700">武器</text><text x="248" y="94" font-size="12.5" fill="var(--f-ink)" text-anchor="start" font-weight="700">盾（反対の手）</text><text x="248" y="140" font-size="12.5" fill="var(--f-ink)" text-anchor="start" font-weight="700">足</text><text x="180" y="172" font-size="12" fill="var(--f-ink)" text-anchor="middle">ほかに、アクセサリ（お守り・指輪・首かざり）</text></svg><figcaption>装備には、必要なレベルや職業があります</figcaption></figure>
+<!-- /図 -->
+
 キャラクターには部位ごとの装備スロットがあります。各スロットに1つずつ装備して、攻撃力・防御力・ステータス補正を得ます。
 
 !!! abstract "クイック情報：装備スロット"
@@ -30,6 +34,10 @@
     MMO装備には **必要レベル** と、ものによっては **必要職業** が設定されています。例えば「魔導士の帽子」はメイジ・大魔導士・召喚士専用です。自分のレベルと職業に合った装備を選びましょう。装備した合計ステータスは `/equip stats` で確認できます。
 
 ## レア度
+
+<!-- 図:equipment_図2 -->
+<figure class="fig"><svg viewBox="0 0 360 84" role="img" aria-label="レア度"><rect x="6" y="18" width="54" height="34" rx="6" fill="#b9c0ca"/><text x="33" y="40" font-size="11" fill="#3a3f4a" text-anchor="middle" font-weight="700">コモン</text><rect x="65" y="18" width="54" height="34" rx="6" fill="#5dbd7d"/><text x="92" y="40" font-size="11" fill="#3a3f4a" text-anchor="middle" font-weight="700">アンコモン</text><rect x="124" y="18" width="54" height="34" rx="6" fill="#5b94e0"/><text x="151" y="40" font-size="11" fill="#3a3f4a" text-anchor="middle" font-weight="700">レア</text><rect x="183" y="18" width="54" height="34" rx="6" fill="#a273d3"/><text x="210" y="40" font-size="11" fill="#3a3f4a" text-anchor="middle" font-weight="700">エピック</text><rect x="242" y="18" width="54" height="34" rx="6" fill="#f0b43c"/><text x="269" y="40" font-size="11" fill="#3a3f4a" text-anchor="middle" font-weight="700">レジェンド</text><rect x="301" y="18" width="54" height="34" rx="6" fill="#e8706a"/><text x="328" y="40" font-size="11" fill="#3a3f4a" text-anchor="middle" font-weight="700">ミシック</text><path d="M20 68L340 68" fill="none" stroke="var(--f-sub)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M333.0 64.2L340 68L333.0 71.8" fill="none" stroke="var(--f-sub)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>右へいくほど強く、手に入りにくくなります</figcaption></figure>
+<!-- /図 -->
 
 アイテムには6段階のレア度があり、高レアほど性能も入手難度も上がります。
 

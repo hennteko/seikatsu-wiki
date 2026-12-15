@@ -164,3 +164,21 @@ h1.page-op {
 .fig-steps b { display: block; font-size: 0.85rem; }
 .fig-steps span { display: block; font-size: 0.7rem; color: var(--f-sub); }
 @media (max-width: 44em) { .md-typeset ol.fig-steps { grid-template-columns: repeat(2, 1fr); } }
+.md-typeset ul.fig-cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.2rem, 1fr)); gap: 0.6rem; margin: 1.2rem 0; padding: 0; }
+.md-typeset ul.fig-cards li { margin: 0; padding: 0.6rem 0.4rem 0.7rem; text-align: center; background: var(--f-pan); border: 1px solid var(--f-line); border-radius: 8px; line-height: 1.5; }
+.fig-cards svg { display: block; width: 100%; max-width: 5rem; height: auto; margin: 0 auto 0.2rem; }
+.fig-cards b { display: block; font-size: 0.8rem; }
+.fig-cards span { display: block; font-size: 0.7rem; color: var(--f-sub); }
+.md-typeset .fig-vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.7rem; margin: 1.2rem 0; }
+.md-typeset .fig-vs > div { padding: 0.7rem 0.8rem; background: var(--f-pan); border: 2px solid var(--f-line); border-radius: 10px; }
+.fig-vs svg { display: block; width: 100%; max-width: 6rem; height: auto; margin: 0 auto 0.2rem; }
+.fig-vs b { display: block; text-align: center; font-size: 0.9rem; }
+.md-typeset .fig-vs em { display: block; text-align: center; font-style: normal; font-size: 0.75rem; font-weight: 700; margin: 0.1rem 0 0.4rem; }
+.md-typeset .fig-vs ul { margin: 0; padding: 0; list-style: none; }
+.md-typeset .fig-vs ul li { margin: 0 0 0.2rem; padding-left: 0.8rem; font-size: 0.72rem; line-height: 1.6; position: relative; }
+.fig-vs ul li::before { content: "・"; position: absolute; left: 0; }
+.md-typeset .fig-vs .fv-r { border-color: var(--f-r); } .fig-vs .fv-r em { color: var(--f-r); }
+.md-typeset .fig-vs .fv-b { border-color: var(--f-b); } .fig-vs .fv-b em { color: var(--f-b); }
+.md-typeset .fig-vs .fv-g { border-color: var(--f-g); } .fig-vs .fv-g em { color: var(--f-g); }
+.md-typeset .fig-vs .fv-p { border-color: var(--f-p); } .fig-vs .fv-p em { color: var(--f-p); }
+.md-typeset .fig-vs .fv-y { border-color: var(--f-y); } .fig-vs .fv-y em { color: var(--f-y); }

@@ -13,6 +13,10 @@
 
 壁に積まれた牌ブロックから **同じ柄の2枚** を選んで消していきます。全部消せばクリアです。
 
+<!-- 図:paircrush_流れ -->
+<ol class="fig-steps"><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><rect x="-11" y="-15" width="22" height="30" rx="3" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.4"/><text x="0" y="5" font-size="13" fill="var(--f-r)" text-anchor="middle" font-weight="700">花</text></g><g transform="translate(16 2) scale(1)"><rect x="-11" y="-15" width="22" height="30" rx="3" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.4"/><text x="0" y="5" font-size="13" fill="var(--f-r)" text-anchor="middle" font-weight="700">花</text></g></svg><b>同じ柄を探す</b><span>2枚1組</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.2)"><path d="M-6 -12L-6 8L-1 4L3 12L7 10L3 2L10 1Z" fill="var(--f-bg)" stroke="var(--f-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>2枚選ぶ</b><span>クリックか選択の杖</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.1)"><g transform="translate(0 0) scale(1)"><path d="M0 -14L4 -5L14 -4L6 3L9 13L0 8L-9 13L-6 3L-14 -4L-4 -5Z" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg><b>消える</b><span>奥の牌が取れるように</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.2)"><path d="M-10 -15H10V-5Q10 5 0 6Q-10 5 -10 -5Z" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -12H-16Q-16 -2 -9 -2M10 -12H16Q16 -2 9 -2" fill="none" stroke="#e8b22e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2.5" y="6" width="5" height="6" rx="0" fill="#e8b22e"/><rect x="-9" y="12" width="18" height="5" rx="1" fill="#a9743f" stroke="#3a3f4a" stroke-width="1"/></g></svg><b>全部消す</b><span>クリアまでの速さを競う</span></li></ol>
+<!-- /図 -->
+
 !!! abstract "クイック情報"
     | 項目 | 内容 |
     |---|---|
@@ -23,6 +27,10 @@
     | 参加方法 | 参加看板、ミニゲームメニュー、または `/paircrush join`（`/paircrush join`） |
 
 ## 取れる牌のルール
+
+<!-- 図:paircrush_図1 -->
+<figure class="fig"><svg viewBox="0 0 360 126" role="img" aria-label="取れる牌・取れない牌"><rect x="36" y="20" width="34" height="42" rx="4" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.5"/><text x="53" y="47" font-size="17" fill="var(--f-r)" text-anchor="middle" font-weight="700">花</text><rect x="72" y="20" width="34" height="42" rx="4" fill="#b9c0ca" stroke="#3a3f4a" stroke-width="1.5"/><text x="89" y="47" font-size="17" fill="#6b7482" text-anchor="middle" font-weight="700">月</text><rect x="108" y="20" width="34" height="42" rx="4" fill="#b9c0ca" stroke="#3a3f4a" stroke-width="1.5"/><text x="125" y="47" font-size="17" fill="#6b7482" text-anchor="middle" font-weight="700">鳥</text><rect x="144" y="20" width="34" height="42" rx="4" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.5"/><text x="161" y="47" font-size="17" fill="var(--f-r)" text-anchor="middle" font-weight="700">花</text><circle cx="53" cy="78" r="10" fill="var(--f-g)"/><path d="M49.4 78L52 81L57 75" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="89" cy="78" r="10" fill="var(--f-r)"/><path d="M86 75L92 81M92 75L86 81" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="125" cy="78" r="10" fill="var(--f-r)"/><path d="M122 75L128 81M128 75L122 81" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="161" cy="78" r="10" fill="var(--f-g)"/><path d="M157.4 78L160 81L165 75" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="107" y="110" font-size="12" fill="var(--f-ink)" text-anchor="middle" font-weight="700">左か右があいている牌だけ取れる</text><g transform="translate(0 0) scale(1)"></g><rect x="250" y="16" width="34" height="42" rx="4" fill="#b9c0ca" stroke="#3a3f4a" stroke-width="1.5"/><rect x="264" y="28" width="34" height="42" rx="4" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.5"/><text x="281" y="55" font-size="17" fill="var(--f-r)" text-anchor="middle" font-weight="700">雪</text><text x="272" y="92" font-size="11.5" fill="var(--f-ink)" text-anchor="middle">奥の牌は</text><text x="272" y="108" font-size="11.5" fill="var(--f-ink)" text-anchor="middle" font-weight="700">手前を取ってから</text></svg><figcaption>手前に別の牌が重なっているときも、取れません</figcaption></figure>
+<!-- /図 -->
 
 選べるのは **取れる牌** だけです。取れる牌は、次の2つを両方満たす牌です。
 
@@ -49,6 +57,10 @@
 - 「取れるペアがなくなった」ときは画面に **手詰まり！** と出ます。シャッフルか戻すを使ってください。
 
 ## 救済とペナルティ（既定）
+
+<!-- 図:paircrush_図2 -->
+<ul class="fig-cards"><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(0.9)"><path d="M0 -14L4 -5L14 -4L6 3L9 13L0 8L-9 13L-6 3L-14 -4L-4 -5Z" fill="var(--f-c)" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>ヒント</b><span>取れるペアが光る（+15秒）</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><path d="M14 8A14 14 0 1 0 8 14M16 -2L14 9L4 5" fill="none" stroke="var(--f-b)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>戻す</b><span>最後のペアを元に（+10秒）</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><path d="M-18 -8H-6L8 10H18M-18 10H-6L8 -8H18M12 -14L19 -8L12 -2M12 4L19 10L12 16" fill="none" stroke="var(--f-g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>シャッフル</b><span>並びを混ぜ直す（+30秒）</span></li></ul>
+<!-- /図 -->
 
 | 救済 | ソロ・今日の一局 | 対戦 |
 |---|---|---|

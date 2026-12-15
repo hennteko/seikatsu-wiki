@@ -13,6 +13,10 @@
 
 制限時間内に魚を釣ってポイントを競う釣りミニゲームです。釣れば釣るほどポイントが貯まり、コンボやゴールデンタイムを活かしてハイスコアを狙います。ゲーム終了時にもっともポイントが高かった人が優勝です。
 
+<!-- 図:fishingpointbattle_流れ -->
+<ol class="fig-steps"><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.1)"><path d="M-14 15L10 -15" fill="none" stroke="#a9743f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 -15Q16 -2 13 9" fill="none" stroke="var(--f-sub)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 9Q13 14 9 12" fill="none" stroke="#3a3f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>竿をもらう</b><span>かかるのが速い専用の竿</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><path d="M-14 15L10 -15" fill="none" stroke="#a9743f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 -15Q16 -2 13 9" fill="none" stroke="var(--f-sub)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 9Q13 14 9 12" fill="none" stroke="#3a3f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(16 2) scale(1)"><path d="M-13 0Q-2 -11 9 0Q-2 11 -13 0Z" fill="var(--f-b)" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 0L16 -7V7Z" fill="var(--f-b)" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-7" cy="-2" r="1.5" fill="#ffffff"/></g></svg><b>釣る</b><span>種類で点がちがう</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.1)"><circle cx="0" cy="0" r="16" fill="var(--f-bg)" stroke="var(--f-ink)" stroke-width="2.5"/><path d="M0 -9V0L7 4" fill="none" stroke="var(--f-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="22" y="-12" font-size="13" fill="var(--f-r)" text-anchor="middle" font-weight="700">×2</text></svg><b>ゴールデンタイム</b><span>中盤は点が2倍</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.2)"><path d="M-10 -15H10V-5Q10 5 0 6Q-10 5 -10 -5Z" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -12H-16Q-16 -2 -9 -2M10 -12H16Q16 -2 9 -2" fill="none" stroke="#e8b22e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2.5" y="6" width="5" height="6" rx="0" fill="#e8b22e"/><rect x="-9" y="12" width="18" height="5" rx="1" fill="#a9743f" stroke="#3a3f4a" stroke-width="1"/></g></svg><b>いちばん多い人</b><span>5分で優勝が決まる</span></li></ol>
+<!-- /図 -->
+
 !!! abstract "クイック情報"
     | 項目 | 内容 |
     |---|---|
@@ -49,6 +53,10 @@
 
 ## 釣果とポイント
 
+<!-- 図:fishingpointbattle_図1 -->
+<ul class="fig-cards"><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><path d="M-13 0Q-2 -11 9 0Q-2 11 -13 0Z" fill="#b08a5e" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 0L16 -7V7Z" fill="#b08a5e" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-7" cy="-2" r="1.5" fill="#ffffff"/></svg><b>タラ</b><span>1点</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><path d="M-13 0Q-2 -11 9 0Q-2 11 -13 0Z" fill="#d96f5b" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 0L16 -7V7Z" fill="#d96f5b" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-7" cy="-2" r="1.5" fill="#ffffff"/></svg><b>サケ</b><span>2点</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><path d="M-13 0Q-2 -11 9 0Q-2 11 -13 0Z" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 0L16 -7V7Z" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-7" cy="-2" r="1.5" fill="#ffffff"/></svg><b>フグ</b><span>3点</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><path d="M-13 0Q-2 -11 9 0Q-2 11 -13 0Z" fill="#ef8a2c" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 0L16 -7V7Z" fill="#ef8a2c" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-7" cy="-2" r="1.5" fill="#ffffff"/></svg><b>熱帯魚</b><span>5点</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.1)"><circle cx="0" cy="0" r="13" fill="#2f7fb0" stroke="#3a3f4a" stroke-width="1.5"/><circle cx="0" cy="0" r="6" fill="#bfe9f7"/></g></svg><b>海洋の心</b><span>15点！</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.1)"><rect x="-13" y="-16" width="26" height="32" rx="2" fill="var(--f-p)" stroke="#3a3f4a" stroke-width="1.4"/><rect x="-9" y="-16" width="2.5" height="32" rx="0" fill="#3a3f4a" opacity=".35"/><rect x="-3" y="-9" width="12" height="3" rx="1" fill="#ffffff"/><rect x="-3" y="-3" width="9" height="3" rx="1" fill="#ffffff"/></g></svg><b>エンチャント本</b><span>15点！</span></li></ul>
+<!-- /図 -->
+
 釣れた魚の種類によって基本ポイントが決まります。
 
 | 釣れたもの | 基本ポイント |
@@ -67,6 +75,10 @@
     上記以外のもの（長靴・木の棒など）にはポイントが付きません。ただしゴミを釣ったときは、代わりに特殊アイテムが手に入ることがあります。
 
 ## ポイントを伸ばす倍率要素
+
+<!-- 図:fishingpointbattle_図2 -->
+<figure class="fig"><svg viewBox="0 0 360 74" role="img" aria-label="点の増え方"><rect x="6" y="14" width="72" height="40" rx="8" fill="var(--f-pan)" stroke="var(--f-b)" stroke-width="2"/><text x="42.0" y="39" font-size="12" fill="var(--f-ink)" text-anchor="middle" font-weight="700">魚の点</text><rect x="100" y="14" width="72" height="40" rx="8" fill="var(--f-pan)" stroke="var(--f-g)" stroke-width="2"/><text x="136.0" y="39" font-size="12" fill="var(--f-ink)" text-anchor="middle" font-weight="700">コンボ</text><rect x="194" y="14" width="158" height="40" rx="8" fill="var(--f-pan)" stroke="var(--f-y)" stroke-width="2"/><text x="273.0" y="39" font-size="12" fill="var(--f-ink)" text-anchor="middle" font-weight="700">ゴールデンタイムなど</text><text x="89" y="40" font-size="16" fill="var(--f-ink)" text-anchor="middle" font-weight="700">×</text><text x="183" y="40" font-size="16" fill="var(--f-ink)" text-anchor="middle" font-weight="700">×</text></svg><figcaption>コンボは、短い間に続けて釣るとつながります</figcaption></figure>
+<!-- /図 -->
 
 基本ポイントは、次の倍率がかけ合わさって最終ポイントになります。
 

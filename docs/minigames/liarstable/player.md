@@ -13,6 +13,10 @@
 
 カードを伏せて出し「テーブルカードです」と言い張り、怪しければ「ライアー！」でめくって嘘を見破るはったりゲームです。見破られた人（または疑いを外した人）が **ゾギー** の歯を抜き、ハズレを引くと噛まれます。2回噛まれると脱落、最後まで残った1人が勝ちです。
 
+<!-- 図:liarstable_流れ -->
+<ol class="fig-steps"><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.1)"><rect x="-12" y="-17" width="24" height="34" rx="3" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.3"/><text x="0" y="-1" font-size="14" fill="#3a3f4a" text-anchor="middle" font-weight="700">Q</text><text x="0" y="12" font-size="12" fill="#3a3f4a" text-anchor="middle"></text></g><text x="0" y="26" font-size="9" fill="var(--f-ink)" text-anchor="middle"></text></svg><b>テーブルカード</b><span>今回は Q、と決まる</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><rect x="-12" y="-17" width="24" height="34" rx="3" fill="var(--f-b)" stroke="#ffffff" stroke-width="1.6"/><rect x="-8" y="-13" width="16" height="26" rx="2" fill="none" stroke="#ffffff" stroke-width="1.2"/></g><g transform="translate(16 2) scale(1)"><rect x="-17.0" y="-12" width="34" height="21" rx="6" fill="var(--f-bg)" stroke="var(--f-ink)" stroke-width="1.5"/><path d="M-4 8L-7 16L4 9" fill="var(--f-bg)" stroke="var(--f-ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-5" y="6" width="10" height="3" rx="0" fill="var(--f-bg)"/><text x="0" y="3" font-size="10" fill="var(--f-ink)" text-anchor="middle" font-weight="700">Qだよ</text></g></svg><b>ふせて出す</b><span>うそでもいい</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.1)"><rect x="-30.0" y="-12" width="60" height="21" rx="6" fill="var(--f-bg)" stroke="var(--f-ink)" stroke-width="1.5"/><path d="M-4 8L-7 16L4 9" fill="var(--f-bg)" stroke="var(--f-ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-5" y="6" width="10" height="3" rx="0" fill="var(--f-bg)"/><text x="0" y="3" font-size="12" fill="var(--f-ink)" text-anchor="middle" font-weight="700">ライアー！</text></g></svg><b>うたがう</b><span>前の人のカードをめくる</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><path d="M-8 -10Q0 -15 8 -10Q10 0 6 12Q3 13 0 3Q-3 13 -6 12Q-10 0 -8 -10Z" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(16 2) scale(1)"><path d="M-14 14V-3Q-14 -16 0 -16Q14 -16 14 -3V14L7 8L0 14L-7 8Z" fill="var(--f-p)" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-7" y="-6" width="4" height="5" rx="0" fill="#ffffff"/><rect x="3" y="-6" width="4" height="5" rx="0" fill="#ffffff"/></g></svg><b>負けたら歯を抜く</b><span>2回かまれると脱落</span></li></ol>
+<!-- /図 -->
+
 !!! abstract "クイック情報"
     | 項目 | 内容 |
     |---|---|
@@ -33,6 +37,10 @@
 
 ## ルール（デッキモード）
 
+<!-- 図:liarstable_図1 -->
+<div class="fig-vs"><div class="fv-r"><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 0) scale(1)"><rect x="-12" y="-17" width="24" height="34" rx="3" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.3"/><text x="0" y="-1" font-size="14" fill="#3a3f4a" text-anchor="middle" font-weight="700">K</text><text x="0" y="12" font-size="12" fill="#3a3f4a" text-anchor="middle"></text></g><g transform="translate(16 0) scale(1)"><path d="M-12 -12L12 12M12 -12L-12 12" fill="none" stroke="var(--f-r)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>うそだった！</b><em>出した人が歯を抜く</em><ul><li>ちがうカードが1枚でも混ざっていた</li></ul></div><div class="fv-b"><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 0) scale(1)"><rect x="-12" y="-17" width="24" height="34" rx="3" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.3"/><text x="0" y="-1" font-size="14" fill="#3a3f4a" text-anchor="middle" font-weight="700">Q</text><text x="0" y="12" font-size="12" fill="#3a3f4a" text-anchor="middle"></text></g><g transform="translate(16 0) scale(1)"><circle cx="0" cy="0" r="12" fill="var(--f-g)"/><path d="M-3.6 0L-1 3L4 -3" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>本当だった</b><em>うたがった人が歯を抜く</em><ul><li>全部テーブルカードかジョーカーだった</li></ul></div></div>
+<!-- /図 -->
+
 - カードは **Q・K・A が6枚ずつと、ジョーカー2枚の計20枚**（既定）。全員に5枚ずつ配ります。
 - ラウンドの最初に「**テーブルカード**」（Q・K・A のどれか）が決まります。ジョーカーは何にでもなります。
 - 自分の番では、次のどちらかを選びます。
@@ -46,6 +54,10 @@
     テーブルカードが手元に少なくても、堂々と複数枚出して言い張れます。相手が「ライアー！」を押さなければそのまま通ります。逆に、残り手札が少ない相手の大量出しは怪しいサインです。
 
 ## ゾギーの歯抜き
+
+<!-- 図:liarstable_図2 -->
+<figure class="fig"><svg viewBox="0 0 360 112" role="img" aria-label="ゾギーの歯"><rect x="40" y="10" width="280" height="60" rx="16" fill="#7a4fa0" stroke="#3a3f4a" stroke-width="1.6"/><g transform="translate(74 40) scale(1.1)"><path d="M-8 -10Q0 -15 8 -10Q10 0 6 12Q3 13 0 3Q-3 13 -6 12Q-10 0 -8 -10Z" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(116 40) scale(1.1)"><path d="M-8 -10Q0 -15 8 -10Q10 0 6 12Q3 13 0 3Q-3 13 -6 12Q-10 0 -8 -10Z" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(158 40) scale(1.1)"><path d="M-8 -10Q0 -15 8 -10Q10 0 6 12Q3 13 0 3Q-3 13 -6 12Q-10 0 -8 -10Z" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(200 40) scale(1.1)"><path d="M-8 -10Q0 -15 8 -10Q10 0 6 12Q3 13 0 3Q-3 13 -6 12Q-10 0 -8 -10Z" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(242 40) scale(1.1)"><path d="M-8 -10Q0 -15 8 -10Q10 0 6 12Q3 13 0 3Q-3 13 -6 12Q-10 0 -8 -10Z" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(284 40) scale(1.1)"><path d="M-8 -10Q0 -15 8 -10Q10 0 6 12Q3 13 0 3Q-3 13 -6 12Q-10 0 -8 -10Z" fill="#ffffff" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><text x="180" y="92" font-size="12" fill="var(--f-ink)" text-anchor="middle" font-weight="700">6本のうち1本がハズレ（どれかは分からない）</text></svg><figcaption>だれかが抜くほど、残りが少なくなって危なくなります</figcaption></figure>
+<!-- /図 -->
 
 - ゾギーの歯は **6本**（既定）で、そのうち1本がハズレです。歯はテーブル全員で共有しているので、前の人が抜くほど次の人が危なくなります。
 - 普通の歯ならセーフです。ハズレを抜くと噛まれ、歯は全部生え戻ります。
