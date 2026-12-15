@@ -90,7 +90,7 @@ nav:
       - 自動バックアップ:
           - utility/mattaribackup/index.md
           - 🛠️ OP・運営向け: utility/mattaribackup/op.md
-  - 03 MMO（まったりMMO）:
+  - ⚔️ 03 MMO（まったりMMO）:
       - mmo/index.md
       - 職業・スキル: mmo/jobs.md
       - 戦闘・ダンジョン: mmo/combat.md

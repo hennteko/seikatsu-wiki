@@ -104,3 +104,42 @@ h1.page-op {
 .md-typeset .highlight + .highlight {
   margin-top: 0.6em;
 }
+
+/* ---- MMO の紹介枠（トップページ） ---- */
+.mmo-feature {
+  border: 1px solid #1f7a8c;
+  border-left-width: 6px;
+  border-radius: 8px;
+  padding: 1rem 1.2rem 0.8rem;
+  margin: 1.4rem 0;
+  background: #eaf6f8;
+}
+.md-typeset .mmo-feature__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  color: #14535f;
+}
+.md-typeset .mmo-feature__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0;
+}
+.mmo-feature__facts span {
+  padding: 0.1rem 0.6rem;
+  border-radius: 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #cfe8ed;
+  color: #14535f;
+}
+[data-md-color-scheme="slate"] .mmo-feature { background: rgba(31, 122, 140, 0.20); }
+[data-md-color-scheme="slate"] .mmo-feature__title { color: #a9dde7; }
+[data-md-color-scheme="slate"] .mmo-feature__facts span { background: rgba(31, 122, 140, 0.45); color: #d8f1f6; }
+
+[data-md-color-scheme="slate"] .mmo-feature .md-button:not(.md-button--primary):not(:hover) { color: #a9dde7; border-color: #a9dde7; }
+
+/* ---- 左のメニューの MMO ---- */
+.md-nav--primary .md-nav__link[href$="mmo/index.html"] { color: #1f7a8c; font-weight: 700; }
+[data-md-color-scheme="slate"] .md-nav--primary .md-nav__link[href$="mmo/index.html"] { color: #7fcbd9; }
