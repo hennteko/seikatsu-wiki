@@ -1,8 +1,8 @@
 <div class="audience-banner op">🛠️ OP・運営向けページ — 運営スタッフ向けの導入・設定情報です。遊び方は <a href="player.html">👤 プレイヤー向けページ</a> をご覧ください。</div>
 
-# BoatGP ― OP・運営ガイド { .page-op #boatgp-op }
+# マリカー ― OP・運営ガイド { .page-op #boatgp-op }
 
-BoatGP の導入・config・items.yml・サーキット作成・権限・管理コマンドをまとめます。
+マリカー の導入・config・items.yml・サーキット作成・権限・管理コマンドをまとめます。
 
 ## 基本情報
 
@@ -11,7 +11,7 @@ BoatGP の導入・config・items.yml・サーキット作成・権限・管理�
 | プラグイン名 | BoatGP |
 | バージョン | 1.0.0 |
 | api-version | 26.1.2 |
-| メインコマンド | `/boatgp`（エイリアス `/race`）/ join・leave・start・status・list は全員可、設定系は `boatgp.admin` |
+| メインコマンド | `/boatgp`（エイリアス `/race`・`/マリカー`）/ join・leave・start・status・list は全員可、設定系は `boatgp.admin` |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/BoatGP/config.yml`、`items.yml`、`messages.yml`、`surfaces.yml`、`circuits/<名前>.yml` |
 
@@ -420,4 +420,4 @@ OP権限（`boatgp.admin`）で実行します。走るサーキット自体の�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← BoatGP 概要へ](index.md){ .md-button }
+[← マリカー 概要へ](index.md){ .md-button }

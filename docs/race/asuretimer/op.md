@@ -11,7 +11,7 @@ AsureTimer の導入・config.yml・コース／看板のセットアップ・�
 | プラグイン名 | AsureTimer |
 | バージョン | `${project.version}`（ビルド時に決定） |
 | api-version | 26.1.2 |
-| メインコマンド | `/asure` |
+| メインコマンド | `/asure`（別名 `/アスレタイマー`・`/アスレ`） |
 | 依存プラグイン | なし |
 | データベース | SQLite（`plugins/AsureTimer/data.db`） |
 | 設定ファイル | `plugins/AsureTimer/config.yml` |

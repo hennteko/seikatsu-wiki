@@ -10,7 +10,7 @@ TrapRun の導入・ステージ設定・看板・config・アイテム・権限
 |---|---|
 | プラグイン名 | TrapRun |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/traprun`（短縮 `/tr`） |
+| メインコマンド | `/traprun`（短縮 `/tr`・別名 `/トラップラン`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/TrapRun/config.yml`（ステージは `stages.yml`・アイテムは `items.yml`・文言は `messages.yml`） |
@@ -225,7 +225,7 @@ TrapRun の導入・ステージ設定・看板・config・アイテム・権限
 
 全ミニゲーム共通の改修が入り、本ゲームにも適用されています。
 
-- **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【TRAP RUN】名前」になり、離脱で元に戻ります（表示名・色は config の `name-tag.display-name` / `name-tag.color`）。
+- **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【トラップラン】名前」になり、離脱で元に戻ります（表示名・色は config の `name-tag.display-name` / `name-tag.color`）。
 - **参加/離脱の全体告知** … 参加時にサーバー全体へ通知します（`name-tag.announce-join` で切替）。
 - **同時参加は1ゲームまで** … 他ミニゲームに参加中は参加が拒否されます。サーバー共通のスコアボードタグで所有権を管理しています。
 - **退避データのファイル保存（LobbyInventory）** … ロビー入場時に退避した所持品を `plugins/TrapRun/vault/<UUID>.yml`（1人1ファイル）に保存し、**サーバークラッシュ後の再ログインでも復元** します。異常で持ち物が戻らない・ロックが残った場合はOPが `/tr lobbyfix <プレイヤー> [force]` で復旧できます。
@@ -243,7 +243,7 @@ TrapRun の導入・ステージ設定・看板・config・アイテム・権限
 | `lobby-inventory.reset-health` | true | ロビー入場時に最大体力を既定へ戻し、体力・満腹度を全回復 |
 | `lobby-inventory.reset-exp` | false | ロビー入場時に経験値・レベルを0に |
 | `name-tag.enabled` | true | 参加中の名前表示を付ける |
-| `name-tag.display-name` | TRAP RUN | 「【】」に入れる正式名 |
+| `name-tag.display-name` | トラップラン | 「【】」に入れる正式名 |
 | `name-tag.color` | GOLD | ゲーム名の色 |
 | `name-tag.announce-join` | true | サーバー全体への参加通知 |
 | `bedrock.wax-signs` | true | 登録看板を蝋引き（統合版でタップ時に編集画面を開かせない） |

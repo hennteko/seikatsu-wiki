@@ -1,8 +1,8 @@
 <div class="audience-banner op">🛠️ OP・運営向けページ — 運営スタッフ向けの導入・設定情報です。遊び方は <a href="player.html">👤 プレイヤー向けページ</a> をご覧ください。</div>
 
-# ElytraRace ― OP・運営ガイド { .page-op #elytrarace-op }
+# エリトラレース ― OP・運営ガイド { .page-op #elytrarace-op }
 
-ElytraRace の導入・コース作成・看板設置・config.yml・権限・管理コマンド・トラブルシューティングをまとめます。
+エリトラレース の導入・コース作成・看板設置・config.yml・権限・管理コマンド・トラブルシューティングをまとめます。
 
 ## 基本情報
 
@@ -11,7 +11,7 @@ ElytraRace の導入・コース作成・看板設置・config.yml・権限・�
 | プラグイン名 | ElytraRace |
 | バージョン | 1.0.0 |
 | 対応サーバー | Paper 1.26.x（api-version 26.1.2） |
-| メインコマンド | `/elytrarace`（エイリアス `/er`）/ join・leave・start・solo・practice・retry・ghost・ranking・stats・status は全員可、設定系は `elytrarace.admin` |
+| メインコマンド | `/elytrarace`（エイリアス `/er`・`/エリトラレース`）/ join・leave・start・solo・practice・retry・ghost・ranking・stats・status は全員可、設定系は `elytrarace.admin` |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/ElytraRace/config.yml`（設定・地点・コース・看板をすべて保存） |
 | 記録ファイル | `plugins/ElytraRace/records.db`（SQLite。ベストタイム・統計。自動生成） |
@@ -319,4 +319,4 @@ ElytraRace の導入・コース作成・看板設置・config.yml・権限・�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← ElytraRace 概要へ](index.md){ .md-button }
+[← エリトラレース 概要へ](index.md){ .md-button }
