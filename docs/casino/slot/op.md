@@ -10,7 +10,7 @@
 |---|---|
 | 所属プラグイン | CasinoPlugin（統合プラグイン） |
 | モジュール ID | `slot` |
-| メインコマンド | `/slot [help\|solo\|status\|remote]` ／ OP: `setsign <join\|delete>\|stop [solo [プレイヤー]]\|wand\|menu\|reload\|lobbyfix <プレイヤー> [force]` |
+| メインコマンド | `/slot`（エイリアス `/スロット`）<br>`/slot [help\|solo\|status\|remote]` ／ OP: `setsign <join\|delete>\|stop [solo [プレイヤー]]\|wand\|menu\|reload\|lobbyfix <プレイヤー> [force]` |
 | 設定ファイル | `plugins/CasinoPlugin/modules/slot.yml` |
 | 有効化フラグ | `plugins/CasinoPlugin/config.yml` の `modules.slot.enabled` |
 | 通貨 | エメラルド（bank モジュールの口座残高。EmeraldAPI 経由） |

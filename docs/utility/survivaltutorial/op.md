@@ -10,7 +10,7 @@ SurvivalTutorial の導入・本文の変え方・管理メニュー・config・
 |---|---|
 | プラグイン名 | SurvivalTutorial |
 | バージョン | 1.0.0（pom.xml） |
-| メインコマンド | `/stutorial`（別名 `/stut`）。OP専用 |
+| メインコマンド | `/stutorial`（別名 `/stut`・`/サバイバル案内`）。OP専用 |
 | api-version | 26.1.2 |
 | 設定ファイル | `config.yml`・`messages.yml`（本文と文言） |
 | データ | `data.yml`（完了した人・一時的に預かったアイテム） |

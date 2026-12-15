@@ -10,7 +10,7 @@ GlobalStorage2 の導入・`config.yml`・自動収納チェスト・権限・�
 |---|---|
 | プラグイン名 | GlobalStorage2 |
 | api-version | 26.1.2 |
-| メインコマンド | `/gs`（エイリアス `/globalstorage`） |
+| メインコマンド | `/gs`（エイリアス `/globalstorage`・`/グローバルストレージ`） |
 | 依存プラグイン | なし（Paper 推奨） |
 | 設定ファイル | `plugins/GlobalStorage2/config.yml` |
 | データファイル | `storage.json`（倉庫の中身）、`auto_chests.json`（自動収納チェスト）、`tensou_filters.json`（自動転送フィルター） |

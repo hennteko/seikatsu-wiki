@@ -10,7 +10,7 @@
 |---|---|
 | モジュール ID | `tintiro` |
 | 所属プラグイン | CasinoPlugin（`jp.casinoplugin.CasinoPlugin`） |
-| メインコマンド | `/tintiro`（エイリアス `/ti`） |
+| メインコマンド | `/tintiro`（エイリアス `/ti`・`/チンチロ`） |
 | 設定ファイル | `plugins/CasinoPlugin/modules/tintiro.yml` |
 | 有効化フラグ | `plugins/CasinoPlugin/config.yml` の `modules.tintiro.enabled` |
 | 依存モジュール | `bank`（エメラルド口座機能。必須） |

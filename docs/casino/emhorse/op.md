@@ -9,7 +9,7 @@ CasinoPlugin の育成馬モジュール（emhorse）の看板・コマンド・
 | 項目 | 値 |
 |---|---|
 | モジュール ID | `emhorse`（CasinoPlugin 内） |
-| メインコマンド | `/emhorse`（OP / `emhorse.admin`） |
+| メインコマンド | `/emhorse`（エイリアス `/育成馬`。OP / `emhorse.admin`） |
 | 前提モジュール | `bank`（必須・EmeraldAPI）、`horse`（出走連携） |
 | 設定ファイル | `modules/emhorse.yml`（数値設定）、`emhorse_data.yml`（馬データ・自動保存） |
 | 所有頭数 | 1人最大 `max_horses` 頭（既定5。複数頭所有・厩舎で選択中を切り替え） |

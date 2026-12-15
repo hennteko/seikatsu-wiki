@@ -135,7 +135,7 @@ debug: false
 
 ## 統合管理コマンド
 
-EnchantPack は新たに統合管理コマンド `/enchantpack`（エイリアス `/ep`）を提供します。
+EnchantPack は新たに統合管理コマンド `/enchantpack`（エイリアス `/ep`・`/エンチャントパック`）を提供します。
 
 | コマンド | 必要権限 | 説明 |
 |---|---|---|

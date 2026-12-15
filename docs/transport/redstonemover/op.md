@@ -10,7 +10,7 @@ RedstoneMover の導入・可動体の設定・`config.yml`・権限・管理コ
 |---|---|
 | プラグイン名 | RedstoneMover |
 | バージョン | `${project.version}`（plugin.yml はプロパティ参照。ビルド成果物に依存） |
-| メインコマンド | `/rmover`（別名 `/rmv`） |
+| メインコマンド | `/rmover`（別名 `/rmv`・`/レッドストーン連動`） |
 | api-version | 26.2 |
 | 依存プラグイン | なし（plugin.yml に `depend`/`softdepend` の記載なし） |
 | 設定ファイル | `plugins/RedstoneMover/config.yml` |

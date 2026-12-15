@@ -10,7 +10,7 @@
 |---|---|
 | モジュール ID | `horse` |
 | 所属プラグイン | CasinoPlugin（`jp.casinoplugin.CasinoPlugin`） |
-| メインコマンド | `/horseracing <subcommand>` |
+| メインコマンド | `/horseracing <subcommand>`（エイリアス `/競馬`） |
 | モジュール設定ファイル | `plugins/CasinoPlugin/modules/horse.yml` |
 | 内部データファイル | `plugins/CasinoPlugin/horse/data.yml`（コース設定・馬数・速度倍率を保存） |
 | 共通通貨 | エメラルド（bank モジュールの口座残高） |

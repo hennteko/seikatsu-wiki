@@ -13,7 +13,7 @@
 | プラグイン名 | Effectsaidan |
 | バージョン | 1.0 |
 | api-version | `26.1.2` |
-| メインコマンド | `/aidan open` ／ `/aidan apply <ID> <秒数>` |
+| メインコマンド | `/aidan`（エイリアス `/エンチャント祭壇`・`/祭壇`）<br>`/aidan open ／ `/aidan apply <ID> <秒数>` |
 | 依存（depend） | **CasinoPlugin**（必須） |
 | 連携API | `jp.casinoplugin.api.EmeraldAPI`（bank モジュール） |
 | 設定ファイル | `plugins/Effectsaidan/config.yml` |

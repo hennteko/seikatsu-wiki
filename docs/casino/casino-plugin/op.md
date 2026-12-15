@@ -200,7 +200,7 @@ CasinoPlugin の導入・共通設定・モジュール構成・権限・コマ�
 
 | コマンド | エイリアス | 説明 |
 |---|---|---|
-| `/casino event <status\|start <種別> [分]\|stop <種別>>` | ― | カジノイベントの確認（status は全員可）／開始・停止（`casino.admin`） |
+| `/casino event <status\|start <種別> [分]\|stop <種別>>` | `/カジノ`（`/casino` 全体の別名） | カジノイベントの確認（status は全員可）／開始・停止（`casino.admin`） |
 | `/casino wand` | ― | カジノ共通の管理ツールを受け取る（`casino.admin`。`/casino admin item` も同じ） |
 | `/casino menu` | ― | カジノ共通の管理メニューを開く（`casino.admin`。`/casino admin open` も同じ） |
 | `/casino reload` | ― | `config.yml` を読み直す（`casino.admin`） |
@@ -209,7 +209,7 @@ CasinoPlugin の導入・共通設定・モジュール構成・権限・コマ�
 
 | コマンド | エイリアス | 説明 |
 |---|---|---|
-| `/emerald` | `/eb` | Emerald Bank メインコマンド（book / money / deposit / withdraw / send / list / wallet / gui / ranking / blankbook / blankwallet） |
+| `/emerald` | `/eb`・`/銀行` | Emerald Bank メインコマンド（book / money / deposit / withdraw / send / list / wallet / gui / ranking / blankbook / blankwallet） |
 | `/ed <金額>` | ― | `/emerald deposit` のエイリアス（預け入れ） |
 | `/ew <金額>` | ― | `/emerald withdraw` のエイリアス（引き出し） |
 

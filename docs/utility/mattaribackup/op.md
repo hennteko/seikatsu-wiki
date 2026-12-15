@@ -10,7 +10,7 @@ MattariBackup の導入・設定・バックアップの中身・管理メニュ
 |---|---|
 | プラグイン名 | MattariBackup |
 | バージョン | 1.1.0（pom.xml） |
-| メインコマンド | `/mbackup` |
+| メインコマンド | `/mbackup`（エイリアス `/自動バックアップ`） |
 | api-version | 26.3 |
 | 設定ファイル | `plugins/MattariBackup/config.yml`・`messages.yml`（文言） |
 | 権限ノード | `mattaribackup.admin`・`mattaribackup.notify`（どちらも既定OP） |

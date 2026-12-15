@@ -10,7 +10,7 @@
 |---|---|
 | モジュール ID | `poker` |
 | ゲーム種別 | テキサスホールデム |
-| メインコマンド | `/poker`（エイリアス `/pk`） |
+| メインコマンド | `/poker`（エイリアス `/pk`・`/ポーカー`） |
 | 設定ファイル | `plugins/CasinoPlugin/modules/poker.yml` |
 | 有効化フラグ | `plugins/CasinoPlugin/config.yml` の `modules.poker.enabled` |
 | 依存モジュール | `bank` モジュール（エメラルドの口座機能。必須） |

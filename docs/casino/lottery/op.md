@@ -10,7 +10,7 @@
 |---|---|
 | モジュール ID | `lottery` |
 | 所属プラグイン | CasinoPlugin（`jp.casinoplugin.CasinoPlugin`） |
-| メインコマンド | `/kuzi`（エイリアス `/lottery`） |
+| メインコマンド | `/kuzi`（エイリアス `/lottery`・`/宝くじ`） |
 | 設定ファイル | `plugins/CasinoPlugin/modules/lottery.yml` |
 | 有効化フラグ | `plugins/CasinoPlugin/config.yml` の `modules.lottery.enabled` |
 | 共通通貨 | エメラルド（bank モジュールの口座残高） |

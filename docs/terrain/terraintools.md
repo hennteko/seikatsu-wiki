@@ -19,8 +19,8 @@
 | メインクラス | `jp.henry.terraintools.TerrainTools` |
 | 構成モジュール | `bedrock` ／ `seiti` ／ `cave` ／ `spawn` の 4 モジュール |
 | API バージョン | 26.2（Paper 1.26.x 想定） |
-| 統合管理コマンド | `/terraintools`（エイリアス `/tt`） |
-| 既存コマンド | `/bedrockreplacer`（`/br`, `/bedrock`）／ `/sa`（`/seiti`）／ `/caveerase`（`/ce`）／ `/spawn` |
+| 統合管理コマンド | `/terraintools`（エイリアス `/tt`・`/整地ツール`） |
+| 既存コマンド | `/bedrockreplacer`（`/br`, `/bedrock`）／ `/sa`（`/seiti`・`/整地`）／ `/caveerase`（`/ce`）／ `/spawn` |
 | 依存 | なし（`softdepend: CasinoPlugin` ― cave モジュールのコスト機能で利用） |
 | 設定ファイル | `plugins/TerrainTools/config.yml` ／ `plugins/TerrainTools/modules/*.yml` |
 | 生成 jar | `target/TerrainTools-1.1.0.jar` |

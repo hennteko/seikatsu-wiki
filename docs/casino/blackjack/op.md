@@ -10,7 +10,7 @@
 |---|---|
 | モジュール ID | `blackjack` |
 | 親プラグイン | CasinoPlugin（`jp.casinoplugin.CasinoPlugin`） |
-| メインコマンド | `/blackjack [help\|join\|leave\|bet <金額>\|start\|status\|action\|doubleup\|solo [卓ID\|stats [名前]\|ranking]]`<br>OP: `stop [multi\|solo [プレイヤー]]\|setsign\|setstartspawn\|setlobby\|setsolospawn\|setfield <1\|2>\|bet <金額> <プレイヤー>\|join/leave <プレイヤー>\|wand\|menu\|reload\|lobbyfix <プレイヤー> [force]` |
+| メインコマンド | `/blackjack`（エイリアス `/ブラックジャック`）<br>`/blackjack [help\|join\|leave\|bet <金額>\|start\|status\|action\|doubleup\|solo [卓ID\|stats [名前]\|ranking]]`<br>OP: `stop [multi\|solo [プレイヤー]]\|setsign\|setstartspawn\|setlobby\|setsolospawn\|setfield <1\|2>\|bet <金額> <プレイヤー>\|join/leave <プレイヤー>\|wand\|menu\|reload\|lobbyfix <プレイヤー> [force]` |
 | 設定ファイル | `plugins/CasinoPlugin/modules/blackjack.yml` |
 | 有効化フラグ | `plugins/CasinoPlugin/config.yml` の `modules.blackjack.enabled` |
 | 依存モジュール | `bank`（エメラルド口座・共通通貨。必須） |

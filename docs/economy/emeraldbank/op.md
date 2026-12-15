@@ -10,7 +10,7 @@ EmeraldBank の導入・config・権限・ランキング看板の設置・管�
 |---|---|
 | プラグイン名 | CasinoPlugin（銀行モジュール `bank`） |
 | api-version | 26.1.2 |
-| メインコマンド | `/emerald`（`/eb`）、`/ed`、`/ew` |
+| メインコマンド | `/emerald`（`/eb`・`/銀行`）、`/ed`、`/ew` |
 | 稼働形態 | 統合版 **CasinoPlugin に内包** された銀行モジュールとして稼働 |
 | 共通設定 | `plugins/CasinoPlugin/config.yml`（モジュール有効化フラグ等） |
 | 残高データ | `plugins/CasinoPlugin/accounts.yml` |

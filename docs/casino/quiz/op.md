@@ -10,7 +10,7 @@
 |---|---|
 | モジュール ID | `quiz` |
 | 所属プラグイン | CasinoPlugin（`jp.casinoplugin.CasinoPlugin`） |
-| メインコマンド | `/quiz`（エイリアス `/q`）、`/qd`、`/qt`、`/quizsign`（**次の更新で廃止予定**。`/quiz setsign ranking` 等に移行） |
+| メインコマンド | `/quiz`（エイリアス `/q`・`/クイズ`）、`/qd`、`/qt`、`/quizsign`（**次の更新で廃止予定**。`/quiz setsign ranking` 等に移行） |
 | モジュール設定ファイル | `plugins/CasinoPlugin/modules/quiz.yml` |
 | データファイル | `plugins/CasinoPlugin/quiz/`（`questions.yml` / `players.yml` / `signs.yml` / `questions/` フォルダ） |
 | 依存モジュール | `bank`（報酬・参加費にエメラルド口座を使用。必須） |

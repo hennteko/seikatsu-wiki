@@ -9,7 +9,7 @@ FishingPointBattle の導入・エリア設定・config・権限・管理コマ�
 | 項目 | 値 |
 |---|---|
 | プラグイン名 | FishingPointBattle |
-| メインコマンド | `/fpb`（エイリアス `/fishingpointbattle`、`/fishing`、`/釣りポイントバトル`、`/釣り大会`） |
+| メインコマンド | `/fpb`（エイリアス `/fishingpointbattle`、`/釣りポイントバトル`、`/釣り大会`） |
 | 設定ツール | `/fpb wand`（ブレイズロッド）・`/fpb menu`（設定メニュー） |
 | 依存プラグイン | なし（単独で動作） |
 | 設定ファイル | `plugins/FishingPointBattle/config.yml` |

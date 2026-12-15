@@ -9,7 +9,7 @@
 | 項目 | 値 |
 |---|---|
 | モジュール ID | `roulette` |
-| メインコマンド | `/roulette`（エイリアス `/rl`） |
+| メインコマンド | `/roulette`（エイリアス `/rl`・`/ルーレット`） |
 | 盤面 | ヨーロピアン（0〜36・37マス。`american` は将来対応予定） |
 | 設定ファイル | `plugins/CasinoPlugin/modules/roulette.yml` |
 | 通貨 | エメラルド銀行（`bank` モジュールに依存） |

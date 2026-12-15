@@ -12,7 +12,7 @@ CustomVillagerTrade の導入・config・プリセット・`/vtrade` 各サブ�
 | バージョン | 1.1.9 |
 | api-version | 26.1.2 |
 | メインクラス | `com.henry.customvillagertrade.CustomVillagerTrade` |
-| メインコマンド | `/vtrade`（エイリアス `/villagertrade`・`/cvt`） |
+| メインコマンド | `/vtrade`（エイリアス `/villagertrade`・`/cvt`・`/村人取引`） |
 | 任意依存（softdepend） | `CasinoPlugin`（EmeraldAPI 連携） |
 | 設定ファイル | `plugins/CustomVillagerTrade/config.yml`、`messages.yml`、`villagers.yml`、`presets/*.json` |
 
