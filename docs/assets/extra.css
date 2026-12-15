@@ -143,3 +143,24 @@ h1.page-op {
 /* ---- 左のメニューの MMO ---- */
 .md-nav--primary .md-nav__link[href$="mmo/index.html"] { color: #1f7a8c; font-weight: 700; }
 [data-md-color-scheme="slate"] .md-nav--primary .md-nav__link[href$="mmo/index.html"] { color: #7fcbd9; }
+
+/* ---- 図（プレイヤー向けページ） ---- */
+:root {
+  --f-ink: #22262e; --f-sub: #5b6472; --f-line: #cdd4de; --f-pan: #f4f7fa; --f-bg: #ffffff;
+  --f-r: #d0453f; --f-b: #2f6fc4; --f-g: #2e9150; --f-y: #c98a12; --f-p: #8650b8; --f-c: #1f9fb5; --f-ra: rgba(208, 69, 63, .22);
+}
+[data-md-color-scheme="slate"] {
+  --f-ink: #e8ebf1; --f-sub: #a6afbd; --f-line: #475063; --f-pan: #272b37; --f-bg: #1e2129;
+  --f-r: #e8706a; --f-b: #6aa3ee; --f-g: #5dbd7d; --f-y: #e0ab45; --f-p: #b58ae0; --f-c: #4fc3d6; --f-ra: rgba(232, 112, 106, .28);
+}
+.md-typeset .fig { margin: 1.2rem auto; width: 100%; max-width: 30rem; }
+.fig svg { display: block; width: 100%; height: auto; }
+.fig svg text { font-family: "Noto Sans JP", sans-serif; }
+.md-typeset .fig figcaption { margin: 0.5rem auto 0; max-width: none; font-style: normal; font-size: 0.75rem; text-align: center; color: var(--f-sub); }
+.md-typeset ol.fig-steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin: 1.2rem 0; padding: 0; }
+.md-typeset ol.fig-steps li { counter-increment: s; position: relative; margin: 0; padding: 0.6rem 0.4rem 0.7rem; text-align: center; background: var(--f-pan); border: 1px solid var(--f-line); border-radius: 8px; line-height: 1.5; }
+.md-typeset ol.fig-steps li::before { content: counter(s); position: absolute; top: 0.4rem; left: 0.4rem; width: 1.25rem; height: 1.25rem; line-height: 1.25rem; border-radius: 50%; background: var(--f-b); color: var(--f-bg); font-size: 0.7rem; font-weight: 700; }
+.fig-steps svg { display: block; width: 100%; max-width: 6rem; height: auto; margin: 0 auto 0.3rem; }
+.fig-steps b { display: block; font-size: 0.85rem; }
+.fig-steps span { display: block; font-size: 0.7rem; color: var(--f-sub); }
+@media (max-width: 44em) { .md-typeset ol.fig-steps { grid-template-columns: repeat(2, 1fr); } }
