@@ -10,7 +10,7 @@ NazoQuest（謎解き館）の導入・地点設定・看板・章（chapter.yml
 |---|---|
 | プラグイン名 | NazoQuest |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/nazo` |
+| メインコマンド | `/nazo`（別名 `/謎解き館`・`/謎解き`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/NazoQuest/config.yml`（章は `chapters/<章ID>/chapter.yml`・文言は `messages.yml`） |

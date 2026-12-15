@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | PairCrush |
 | バージョン | 1.0.0（pom.xml） |
-| メインコマンド | `/paircrush` |
+| メインコマンド | `/paircrush`（別名 `/ペアくずし`） |
 | api-version | 26.1.2 |
 | depend | `MiniGameMenu`（管理メニュー・管理ツール・告知・共通の初期スポーン） |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |

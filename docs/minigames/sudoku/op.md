@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | Sudoku |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/sudoku` |
+| メインコマンド | `/sudoku`（別名 `/ナンプレ`・`/数独`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/Sudoku/config.yml` |

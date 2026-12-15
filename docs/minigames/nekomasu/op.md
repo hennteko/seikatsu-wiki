@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | Nekomasu |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/nekomasu`（別名 `/neko`） |
+| メインコマンド | `/nekomasu`（別名 `/neko`・`/ネコマス`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/Nekomasu/config.yml` |

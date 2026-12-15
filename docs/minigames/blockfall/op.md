@@ -9,7 +9,7 @@
 | 項目 | 値 |
 |---|---|
 | プラグイン名 | BlockFall |
-| メインコマンド | `/blockfall`（別名 `/bf`） |
+| メインコマンド | `/blockfall`（別名 `/bf`・`/ブロックフォール`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/BlockFall/config.yml` |

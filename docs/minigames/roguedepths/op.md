@@ -10,7 +10,7 @@ RogueDepths の導入・ロビー設定・看板・専用ワールド・config�
 |---|---|
 | プラグイン名 | RogueDepths |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/roguedepths`（別名 `/rd`） |
+| メインコマンド | `/roguedepths`（別名 `/rd`・`/ローグデプス`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版・Geyserカメラ機能） |
 | 設定ファイル | `plugins/RogueDepths/config.yml` ほか（下表） |
@@ -298,7 +298,7 @@ RogueDepths の導入・ロビー設定・看板・専用ワールド・config�
 
 全ミニゲーム共通の改修が入り、本ゲームにも適用されています（共通クラス `MinigameCommon`）。
 
-- **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【ROGUE DEPTHS】名前」になり、離脱で元に戻ります（`display-name`）。
+- **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【ローグデプス】名前」になり、離脱で元に戻ります（`display-name`）。
 - **参加/離脱の全体告知** … 参加時にサーバー全体へ通知します（`messages.join-broadcast` / `leave-broadcast`）。
 - **同時参加は1ゲームまで** … 他ミニゲームに参加中は参加が拒否されます（`messages.already-in-other-game`）。
 - **退避データのファイル保存（PlayerVault）** … ロビー入場時に退避した所持品をファイルに保存し、サーバークラッシュ後の再ログインでも復元します。異常時は OP が `/rd lobbyfix <プレイヤー> [force]` で復旧できます。

@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | CookieWorks |
 | バージョン | 0.5.0（pom.xml） |
-| メインコマンド | `/cookie`（別名 `/ck`） |
+| メインコマンド | `/cookie`（別名 `/ck`・`/クッキー工房`・`/クッキー`） |
 | api-version | 26.1.2 |
 | depend | `MiniGameMenu`（管理メニュー・管理ツール・告知・共通の初期スポーン） |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |

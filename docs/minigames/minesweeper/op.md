@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | Minesweeper |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/minesweeper`（別名 `/msw`） |
+| メインコマンド | `/minesweeper`（別名 `/msw`・`/マインスイーパー`） |
 | api-version | 26.1.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
 | 設定ファイル | `plugins/Minesweeper/config.yml` |

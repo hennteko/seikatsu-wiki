@@ -156,6 +156,7 @@
 
 | コマンド | 説明 |
 |---|---|
+| `/cookie help` | コマンドの一覧を表示する（全員可） |
 | `/cookie join` | 工房に入る（参加看板と同じ。`/cookie solo` も同じ） |
 | `/cookie leave` | 工房を出る（進み具合は保存） |
 | `/cookie stats` | 自分の記録を見る |

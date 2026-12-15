@@ -90,6 +90,7 @@
 
 | コマンド | 説明 |
 |---|---|
+| `/paircrush help` | コマンドの一覧を表示する（全員可） |
 | `/paircrush join` | ロビーに参加（参加看板と同じ） |
 | `/paircrush solo` | ソロを始める（盤の形を選ぶ画面） |
 | `/paircrush start <solo\|daily\|versus-<盤の形>>` | 開始看板と同じ |
