@@ -96,6 +96,10 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 /rw setsign ranking
 ```
 
+```text title="武器を選ぶ看板を登録（看板を見て実行。無くてもロビーに入ると画面が開く）"
+/rw setsign job
+```
+
 ```text title="視線先の看板の登録を解除"
 /rw setsign delete
 ```
@@ -162,6 +166,8 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 | 協力待機に入る | `setsign coopjoin` | 協力待機に入る |
 | 協力待機から抜ける | `setsign coopleave` | 協力待機から抜ける |
 | ランキング | `setsign ranking` | ランキング（種類切り替え・自分の順位） |
+| やり込み | `setsign progress` | やり込みメニュー |
+| 武器を選ぶ | `setsign job` | 武器を選ぶ画面 |
 
 ## config.yml 設定項目
 
@@ -178,10 +184,13 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 | `game.rerolls` | 1 | 1回のプレイで使える選び直しの回数 |
 | `game.clear-heal-percent` | 25 | ウェーブクリア時の回復量（最大HPに対する%） |
 | `game.clear-food` | 2 | ウェーブクリア時に渡す食料の数 |
-| `wave.budget-base` / `budget-per-wave` | 4 / 2 | 敵の予算（= base + ウェーブ × per-wave） |
+| `wave.budget-base` / `budget-per-wave` | 4 / 2 | 敵の予算（数）の基本（= base + ウェーブ × per-wave） |
+| `wave.hp-step-waves` | 5 | 何ウェーブごとに敵のHPを上げるか |
+| `wave.hp-per-step` | 0.50 | 1段ごとのHPの増え方（ウェーブ1〜5 は等倍、6〜10 は1.5倍…） |
+| `wave.count-per-wave-in-step` | 0.15 | 同じ段の中で1ウェーブ進むごとに敵の数を増やす割合（次の段で元に戻る） |
 | `wave.spawn-interval-seconds` / `spawn-per-interval` | 1 / 2 | 敵を出す間隔（秒）／1回に出す数 |
 | `wave.max-alive` | 30 | 同時にいられる敵の最大数 |
-| `wave.hp-per-wave` / `attack-per-wave` | 0.10 / 0.04 | 敵のHP／攻撃力の増え方 |
+| `wave.attack-per-wave` | 0.04 | 敵の攻撃力の増え方（1ウェーブごと） |
 | `wave.boss-interval` | 5 | ボスウェーブの間隔 |
 | `wave.stuck-seconds` | 20 | 敵がこの秒数近づけないと最寄りの出現地点へ移す |
 
@@ -198,8 +207,15 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 | `ranking.show-count` | 10 | 表示する件数 |
 | `ranking.broadcast-top` | 3 | この順位以内で自己ベスト更新時に全体通知（0で通知なし） |
 | `ranking.weekly-reset-day` | MONDAY | ソロ週間ランキングのリセット曜日（日本時間 0:00） |
-| `coop.min-players` / `max-players` | 2 / 4 | 協力の最低／最大人数 |
+| `coop.min-players` / `max-players` | 2 / 16 | 協力の最低／最大人数（最大16） |
 | `coop.budget-per-player` | 0.6 | 敵の予算の増え方（人数） |
+| `coop.spawn-per-player` | 0.25 | 1人増えるごとに、1回に出す敵の数を増やす割合 |
+| `coop.max-alive-per-player` | 3 | 1人増えるごとに、同時にいられる敵の最大数に足す数（合計120体まで） |
+| `coop.boss-hp-per-extra-player` | 0.25 | 5人目から、1人増えるごとにボスのHPを増やす割合 |
+| `lobby.weapon-menu-on-join` | true | ロビーに入ったとき武器を選ぶ画面を自動で開く |
+
+!!! note "0.6.0 で変わった設定"
+    `wave.hp-per-wave`（1ウェーブごとのHP）は無くなり、`wave.hp-per-step`（5ウェーブごと）に変わりました。更新時に自動で引き継ぎます（前の値 × 5）。`coop.max-players` は、前の既定値の 4 のままだったときだけ 16 に変わります。
 
 ### 環境変化（`environment`）・週替わりルール（`weekly-rule`）
 
@@ -232,7 +248,7 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 | `/rw setfield <1\|2> [アリーナ]` | 範囲の角を設定 |
 | `/rw addmobspawn [アリーナ]` / `/rw delmobspawn [アリーナ]` | 敵の出現地点を追加／最寄りを削除 |
 | `/rw clonearena <元> <新> [confirm]` | アリーナを複製 |
-| `/rw setsign <...>` | 看板を登録／解除（`join`/`leave`/`start solo\|daily\|weekly\|coop`/`coopjoin`/`coopleave`/`ranking`/`delete`） |
+| `/rw setsign <...>` | 看板を登録／解除（`join`/`leave`/`start solo\|daily\|weekly\|coop`/`coopjoin`/`coopleave`/`ranking`/`progress`/`job`/`delete`） |
 | `/rw stop [アリーナ]` | 強制停止（記録しない。プレイヤーはロビーへ） |
 | `/rw reload` | 設定ファイルを読み込み直す |
 | `/rw lobbyfix <プレイヤー> [force]` | 持ち物を手動で戻す（force は最終手段） |
@@ -247,6 +263,7 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 | `/rw join` / `/rw leave` | ロビーに入る／抜ける |
 | `/rw start [solo\|daily\|weekly\|coop]` | 開始（プレイヤーが自分で実行。コンソール・コマンドブロックからは開始しません） |
 | `/rw coopjoin` / `/rw coopleave` | 協力待機に入る／抜ける |
+| `/rw job [武器]` | 武器を選ぶ |
 | `/rw top [solo\|weekly\|daily\|rule\|coop\|coopweekly]` | ランキング |
 | `/rw stats` / `/rw status` | 自分の記録／設定状況 |
 
@@ -257,7 +274,7 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 | `roguewave.admin` | OP | セットアップ・看板設置・管理ツール・管理メニュー・アリーナ管理・`stop`・`reload`・`lobbyfix`・ランキング管理・`setweeklyrule` など管理系すべて |
 
 !!! info "権限不要で全員が使えるコマンド"
-    `/rw join`・`/rw leave`・`/rw start`・`/rw coopjoin`・`/rw coopleave`・`/rw status`・`/rw top`・`/rw stats` は権限チェックがなく、全プレイヤーが使えます。`start` はプレイヤーが自分で遊ぶゲームのため、コンソール・コマンドブロックからは開始しません。
+    `/rw join`・`/rw leave`・`/rw start`・`/rw coopjoin`・`/rw coopleave`・`/rw status`・`/rw top`・`/rw stats`・`/rw job` は権限チェックがなく、全プレイヤーが使えます。`start` はプレイヤーが自分で遊ぶゲームのため、コンソール・コマンドブロックからは開始しません。
 
 ## 設定ファイル
 
@@ -267,7 +284,8 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 | `messages.yml` | 文言 |
 | `perks.yml` | 強化ごとの値・上限・有効／無効、レア度ごとの出やすさ、シナジー |
 | `enemies.yml` | 敵のコスト・出始めるウェーブ・有効／無効、エリート、ボス4体の数値 |
-| `loadout.yml` | 初期装備、「強化を選ぶ」の位置、クリア時の食料の種類 |
+| `loadout.yml` | 初期装備（「剣と弓」の持ち物。ほかの武器の共通部分にもなる）、「強化を選ぶ」の位置、クリア時の食料の種類 |
+| `weapons.yml` | 武器ごとの有効／無効・持ち物・威力、発動スキルの待ち時間・ダメージ・範囲、スキルを置く位置 |
 | `arenas.yml` | 地点・看板・アリーナ（コマンドで設定。手で書き換えない） |
 | `data/players/<UUID>.yml` | ランキングの記録（ソロ系） |
 | `data/coop.yml` | 協力ランキングの記録 |
