@@ -11,7 +11,7 @@ Zinro（Minecraft人狼プラグイン）の導入・初期設定・config・権
 | プラグイン名 | Zinro |
 | バージョン | 1.4.0 |
 | api-version | 26.1.2 |
-| メインコマンド | `/zinro`（エイリアス `/zr`） |
+| メインコマンド | `/zinro`（エイリアス `/zr`・`/人狼`） |
 | 依存プラグイン | なし |
 | 設定ファイル | `plugins/Zinro/config.yml` |
 

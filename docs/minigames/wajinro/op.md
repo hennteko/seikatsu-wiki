@@ -11,7 +11,7 @@ WaJinro（人狼RPG）の導入・地点/看板/ステージ設定・config・�
 | プラグイン名 | WaJinro |
 | バージョン | 1.0.0 |
 | api-version | 26.1.2 |
-| メインコマンド | `/wajinro`（エイリアス `/wj`） |
+| メインコマンド | `/wajinro`（エイリアス `/wj`・`/人狼RPG`） |
 | 依存プラグイン | なし（Discord用の JDA ライブラリは起動時に自動DL）。**Tutorial があればそのサーバー Bot を使う**（softdepend） |
 | 設定ファイル | `plugins/WaJinro/config.yml` |
 

@@ -10,7 +10,7 @@
 |---|---|
 | プラグイン名 | Impostor |
 | バージョン | `${project.version}`（ビルド時に決定） |
-| メインコマンド | `/impostor`（別名 `/imp`） |
+| メインコマンド | `/impostor`（別名 `/imp`・`/アモアス`） |
 | api-version | 26.2 |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応）／ `Tutorial`（Discord VC ミュート用のサーバー Bot） |
 | 設定ファイル | `plugins/Impostor/config.yml` |
@@ -312,7 +312,7 @@ Tutorial プラグインの **サーバー Bot** を借りて、試合中の Dis
 
 全ミニゲーム共通の改修が入り、本ゲームにも適用されています。
 
-- **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【インポスター】名前」になり、離脱・ログアウト・プラグイン停止で元に戻ります（表示名・色は config の `name-tag.display-name` / `name-tag.color`）。
+- **名前表示** … 参加中はチャット名・Tabリスト名・頭上の名札が「【アモアス】名前」になり、離脱・ログアウト・プラグイン停止で元に戻ります（表示名・色は config の `name-tag.display-name` / `name-tag.color`）。
 - **参加/離脱の全体告知** … 参加時にサーバー全体へ通知します（`name-tag.announce-join` で切替）。
 - **退避データのファイル保存（LobbyInventory）** … ロビー入場時に退避した所持品をファイルに保存し、**サーバークラッシュ後の再ログインでも復元** します。異常で持ち物が戻らない場合はOPが `/impostor lobbyfix <プレイヤー> [force]` で復旧できます。
 - **config の自動追記（ConfigUpdater）** … 起動時に `config.yml` へ不足している項目を既定値付きで自動追記します（既存の値は変更しません）。地点・看板などのデータ領域は補完対象外です。
@@ -329,7 +329,7 @@ Tutorial プラグインの **サーバー Bot** を借りて、試合中の Dis
 | `lobby-inventory.reset-exp` | true | ロビー入場時に経験値・レベルを0に |
 | `lobby-inventory.expire-days` | 30 | （使われません。2026-11-08 から、未復元の退避データは期限切れで捨てず、次のログインで必ず返します） |
 | `name-tag.enabled` | true | 参加中の名前表示を付ける |
-| `name-tag.display-name` | インポスター | 「【】」に入れる正式名 |
+| `name-tag.display-name` | アモアス | 「【】」に入れる正式名 |
 | `name-tag.color` | GOLD | ゲーム名の色 |
 | `name-tag.announce-join` | true | サーバー全体への参加通知 |
 | `bedrock.swing-to-use` | true | 統合版は空中タップ（腕振り）でもアイテムを使える |
