@@ -415,15 +415,15 @@ config.yml を直接編集しなくても、ゲーム内の **チェスト型GUI
 
 夜になると、連携済みプレイヤーの Discord VC を自動でミュートし、朝に解除します。
 
-!!! info "サーバー Bot（Tutorial）を使います（2026-10〜）"
-    Discord Bot は **Tutorial プラグインの「サーバー Bot」** に移しました。Tutorial に Bot が設定されていると、人狼RPG は自前の Bot を起動せず、サーバー Bot でミュートします。
+!!! info "サーバー Bot（ミニゲーム案内）を使います（2026-10〜）"
+    Discord Bot は **ミニゲーム案内（Tutorial）プラグインの「サーバー Bot」** に移しました。Tutorial に Bot が設定されていると、人狼RPG は自前の Bot を起動せず、サーバー Bot でミュートします。
 
     - Bot のトークン・サーバー ID は **Tutorial の config.yml（`discord.bot`）** に設定します（下の手順3は不要）。
-    - 連携は **サーバー共通**（Tutorial）です。`/wajinro link` と `/tutorial link` は同じ連携で、1回連携すればチュートリアルの報酬・VC 報酬にも使えます。
+    - 連携は **サーバー共通**（Tutorial）です。`/wajinro link` と `/tutorial link` は同じ連携で、1回連携すればミニゲーム案内の報酬・VC 報酬にも使えます。
     - これまでの連携（`links.yml`）は `/tutorial admin importlinks` で取り込みます。取り込み前も予備として読むので、ミュートは止まりません。
     - `/wajinro linkpost` のロビー連携パネル（名前ボタン）・`setvc`・`setlinkchannel`・`unmuteall` はそのまま使えます。
     - `/wajinro status` の「BOT」に「サーバーBot（Tutorial）を使用」と出れば OK です。
-    - 詳しくは [Tutorial の OP ページ](../../utility/tutorial/op.md) を見てください。
+    - 詳しくは [ミニゲーム案内の OP ページ](../../utility/tutorial/op.md) を見てください。
 
     以下の手順は、Tutorial を入れずに人狼RPG 単体で Bot を動かす場合のものです。
 

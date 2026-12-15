@@ -1,8 +1,8 @@
 <div class="audience-banner op">🛠️ OP・運営向けページ — 運営スタッフ向けの導入・設定情報です。遊び方は <a href="player.html">👤 プレイヤー向けページ</a> をご覧ください。</div>
 
-# Tutorial ― OP・運営ガイド { .page-op #tutorial-op }
+# ミニゲーム案内 ― OP・運営ガイド { .page-op #tutorial-op }
 
-Tutorial（v2）の導入、地点の登録、config、遊んだ回数の数え方、サーバー Bot（Discord 連携・VC 報酬・人狼RPG の夜ミュート）、管理コマンドをまとめます。旧 **Tutorial2**（サバイバル向け21ステップ）は v2 で置き換えました。
+ミニゲーム案内（プラグイン名 `Tutorial`・v2）の導入、地点の登録、config、遊んだ回数の数え方、サーバー Bot（Discord 連携・VC 報酬・人狼RPG の夜ミュート）、管理コマンドをまとめます。旧 **Tutorial2**（サバイバル向け21ステップ）は v2 で置き換えました。
 
 ## 導入手順
 
@@ -14,12 +14,12 @@ Tutorial（v2）の導入、地点の登録、config、遊んだ回数の数え�
 
 | 項目 | 内容 |
 |---|---|
-| メインコマンド | `/tutorial`（エイリアス `/tut`・`/チュートリアル`） |
+| メインコマンド | `/tutorial`（エイリアス `/tut`・`/ミニゲーム案内`・`/チュートリアル`） |
 
 !!! info "対象サーバー"
     ミニゲームサーバー（25566）だけに入れます。E 残高（CasinoPlugin）がミニゲームサーバーにあるため、ログインボーナス・VC 報酬もミニゲームサーバーで受け取ります。
 
-## チュートリアルの流れ（初期設定）
+## ミニゲーム案内の流れ（初期設定）
 
 ホットバー9番目のメニューアイテム（MiniGameMenu）を使って、ミニゲームの参加まで体験させる流れです。看板は「ロビーにもある」と案内するだけで、メインはメニューです。
 
@@ -41,7 +41,7 @@ Tutorial（v2）の導入、地点の登録、config、遊んだ回数の数え�
 
 | 地点名 | 使いどころ |
 |---|---|
-| `start` | チュートリアル開始時に移動する場所 |
+| `start` | ミニゲーム案内開始時に移動する場所 |
 | `finish` | 完了・スキップしたときに移動する場所 |
 
 ```
@@ -56,7 +56,7 @@ Tutorial（v2）の導入、地点の登録、config、遊んだ回数の数え�
 /tutorial admin points
 ```
 
-## チュートリアルの手順を変える
+## ミニゲーム案内の手順を変える
 
 手順は `config.yml` の `tutorial.steps` に上から順に書きます。
 
@@ -80,7 +80,7 @@ Tutorial（v2）の導入、地点の登録、config、遊んだ回数の数え�
 
 | 判定 | 条件 |
 |---|---|
-| チュートリアル最後の手順 | `tutorial.play-min-seconds`（既定 30秒）以上 |
+| ミニゲーム案内最後の手順 | `tutorial.play-min-seconds`（既定 30秒）以上 |
 | ミッション「3種類」 | `play-count.min-seconds`（既定 120秒）以上。ゲームごとに `play-count.min-seconds-by-game` で変更可 |
 | 数えない | 途中で切断した場合、`play-count.ignore` のゲーム |
 
@@ -124,7 +124,7 @@ Bukkit.dispatchCommand(Bukkit.getConsoleSender(),
 
 ## Discord 連携の設定（サーバー Bot）
 
-Discord Bot は **このプラグインの中で動く「サーバー Bot」** です（旧・人狼RPG の Bot をここへ移しました）。1回連携すれば、チュートリアルの報酬・VC 報酬・**人狼RPG の夜ミュート** のすべてに使えます。
+Discord Bot は **このプラグインの中で動く「サーバー Bot」** です（旧・人狼RPG の Bot をここへ移しました）。1回連携すれば、ミニゲーム案内の報酬・VC 報酬・**人狼RPG の夜ミュート** のすべてに使えます。
 
 | 機能 | 内容 |
 |---|---|
@@ -185,7 +185,7 @@ discord:
 
 | キー | 既定 | 内容 |
 |---|---|---|
-| `rewards.tutorial-complete` | 100 | チュートリアル完了 |
+| `rewards.tutorial-complete` | 100 | ミニゲーム案内完了 |
 | `rewards.mission-games` | 200 | ミッション「ミニゲームを○種類」 |
 | `rewards.discord-link` | 1000 | ミッション「Discord と連携」（Discord ID・マイクラアカウントそれぞれ1回） |
 | `tutorial.auto-start-first-join` | true | 初めて入った人に自動で開始 |
@@ -210,9 +210,9 @@ discord:
 | `/tutorial admin setpoint <名前>` | 今いる場所を地点として登録 |
 | `/tutorial admin delpoint <名前>` | 地点を削除 |
 | `/tutorial admin points` | 地点の一覧と未登録の確認 |
-| `/tutorial admin start <プレイヤー>` | その人のチュートリアルを最初から開始（完了報酬は1人1回） |
+| `/tutorial admin start <プレイヤー>` | その人のミニゲーム案内を最初から開始（完了報酬は1人1回） |
 | `/tutorial admin skip <プレイヤー>` | スキップ扱いにする |
-| `/tutorial admin reset <プレイヤー> [all]` | チュートリアルを未開始に戻す（`all` でミッションも） |
+| `/tutorial admin reset <プレイヤー> [all]` | ミニゲーム案内を未開始に戻す（`all` でミッションも） |
 | `/tutorial admin info <プレイヤー>` | 進み具合・遊んだゲーム・未払い・Discord 連携を表示 |
 | `/tutorial admin tracking` | 今ミニゲームに参加中で計測している人とゲームID |
 | `/tutorial admin links [online] [ページ]` | Discord と連携済みのメンバー一覧（名前順。オンラインは ●、名前・Discord ID・VC 報酬の最終日／今日の回数）。`online` でオンラインの人だけ。ゲーム内は10人ずつ、コンソールは全員。Java 版は Discord ID をクリックでコピー（統合版はクリック不可・ID は表示される） |
@@ -235,7 +235,7 @@ discord:
 
 ## トラブルシューティング
 
-??? failure "初めて入った人なのにチュートリアルが始まらない"
+??? failure "初めて入った人なのにミニゲーム案内が始まらない"
     自動開始は「そのサーバーに初めて入った（`hasPlayedBefore()` が false）」人だけです。旧生活鯖から入っていた人は対象外なので、ログイン時に `/tutorial start` の案内が出ます。手動で始めるときは `/tutorial admin start <プレイヤー>`。
 
 ??? failure "メニューを開いても手順1が進まない"

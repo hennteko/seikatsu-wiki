@@ -75,7 +75,7 @@ nav:
   - 01 ミニゲームメニュー（はじめに）:
       - メニューの使い方: minigamemenu/player.md
   - 02 案内・管理:
-      - チュートリアル: utility/tutorial/player.md
+      - ミニゲーム案内: utility/tutorial/player.md
       - サバイバル案内: utility/survivaltutorial/player.md
       - あだ名: utility/nickname/player.md
   - ⚔️ 03 MMO（まったりMMO）:
@@ -191,7 +191,7 @@ nav:
       - 01 ミニゲームメニュー:
           - ミニゲームメニュー: minigamemenu/op.md
       - 02 案内・管理:
-          - チュートリアル: utility/tutorial/op.md
+          - ミニゲーム案内: utility/tutorial/op.md
           - サバイバル案内: utility/survivaltutorial/op.md
           - あだ名: utility/nickname/op.md
           - 自動バックアップ: utility/mattaribackup/op.md
