@@ -288,4 +288,4 @@ DanmakuRaid の導入・アリーナ設定・看板・弾幕パターン・ボ�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← DanmakuRaid 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

@@ -342,4 +342,4 @@ OP権限を持った状態で、コース付近に立ってコマンドを実行
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← AsureTimer 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

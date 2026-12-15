@@ -186,4 +186,4 @@ Ranking の導入・config・ランキング看板の設置・権限・管理コ
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← Ranking 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

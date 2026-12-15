@@ -355,7 +355,7 @@ Floodgate / Geyser-Spigot 経由の統合版プレイヤーに対応します。
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← 弓人狼 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }
 
 ## 管理ツールの範囲表示
 

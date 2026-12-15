@@ -141,4 +141,4 @@ CustomRailway は次の3つを軸にした鉄道プラグインです。
 ---
 
 [🛠️ OP・運営向けページへ](op.md){ .md-button }
-[← CustomRailway 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

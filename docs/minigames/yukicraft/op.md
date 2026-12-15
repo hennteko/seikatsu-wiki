@@ -305,4 +305,4 @@ Geyser / Floodgate 経由の統合版プレイヤー向けの調整です。
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← Yukicraft 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

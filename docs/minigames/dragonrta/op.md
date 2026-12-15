@@ -296,4 +296,4 @@ DragonRTA も全ミニゲーム共通の改修に対応しています（名前�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← DragonRTA 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

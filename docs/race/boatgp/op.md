@@ -420,4 +420,4 @@ OP権限（`boatgp.admin`）で実行します。走るサーキット自体の�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← マリカー 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

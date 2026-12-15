@@ -212,4 +212,4 @@ prizes:
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← 宝くじ 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

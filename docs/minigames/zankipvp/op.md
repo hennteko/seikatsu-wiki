@@ -266,7 +266,7 @@ OP権限で、設定したい場所に **その場に立って** 以下のコマ
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← Zankipvp 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }
 
 ## 管理ツールの範囲表示
 

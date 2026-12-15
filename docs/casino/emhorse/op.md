@@ -113,4 +113,4 @@ CasinoPlugin の育成馬モジュール（emhorse）の看板・コマンド・
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← EmeraldHorse 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

@@ -204,4 +204,4 @@ NazoQuest（謎解き館）の導入・地点設定・看板・章（chapter.yml
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← NazoQuest（謎解き館） 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

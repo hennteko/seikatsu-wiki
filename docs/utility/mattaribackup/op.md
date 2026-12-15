@@ -146,4 +146,4 @@ LuckPerms のデータベース（`luckperms-h2-v2.mv.db`）は動いている�
 
 ---
 
-[← MattariBackup 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

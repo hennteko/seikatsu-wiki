@@ -145,4 +145,4 @@ EmeraldBank の導入・config・権限・ランキング看板の設置・管�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← EmeraldBank 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

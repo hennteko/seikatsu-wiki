@@ -1,25 +1,12 @@
-# ベッドウォーズ <span class="badge done">公開中</span>
+---
+title: ベッドウォーズ
+search:
+  exclude: true
+---
 
-Minecraft上で **ベッドウォーズ（BedWars）** を再現した **チーム戦PvGミニゲーム** です。最大8色のチームに分かれ、各チームは自分の **ベッド** を守りながら、資源で装備・チーム強化を整えて敵チームを攻めます。**自分のベッドが破壊されると復活できなくなり、全滅したチームから敗退** します。最後まで生き残ったチームの勝利です。
+# ベッドウォーズ
 
-<div class="quick-grid">
-  <div class="quick-card"><span class="label">カテゴリ</span><span class="value">⚔️ チーム対戦</span></div>
-  <div class="quick-card"><span class="label">チーム</span><span class="value">2〜8チーム（有効化した色ぶん・自動振り分け）</span></div>
-  <div class="quick-card"><span class="label">勝利条件</span><span class="value">敵チームのベッドを壊し、全チームを全滅させる</span></div>
-  <div class="quick-card"><span class="label">ソロ</span><span class="value">ソロ防衛・協力防衛（2〜4人）― ソロ専用ステージで、通常戦と同時に遊べる</span></div>
-  <div class="quick-card"><span class="label">対象バージョン</span><span class="value">Paper 1.26.x（api-version 26.1.2）</span></div>
-</div>
+<meta http-equiv="refresh" content="0; url=player.html">
+<script>location.replace("player.html");</script>
 
-!!! success "ベッドウォーズの特徴（資源集め＋建築＋チーム強化）"
-    各チームには **拠点・スポーン・ベッド** があり、拠点の **ジェネレーター** から鉄・金が、フィールド中央の **ダイヤ／エメラルドジェネレーター** から上位資源が自動で湧きます。集めた資源を **アイテムショップ**（村人NPC）で装備・ブロック・消耗品に、**ダイヤ** を **チームアップグレード**（剣・防具・採掘速度・鍛冶場・回復プール・トラップ）に交換して戦います。**自分のベッドがある間は何度でも復活**できますが、破壊されると次にやられたとき脱落（ファイナルキル）です。試合が長引くと **ダイヤ/エメラルドのTier上昇 → 全ベッド崩壊 → サドンデス（ドラゴン出現）** の順にイベントが進行します。
-
-!!! tip "1人でも遊べる：ソロ防衛"
-    `/bedwars solo` またはソロ看板から、**1人で自分のベッドを Mob の波から守る** モードを遊べます。30ウェーブを全滅させるとクリアで、クリアタイム（クリアできなければベッドが壊れるまでの時間）が難易度ごとのランキングに載ります。`/bedwars coop join` で **協力ロビー** に入れば、開始を押したときにロビーの全員（4人まで）で協力して守れます（記録は人数ごと）。ソロ・協力は **ソロ専用ステージ** で動くので、通常戦の試合中でも遊べます。
-
-## ページを選ぶ
-
-[👤 プレイヤー向けページ](player.md){ .md-button .md-button--primary }
-[🛠️ OP・運営向けページ](op.md){ .md-button }
-
-- **プレイヤー向け** … 遊び方、ルール、勝利条件、資源とショップ、ベッド防衛、参加方法、ソロ防衛、協力防衛、コマンド。
-- **OP・運営向け** … 導入手順、設定ツール、チーム/ジェネレーター/ショップ/看板設定、ソロ・協力防衛の設定、config.yml、権限、管理コマンド。
+ページを移動します。移動しないときは [ベッドウォーズのページ](player.md) を開いてください。

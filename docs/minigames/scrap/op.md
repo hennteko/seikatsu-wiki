@@ -429,7 +429,7 @@ Geyser / Floodgate 経由の統合版プレイヤー向けの互換設定です�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← スクラップ 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }
 
 ## 管理ツールの範囲表示
 

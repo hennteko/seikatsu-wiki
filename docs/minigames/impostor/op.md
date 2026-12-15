@@ -343,4 +343,4 @@ Tutorial プラグインの **サーバー Bot** を借りて、試合中の Dis
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← アモアス 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

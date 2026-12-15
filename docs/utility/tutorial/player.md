@@ -118,9 +118,9 @@
     コードは10分で切れて、1回使うと無効になります。マイクラでもう一度 `/tutorial link` と入力して、新しいコードを使ってください。
 
 ??? question "E はどこで確認できる？"
-    カジノの銀行（エメラルドバンク）で確認できます。詳しくは [CasinoPlugin](../../casino/casino-plugin/index.md) のページを見てください。
+    カジノの銀行（エメラルドバンク）で確認できます。詳しくは [CasinoPlugin](../../casino/casino-plugin/player.md) のページを見てください。
 
 ---
 
 [🛠️ OP・運営向けページへ →](op.md){ .md-button }
-[← Tutorial 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

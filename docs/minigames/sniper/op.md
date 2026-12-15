@@ -674,4 +674,4 @@ FFA / TDM 共通の配布・通知は `mode-common` で設定します。
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← スナイパーバトロワ 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

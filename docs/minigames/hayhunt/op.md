@@ -231,4 +231,4 @@ HayHunt（干し草の針さがし）の導入・ロビー／山の設定・看�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← HayHunt 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

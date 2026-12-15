@@ -282,4 +282,4 @@ TwoDTreasure の導入・地点設定・config・看板・権限・管理コマ�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← TwoDTreasure 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

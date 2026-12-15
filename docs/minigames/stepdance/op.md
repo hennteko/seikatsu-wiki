@@ -280,4 +280,4 @@ plugins/StepDance/songs/ に .nbs または .mid（.midi）ファイルを置く
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← ステップダンス（StepDance） 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

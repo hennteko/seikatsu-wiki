@@ -126,4 +126,4 @@ MobBall は **1 種類の捕獲ボール** で、あらゆるモブを「箱詰�
 このプラグインの導入・設定については OP向けページをご覧ください。
 
 [🛠️ OP・運営向けページへ](op.md){ .md-button }
-[← MobBall 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

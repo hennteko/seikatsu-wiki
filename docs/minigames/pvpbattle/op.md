@@ -249,7 +249,7 @@ PvPバトルの導入・地点/看板設定・モード別の設定差分・conf
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← PvPバトル 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }
 
 ## 管理ツールの範囲表示
 

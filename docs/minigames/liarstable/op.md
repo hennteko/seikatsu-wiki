@@ -248,4 +248,4 @@ OP権限（`liarstable.admin`）で実行します。地点・席・テーブル
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← ライアーズテーブル（LiarsTable） 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

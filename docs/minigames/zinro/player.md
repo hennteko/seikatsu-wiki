@@ -199,4 +199,4 @@ Minecraft上で人狼ゲームを遊ぶミニゲームです。昼は議論と�
 このゲームの設定・導入については OP向けページをご覧ください。
 
 [🛠️ OP・運営向けページへ](op.md){ .md-button }
-[← Zinro 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

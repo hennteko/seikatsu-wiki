@@ -208,4 +208,4 @@ boolean EmeraldAPI.isReady ()
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← CustomVehicles 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

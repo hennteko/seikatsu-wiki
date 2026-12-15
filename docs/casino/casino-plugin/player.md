@@ -84,4 +84,4 @@ CasinoPlugin には **銀行** と **10のゲーム** が入っています。
 このプラグインの導入・設定については OP向けページをご覧ください。
 
 [🛠️ OP・運営向けページへ](op.md){ .md-button }
-[← CasinoPlugin 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

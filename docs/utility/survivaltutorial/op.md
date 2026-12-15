@@ -96,4 +96,4 @@ SurvivalTutorial の導入・本文の変え方・管理メニュー・config・
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← SurvivalTutorial 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

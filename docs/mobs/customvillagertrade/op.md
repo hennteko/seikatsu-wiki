@@ -224,4 +224,4 @@ debug: false
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← CustomVillagerTrade 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

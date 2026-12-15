@@ -311,4 +311,4 @@
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← 鳥人間コンテスト 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

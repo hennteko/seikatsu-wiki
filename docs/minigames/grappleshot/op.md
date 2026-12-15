@@ -237,4 +237,4 @@ GrappleShot の導入・ロビー／各モードのスポーン・アイテム�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← GrappleShot 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

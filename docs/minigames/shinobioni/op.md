@@ -277,4 +277,4 @@ OP権限（`shinobioni.admin`）で、設定したい場所に **立って** 実
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← シノビ鬼（ShinobiOni） 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

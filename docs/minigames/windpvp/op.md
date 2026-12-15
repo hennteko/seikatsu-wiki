@@ -277,4 +277,4 @@
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← ウインドPvP 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

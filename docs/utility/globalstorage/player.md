@@ -145,4 +145,4 @@ GUI は 6 行 54 スロットで、上 5 行（45 スロット）にアイテム
 このプラグインの導入・設定については OP 向けページをご覧ください。
 
 [🛠️ OP・運営向けページへ](op.md){ .md-button }
-[← GlobalStorage2 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

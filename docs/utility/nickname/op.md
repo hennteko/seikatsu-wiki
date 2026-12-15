@@ -18,7 +18,7 @@
 | 権限ノード | `nickname.use`（既定全員）・`nickname.color`（全員）・`nickname.free`（OP）・`nickname.admin`（OP） |
 
 !!! note "ミニゲームではなくユーティリティ"
-    Nickname はミニゲームではなく、サーバー全体の **あだ名（表示名）** を扱うユーティリティです。有料の変更の支払いは [CasinoPlugin](../../casino/casino-plugin/index.md) の **E 残高** から引き落とします（CasinoPlugin が無い・止まっている間は有料の変更だけできません）。
+    Nickname はミニゲームではなく、サーバー全体の **あだ名（表示名）** を扱うユーティリティです。有料の変更の支払いは [CasinoPlugin](../../casino/casino-plugin/player.md) の **E 残高** から引き落とします（CasinoPlugin が無い・止まっている間は有料の変更だけできません）。
 
 ## 導入手順
 
@@ -126,4 +126,4 @@
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← Nickname 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

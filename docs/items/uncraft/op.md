@@ -179,4 +179,4 @@ GUIは1段9スロットの `Inventory`（タイトル：白＋太字「アンク
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← Uncraft2 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

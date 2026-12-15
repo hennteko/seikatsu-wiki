@@ -437,4 +437,4 @@ FishingPointBattle の導入・エリア設定・config・権限・管理コマ�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← FishingPointBattle 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

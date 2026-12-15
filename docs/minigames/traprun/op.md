@@ -257,4 +257,4 @@ TrapRun の導入・ステージ設定・看板・config・アイテム・権限
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← TrapRun 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

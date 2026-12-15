@@ -301,7 +301,7 @@
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← オーバークック 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }
 
 ## 管理ツールの範囲表示
 

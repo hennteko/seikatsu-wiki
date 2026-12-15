@@ -385,4 +385,4 @@ Geyser / Floodgate 経由の統合版（Bedrock）プレイヤー向けの設定
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← 異能バトル 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

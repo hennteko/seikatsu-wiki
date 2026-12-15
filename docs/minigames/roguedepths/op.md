@@ -308,4 +308,4 @@ RogueDepths の導入・ロビー設定・看板・専用ワールド・config�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← RogueDepths 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

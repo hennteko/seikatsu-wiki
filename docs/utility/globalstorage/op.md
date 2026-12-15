@@ -158,4 +158,4 @@ GUI 最下行のカテゴリボタンは、`Material` 名と `material.isEdible(
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← GlobalStorage2 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

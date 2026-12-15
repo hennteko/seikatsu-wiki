@@ -172,4 +172,4 @@ Uncraft2 は **サーバーの登録レシピを走査** し、次の条件を�
 このプラグインの設定・導入については OP向けページをご覧ください。
 
 [🛠️ OP・運営向けページへ](op.md){ .md-button }
-[← Uncraft2 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

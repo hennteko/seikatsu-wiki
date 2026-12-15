@@ -331,7 +331,7 @@ OP権限（`colortag.admin`）で、設定したい場所に **立って／対�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← Irooni 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }
 
 ## 管理ツールの範囲表示
 

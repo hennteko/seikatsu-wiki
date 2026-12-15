@@ -334,4 +334,4 @@ CasinoPlugin の `plugin.yml` で宣言されている競馬の権限ノード�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← 競馬 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

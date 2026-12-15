@@ -130,4 +130,4 @@ N×N の盤面は N 個の色エリアに分かれています。N 匹のネコ�
 このゲームの設定・導入については OP向けページをご覧ください。
 
 [🛠️ OP・運営向けページへ](op.md){ .md-button }
-[← ネコマス（Nekomasu） 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

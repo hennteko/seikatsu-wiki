@@ -316,4 +316,4 @@ RedstoneMover の導入・可動体の設定・`config.yml`・権限・管理コ
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← RedstoneMover 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

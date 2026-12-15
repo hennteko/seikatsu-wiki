@@ -64,4 +64,4 @@ CustomVillagerTrade で登録された村人は、運営が **取引内容・職
 設定・配置は OP向けページを参照してください。
 
 [🛠️ OP・運営向けページへ](op.md){ .md-button }
-[← CustomVillagerTrade 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

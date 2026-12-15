@@ -168,4 +168,4 @@ CustomRailway の導入・`config.yml`・権限・管理コマンド・トラブ
 ---
 
 [👤 プレイヤー向けページへ](player.md){ .md-button }
-[← CustomRailway 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

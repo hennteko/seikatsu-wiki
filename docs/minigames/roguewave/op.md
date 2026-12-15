@@ -336,4 +336,4 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← RogueWave 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

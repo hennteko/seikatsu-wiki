@@ -313,4 +313,4 @@ CasinoPlugin の導入・共通設定・モジュール構成・権限・コマ�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← CasinoPlugin 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

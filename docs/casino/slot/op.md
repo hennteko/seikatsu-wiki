@@ -233,4 +233,4 @@ OPは抽選を待たずに手動で開始・終了できます（`casino.admin` 
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← スロット 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

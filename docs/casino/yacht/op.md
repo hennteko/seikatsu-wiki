@@ -148,4 +148,4 @@ modules:
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← ヨット 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

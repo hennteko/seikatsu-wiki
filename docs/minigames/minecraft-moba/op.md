@@ -377,7 +377,7 @@ MinecraftMOBA の導入・マップ設定・config・権限・管理コマンド
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← MinecraftMOBA 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }
 
 ## 管理ツールの範囲表示
 

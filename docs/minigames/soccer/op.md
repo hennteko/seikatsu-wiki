@@ -246,4 +246,4 @@
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← スライムサッカー 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

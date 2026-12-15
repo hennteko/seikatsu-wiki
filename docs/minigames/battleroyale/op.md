@@ -343,4 +343,4 @@ plugin.yml には次の2つの権限が定義されています。コード上�
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← Battleroyale 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

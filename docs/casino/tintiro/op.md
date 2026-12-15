@@ -242,4 +242,4 @@
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← チンチロ 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

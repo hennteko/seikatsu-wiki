@@ -371,4 +371,4 @@ room2「会場2」 用途:ソロ 優先:2 最大:全体(6人) 30x30 6層
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← Tntran 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }

@@ -540,4 +540,4 @@ BedWarsPlugin の導入・チーム/ジェネレーター/ショップ/看板の
 ---
 
 [← 👤 プレイヤー向けページへ](player.md){ .md-button }
-[← ベッドウォーズ 概要へ](index.md){ .md-button }
+[🏠 ホームへ戻る](../../index.md){ .md-button }
