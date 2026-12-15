@@ -218,6 +218,9 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 | `coop.boss-hp-per-extra-player` | 0.25 | 5人目から、1人増えるごとにボスのHPを増やす割合 |
 | `lobby.weapon-menu-on-join` | true | ロビーに入ったとき武器を選ぶ画面を自動で開く |
 
+!!! note "アイテムの並び（0.7.0〜）"
+    `loadout.yml`・`weapons.yml` の `slot`・`skill-slot`・`perk-selector-slot` は **最初の並び** です。プレイヤーが並びを変えると、本人の並びが優先されます（`data/progress/<UUID>.yml` の `layouts`）。
+
 !!! note "0.6.0 で変わった設定"
     `wave.hp-per-wave`（1ウェーブごとのHP）は無くなり、`wave.hp-per-step`（5ウェーブごと）に変わりました。更新時に自動で引き継ぎます（前の値 × 5）。`coop.max-players` は、前の既定値の 4 のままだったときだけ 16 に変わります。
 
@@ -268,6 +271,7 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 | `/rw start [solo\|daily\|weekly\|coop]` | 開始（プレイヤーが自分で実行。コンソール・コマンドブロックからは開始しません） |
 | `/rw coopjoin` / `/rw coopleave` | 協力待機に入る／抜ける |
 | `/rw job [武器]` | 武器を選ぶ |
+| `/rw layout [reset]` | アイテムの並びを変える（武器ごとに記録。`reset` で最初の並び） |
 | `/rw top [solo\|weekly\|daily\|rule\|coop\|coopweekly]` | ランキング |
 | `/rw stats` / `/rw status` | 自分の記録／設定状況 |
 
@@ -278,7 +282,7 @@ RogueWave の導入・アリーナ設定・看板・アリーナの複製・conf
 | `roguewave.admin` | OP | セットアップ・看板設置・管理ツール・管理メニュー・アリーナ管理・`stop`・`reload`・`lobbyfix`・ランキング管理・`setweeklyrule` など管理系すべて |
 
 !!! info "権限不要で全員が使えるコマンド"
-    `/rw join`・`/rw leave`・`/rw start`・`/rw coopjoin`・`/rw coopleave`・`/rw status`・`/rw top`・`/rw stats`・`/rw job` は権限チェックがなく、全プレイヤーが使えます。`start` はプレイヤーが自分で遊ぶゲームのため、コンソール・コマンドブロックからは開始しません。
+    `/rw join`・`/rw leave`・`/rw start`・`/rw coopjoin`・`/rw coopleave`・`/rw status`・`/rw top`・`/rw stats`・`/rw job`・`/rw layout` は権限チェックがなく、全プレイヤーが使えます。`start` はプレイヤーが自分で遊ぶゲームのため、コンソール・コマンドブロックからは開始しません。
 
 ## 設定ファイル
 
