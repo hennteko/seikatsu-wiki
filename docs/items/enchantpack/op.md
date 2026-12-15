@@ -7,12 +7,15 @@
 | 項目 | 値 |
 |---|---|
 | 正式名称 | エンチャントプラス（2.0.0 で「エンチャントパック」から変更） |
-| バージョン | 2.0.0 |
+| バージョン | 2.0.1 |
 | プラグイン名・データフォルダ | `EnchantPack`（前のまま。設定とアイテムを引き継ぐため） |
 | メインコマンド | `/enchantplus`（エイリアス `/エンチャントプラス`・`/エンチャントパック`・`/enchantpack`・`/ep`・`/eanvil`・`/customenchants`・`/cenchants`） |
 | そのほかのコマンド | `/enchant`（エイリアス `/customenchant`）・`/enchantvillager`（エイリアス `/evillager`・`/enchantmerchant`） |
 | 設定ファイル | `plugins/EnchantPack/config.yml` |
 | 前提プラグイン | なし（LuckPerms・Floodgate・Geyser があれば使う） |
+
+!!! info "2.0.1 で変わったこと"
+    経験値取得倍率が、敵を倒したとき・ブロックを掘ったとき・釣りのときに二重にかかっていた不具合を直しました。経験値を受け取るときに1回だけ、設定どおりの割合で増えます（端数は、その割合の確率で1増えます）。
 
 !!! info "2.0.0 で変わったこと"
     - **EnchantPlus（19種）と CustomEnchants（6種）の2つのモジュールを1つにまとめました。** CustomEnchants の6種は EnchantPlus と同じ名前・同じ ID の弱い版だったため、EnchantPlus の方に統一しています。
