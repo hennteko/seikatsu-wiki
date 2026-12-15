@@ -9,12 +9,12 @@
 | 項目 | 値 |
 |---|---|
 | プラグイン名 | CookieWorks |
-| バージョン | 0.5.0（pom.xml） |
+| バージョン | 0.8.0（pom.xml） |
 | メインコマンド | `/cookie`（別名 `/ck`・`/クッキー工房`・`/クッキー`） |
 | api-version | 26.1.2 |
 | depend | `MiniGameMenu`（管理メニュー・管理ツール・告知・共通の初期スポーン） |
 | softdepend | `floodgate` / `Geyser-Spigot`（統合版対応） |
-| 設定ファイル | `config.yml`・`buildings.yml`（施設）・`upgrades.yml`（強化）・`heaven.yml`（天界の強化）・`achievements.yml`（実績）・`messages.yml`（文言） |
+| 設定ファイル | `config.yml`・`buildings.yml`（施設）・`upgrades.yml`（強化）・`heaven.yml`（天界の強化）・`galaxy.yml`（銀河の強化）・`trials.yml`（試練の周回）・`achievements.yml`（実績）・`messages.yml`（文言） |
 | プレイヤーデータ | `plugins/CookieWorks/playerdata/<UUID>.yml`（1人1ファイル） |
 | 権限ノード | `cookieworks.admin`（既定OP） |
 
@@ -121,13 +121,19 @@
 | `golden.effects.click-frenzy.*` | 重み10・13秒・×777 | 黄金の手（1クリックの枚数 ×倍率） |
 | `golden.effects.star-shower.*` | 重み5・30秒・×15 | 星降り（天界の強化「金色の予感Ⅱ」を買った人だけ） |
 | `achievement.bonus-per-achievement` | 0.01 | 実績1つあたりの毎秒の枚数のボーナス（+1%） |
-| `prestige.threshold` | 1.0e14 | 今回の周回でこの枚数以上焼くと転生できる（100兆） |
+| `prestige.thresholds` | 1.0e9・1.0e10・1.0e12 | 転生ライン（今回の周回で何枚焼くと転生できるか）。上から1回目・2回目・3回目 |
+| `prestige.threshold-growth` | 10 | リストより後の転生ラインは、1回ごとにこの倍率で増える |
 | `prestige.bonus-per-shard` | 0.10 | 星のかけら1個あたりの毎秒の枚数のボーナス（+10%） |
-| `prestige.shard-unit` / `shard-exponent` | 1.0e14 / 0.3333 | 星のかけら＝(これまでの合計 ÷ unit) の exponent 乗（3乗根） |
-| `prestige.sugar-unit` / `sugar-exponent` | 1.0e12 / 0.5 | 星の砂糖＝(これまでの合計 ÷ unit) の exponent 乗（平方根） |
+| `prestige.shard-unit` / `shard-exponent` | 1.0e9 / 0.3333 | 星のかけら＝(前の銀河転生からの合計 ÷ unit) の exponent 乗（3乗根） |
+| `prestige.sugar-unit` / `sugar-exponent` | 1.0e8 / 0.5 | 星の砂糖＝(前の銀河転生からの合計 ÷ unit) の exponent 乗（平方根） |
 | `prestige.effects.title` / `sound` / `particles` | true | 転生したときの演出（本人だけ） |
+| `galaxy.unit` / `exponent` | 1.0e24 / 0.1 | 銀河のかけら＝(前の銀河転生からの合計 ÷ unit) の exponent 乗。unit の枚数から銀河転生できる |
+| `galaxy.bonus-per-shard` | 0.10 | もらった銀河のかけらの合計1個につき、全施設の生産が増える割合 |
+| `galaxy.auto-building-seconds` | 5 | 銀河の強化「棟梁のロボット」が施設を買う間隔（秒） |
+| `trial.min-prestiges` | 10 | 試練の周回に挑めるようになる転生回数（銀河転生をまたいだ合計） |
 | `display.style` | ja | 数字の表示（ja＝万・億・兆… ／ en＝K・M・B…） |
 | `display.star-symbol` | ☆ | ☆の記号（統合版で出ないときは `*` などに） |
+| `display.galaxy-symbol` | ◆ | 銀河のかけらの合計の前に付く記号 |
 | `hotbar.cookie-looks` | 0:BROWN_DYE ほか | ホットバー1枠目のクッキーの見た目（転生回数 → アイテム。食べられる物・置ける物は不可） |
 | `save.interval-seconds` | 30 | プレイヤーデータを書き込む間隔（秒） |
 
@@ -139,14 +145,19 @@
 
 | ファイル | 中身 | 主な項目 |
 |---|---|---|
-| `buildings.yml` | 施設（既定13種） | `name`・`icon`・`price`（基本の値段）・`cps`（1つあたりの毎秒の枚数）・`requires`（先に持つ施設）・`prestige`（必要な転生回数）・`description` |
-| `upgrades.yml` | 強化（既定113個） | `type`：building（施設×）・click（クリック×）・click-cps（毎秒の枚数の〇%をクリックに足す）・global（全体+%）・idle（放置+%）・golden-interval・golden-duration ／ `require`：building・clicks・baked・golden ＋ `amount` |
-| `heaven.yml` | 天界の強化（既定14個・星の砂糖で買う） | `cost`・`requires`・`type`：start-cookies・start-buildings・keep-clicks・heirloom・discount・idle（`hours` も）・golden-interval・star-shower・achievement ／ `timing`（now／next。説明の表示用） |
-| `achievements.yml` | 実績（既定37個） | `type`：baked-all・cps・clicks・buildings・golden・prestige・heaven・building ＋ `amount`（`target`） |
+| `buildings.yml` | 施設（既定18種） | `name`・`icon`・`price`（基本の値段）・`cps`（1つあたりの毎秒の枚数）・`requires`（先に持つ施設）・`prestige`（必要な転生回数）・`galaxy`（必要な銀河転生の回数）・`description` |
+| `upgrades.yml` | 強化（既定214個） | `type`：building（施設×）・click（クリック×）・click-cps（毎秒の枚数の〇%をクリックに足す）・global（全体+%）・idle（放置+%）・golden-interval・golden-duration ／ `require`：building・clicks・baked・golden ＋ `amount` |
+| `heaven.yml` | 天界の強化（既定240個・星の砂糖で買う） | `cost`・`requires`・`type`（効果の種類。一覧はファイルの先頭）・`value`・`target` ／ `timing`（now／next。説明の表示用） |
+| `galaxy.yml` | 銀河の強化（既定36個・銀河のかけらで買う） | `cost`・`requires`・`type`（cps-mult・keep-heaven・auto-building など。一覧はファイルの先頭）・`value` |
+| `trials.yml` | 試練の周回（既定27個） | `goal`（この周回で焼く枚数）・`requires`・`rules`（no-click・max-kinds・no-upgrades・no-golden・price-growth・max-owned・no-heaven・no-shards・time-limit。組み合わせ可）・`reward`（効果の種類は galaxy.yml と同じ）・`value` |
+| `achievements.yml` | 実績（既定69個） | `type`：baked-all・cps・clicks・buildings・golden・prestige・heaven・building・galaxy・trial ＋ `amount`（`target`） |
+
+!!! note "0.7.5 より前から遊んでいる人のデータ"
+    0.8.0 への更新で、進み具合はそのまま引き継がれます。前の版に戻した場合、0.8.0 で増えた分（銀河のかけら・達成した試練など）は次の保存で消えます。
 
 ## ランキング
 
-共通のランキング画面（歴代／今月）。`/cookie ranking` かランキング看板で開きます。種類は「焼いたクッキー（合計）」「星のかけら（合計）」「毎秒の枚数（最高）」です。
+共通のランキング画面（歴代／今月）。`/cookie ranking` かランキング看板で開きます。種類は「焼いたクッキー（合計）」「星のかけら（合計）」「毎秒の枚数（最高）」「銀河のかけら（合計）」です。
 
 ```text title="ランキングを消す（プレイヤー1人、または all で全員）"
 /cookie ranking reset <プレイヤー|all>
@@ -162,6 +173,10 @@
 
 ```text title="星の砂糖を変更（補填・テスト用）"
 /cookie setsugar <プレイヤー> <数>
+```
+
+```text title="使える銀河のかけらを変更（補填・テスト用。合計より多くすると合計も増える）"
+/cookie setgalaxy <プレイヤー> <数>
 ```
 
 ```text title="プレイヤーデータを最初からにする（5秒以内に2回実行で確定。元に戻せません）"
@@ -183,6 +198,7 @@
 | `/cookie ranking reset <プレイヤー\|all>` | ランキングを消す |
 | `/cookie setcookies <プレイヤー> <枚数>` | 所持枚数を変更 |
 | `/cookie setsugar <プレイヤー> <数>` | 星の砂糖を変更 |
+| `/cookie setgalaxy <プレイヤー> <数>` | 使える銀河のかけらを変更 |
 | `/cookie resetplayer <プレイヤー>` | プレイヤーデータを最初からにする |
 
 ## プレイヤー用コマンド
