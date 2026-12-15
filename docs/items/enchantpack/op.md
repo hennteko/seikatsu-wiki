@@ -1,300 +1,120 @@
 <div class="audience-banner op">🛠️ OP・運営向けページ — 運営スタッフ向けの導入・設定情報です。遊び方は <a href="player.html">👤 プレイヤー向けページ</a> をご覧ください。</div>
 
-# EnchantPack ― OP・運営ガイド { .page-op #enchantpack-op }
+# エンチャントプラス ― OP・運営ガイド { .page-op #enchantpack-op }
 
-EnchantPack の導入・共通設定（`config.yml`）・モジュール構成（`modules/*.yml`）・統合管理コマンド・権限・移行手順・トラブルシューティングをまとめます。各モジュールの個別仕様の細部は、必要に応じて旧 EnchantPlus / CustomEnchants の WIKI ページも参照してください。
-
-## 基本情報
+## 概要
 
 | 項目 | 値 |
 |---|---|
-| プラグイン名 | EnchantPack |
-| バージョン | 1.0.0 |
-| api-version | 26.1.2 |
-| メインクラス | `jp.henry.enchantpack.EnchantPack` |
-| 構成 | 2モジュール（enchantplus / customenchants） |
-| softdepend | CasinoPlugin, LuckPerms |
-| 設定ファイル | `plugins/EnchantPack/config.yml` ＋ `plugins/EnchantPack/modules/<id>.yml` |
+| 正式名称 | エンチャントプラス（2.0.0 で「エンチャントパック」から変更） |
+| バージョン | 2.0.0 |
+| プラグイン名・データフォルダ | `EnchantPack`（前のまま。設定とアイテムを引き継ぐため） |
+| メインコマンド | `/enchantplus`（エイリアス `/エンチャントプラス`・`/エンチャントパック`・`/enchantpack`・`/ep`・`/eanvil`・`/customenchants`・`/cenchants`） |
+| そのほかのコマンド | `/enchant`（エイリアス `/customenchant`）・`/enchantvillager`（エイリアス `/evillager`・`/enchantmerchant`） |
+| 設定ファイル | `plugins/EnchantPack/config.yml` |
+| 前提プラグイン | なし（LuckPerms・Floodgate・Geyser があれば使う） |
 
-!!! info "統合プラグインです"
-    EnchantPack は、旧 **EnchantPlus**（カスタム金床GUI ＋ 19種の独自エンチャント）と旧 **CustomEnchants**（村人取引で配布される6種の別系統独自エンチャント）を1つの jar に統合した新プラグインです。`ModuleRegistry` パターン（TerrainTools / CasinoPlugin / MobBall と同様）で、`config.yml` の `modules.<id>.enabled` を見て有効なモジュールだけを起動します。あるモジュールの起動に失敗しても他のモジュールは動き続ける設計です。**旧2プラグインのコマンド・権限ノード・既存配布済みアイテムはすべてそのまま動作します**。
+!!! info "2.0.0 で変わったこと"
+    - **EnchantPlus（19種）と CustomEnchants（6種）の2つのモジュールを1つにまとめました。** CustomEnchants の6種は EnchantPlus と同じ名前・同じ ID の弱い版だったため、EnchantPlus の方に統一しています。
+    - 通常の金床でも付与・強化できるようにしました。
+    - エンチャントのレベルの上限をなくしました（バニラのエンチャントも上限を超えられます）。
+    - ノックバック耐性を、名前どおりノックバックを減らす効果に直しました（前は受けるダメージを減らす効果で、合計レベル9以上でほとんどのダメージを受けなくなっていました）。
+    - アイテムを拾うと、飲んだポーションやビーコンの効果が消える不具合を直しました。
+    - エンチャントの効果は、権限を設定しなくても全員に出ます。
+    - 普通の村人に取引を足すのをやめ、本を売るのはエンチャント商人だけにしました。
 
-## 導入手順
+## コマンド
 
-1. ビルドした `EnchantPack-1.0.0.jar` をサーバーの `plugins/` フォルダに配置する。
-2. （既存サーバーから移行する場合）`plugins/EnchantPlus*.jar` と `plugins/CustomEnchants*.jar` を削除する。
-3. サーバーを起動すると `plugins/EnchantPack/config.yml` と `plugins/EnchantPack/modules/{enchantplus,customenchants}.yml` が自動生成される。
-4. `config.yml` の `modules:` ブロックで、使いたいモジュールだけを `enabled: true` にする。
-5. 各モジュールの個別設定（エンチャントごとの最大Lv・基礎値・村人取引設定など）は `modules/<id>.yml` を編集する。
-6. 設定を変更したら、共通部分は `/enchantpack reload`、各モジュールの config は `/enchant reload`（EnchantPlus）／`/customenchants reload`（CustomEnchants）で再読み込みする。
+| コマンド | 権限 | 説明 |
+|---|---|---|
+| `/enchantplus help` | 全員 | コマンドの一覧 |
+| `/enchantplus list` | 全員 | エンチャントの一覧（OP には ID も表示） |
+| `/enchantplus status` | 全員 | 設定状況 |
+| `/enchantplus gui` | `enchantplus.command.gui` | 専用の画面を開く（`/eanvil` でも開く） |
+| `/enchantplus give <プレイヤー> <エンチャント> <レベル>` | `enchantplus.command.give` | 本を渡す（エンチャントは ID でも日本語名でもよい） |
+| `/enchantplus portableanvil [プレイヤー]` | `enchantplus.command.give` | ポータブル金床を渡す |
+| `/enchantplus villager` | `enchantplus.villager.summon` | 立っている場所にエンチャント商人を置く（`/enchantvillager` でも置ける） |
+| `/enchantplus reload` | `enchantplus.command.reload` | `config.yml` の再読み込み |
 
-## config.yml（共通）
+ほかの人に渡すときは `enchantplus.command.give.others` も必要です。前の打ち方（`/enchant give …`・`/customenchants give …` など）もそのまま使えます。
 
-`config.yml` は **全体設定とモジュール有効フラグのみ** を扱います。エンチャント個別の設定は `modules/<id>.yml` に分離されています。
-
-```yaml
-modules:
-  enchantplus:
-    enabled: true
-  customenchants:
-    enabled: true
-
-debug:
-  verbose: false
-```
+## config.yml
 
 | キー | 既定値 | 説明 |
 |---|---|---|
-| `modules.enchantplus.enabled` | `true` | EnchantPlus モジュール（カスタム金床GUI + 19種エンチャント + `/enchant` `/enchantvillager`）の有効化フラグ |
-| `modules.customenchants.enabled` | `true` | CustomEnchants モジュール（PDC ベースの独自エンチャント6種 + 村人取引注入 + `/customenchants`）の有効化フラグ |
-| `debug.verbose` | `false` | 詳細ログ出力（現状未使用、将来拡張用） |
+| `gui-title` | `§5エンチャントプラス` | 専用の画面の題名 |
+| `anvil.java-click` | `normal` | Java版の金床の右クリック（`normal` 通常の金床／`custom` 専用の画面）。しゃがむともう片方 |
+| `anvil.bedrock-click` | `custom` | 統合版の金床のタップ（同上） |
+| `anvil.cost-per-level` | 2 | 合わせる費用（2つのアイテムのエンチャントのレベルの合計 × この数） |
+| `anvil.max-cost` | 39 | 費用の上限。40以上にすると、Java版の金床に「コストが高すぎます」と出る |
+| `anvil.no-too-expensive` | true | 通常の金床で「コストが高すぎます」にしない（全部のアイテムが対象） |
+| `anvil.vanilla-over-limit` | true | バニラのエンチャントも上限を超えて強くできる |
+| `anvil.vanilla-level-caps.<ID>` | `quick_charge: 5` | バニラのエンチャントの個別の上限（書いていないものは255） |
+| `portable-anvil.enabled` | true | ポータブル金床を使えるようにする |
+| `merchant.enabled` | true | エンチャント商人の取引 |
+| `merchant.emerald-cost` | 64 | 本1冊の値段（64まで） |
+| `merchant.enchant-level` | 1 | 売る本のレベル |
+| `enchantments.<ID>.enabled` | true | そのエンチャントを使う（false にすると効果が出ず、商人も売らない） |
+| `enchantments.<ID>.per-level` | 種類ごと | レベル1ごとの効果（段差・範囲・経験値・ノックバック・防御力・棘） |
+| `enchantments.<ID>.levels-per-tier` | 種類ごと | 効果が1段階上がるのに必要なレベル（ポーション型の効果） |
+| `enchantments.<ID>.max-tier` | 種類ごと | 効果の段階の上限。レベルはこれより上げられる |
+| `enchantments.absorption.recharge-seconds` | 15 | 黄色いハートが戻るまでの秒数（ダメージを受けなくなってから） |
+| `enchantments.thorns.chance-per-level` | 5.0 | レベル1ごとの、跳ね返す確率（%） |
+| `enchantments.item_repair.levels-per-point` | 5 | 20秒ごとに直る量が1増えるのに必要なレベル |
+| `debug` | false | 調査用 |
 
-!!! tip "モジュールの ON / OFF"
-    `enabled: false` にしたモジュールは onEnable が呼ばれず、コマンド・リスナーも一切登録されません。「片方だけ動かしたい」運用にも対応できます。両方 `true` が標準構成です。
+ID：`movement_speed`・`jump_boost`・`slow_falling`・`step_height`・`night_vision`・`water_breathing`・`mining_speed`・`block_range`・`luck`・`experience_multiplier`・`knockback_resistance`・`fire_resistance`・`regeneration`・`absorption`・`armor_toughness`・`thorns`・`item_repair`・`invisibility`・`saturation`
+
+!!! warning "max-tier を上げすぎないでください"
+    移動速度は速くしすぎると、サーバーに引き戻されてガタガタ動きます。再生能力は6段階より上げても速さは変わりません。
 
 !!! info "設定ファイルの自動更新"
-    起動時に、サーバー上の `config.yml` と `modules/enchantplus.yml`・`modules/customenchants.yml`（各モジュールの読み込み時） を jar 内の最新版と突き合わせ、**足りない項目だけ** を既定値＋コメント付きで自動追記します（設定済みの値は変えません。追記したときは更新前を同じ場所の `.bak` に保存し、コンソールに追記した項目を出します）。一度追記した項目を運営が消した場合は、次回から復活させません（記録: `.config-update-state.yml`）。プラグインを更新しても設定ファイルを消して作り直す必要はありません（2026-11-07 から）。
+    起動時に、足りない項目だけを既定値とコメント付きで `config.yml` に追加します（今の値は変えません。更新前は `config.yml.bak` に保存し、追加した項目をコンソールに出します）。
 
-## enchantplus モジュール（`modules/enchantplus.yml`）
+    1.0.0 から上げたときは、`modules/enchantplus.yml` で既定値から変えていた設定（エンチャントの有効・無効、商人の値段、段差・範囲・経験値の効果量など）を `config.yml` に引き継ぎます。前の `max_level` は、上限がなくなったので引き継ぎません。`modules/` の2つのファイルはもう使いませんが、前の版に戻すときのために残しています。
 
-旧 `plugins/EnchantPlus/config.yml` と **完全互換** です。既存設定はそのままリネームコピーで移行できます。
+## エンチャント商人
 
-### GUI・金床設定
+- 置きたい場所に立って `/enchantplus villager` を実行します。商人は動かず、消えません。
+- 前に置いたエンチャント商人は、話しかけると品ぞろえと値段が今の設定に変わります。
+- 前の CustomEnchants の取引は、話しかけたときに片付けます。**名前の付いた村人** は運営が置いたお店とみなして本だけを新しい本に替え、**名前の無い村人** からは取引を消します。
 
-| キー | 既定値 | 説明 |
+## 前の版のアイテム
+
+- CustomEnchants の本・防具は、同じレベルのエンチャントプラスとして読みます。持ち物に入っているものは、ログインしたときや画面を閉じたときに新しい形へ書き直します。チェストの中のものは、取り出したときに書き直します。
+- 両方のエンチャントが付いていた防具は、高い方のレベルになります。
+- 1.0.0 に戻しても、書き直したアイテムは EnchantPlus のエンチャントとして使えます。
+
+## 権限
+
+| 権限 | 既定 | 説明 |
 |---|---|---|
-| `gui-title` | `§6§lEnchantPlus` | カスタム金床GUIのタイトル |
-| `cost-multiplier` | 5 | コスト倍率（現状未使用） |
-| `allow-all-players` | true | 全プレイヤーへの使用許可フラグ |
-| `debug` | false | デバッグログの出力 |
+| `enchantplus.gui.use` | 全員 | 金床の右クリックで専用の画面を開く |
+| `enchantplus.gui.unlimited` | なし | 専用の画面で合わせる費用が0になる |
+| `enchantplus.command.*` | OP | 運営コマンド |
+| `enchantplus.command.use` | OP | `/enchant` を使う |
+| `enchantplus.villager.summon` | OP | エンチャント商人を置く |
+| `enchantplus.enchant.<ID>` | 全員 | そのエンチャントの効果（LuckPerms で false にした人には出ない） |
+| `enchantplus.player`・`enchantplus.moderator`・`enchantplus.admin` | なし | まとめて付ける用（前の設定がそのまま使える） |
 
-### 金床クリック（`anvil-click`）
+`enchantpack.admin`・`customenchants.admin`・`customenchants.trade` は使わなくなりました。
 
-| キー | 既定値 | 説明 |
-|---|---|---|
-| `anvil-click.enabled` | true | 金床ブロックの右クリックでGUIを開く |
-| `anvil-click.require-permission` | true | `enchantplus.gui.use` 権限を必須にする |
-| `anvil-click.allow-vanilla-on-sneak` | true | スニーク中はバニラの金床GUIを開く |
+## 統合版で見え方が変わること
 
-### ポータブル金床（`portable-anvil`）
+- 通常の金床は、統合版のアプリが自分で結果を計算するため、独自エンチャントや上限を超えたレベルのできあがりが表示されないことがあります。統合版は、タップで開く専用の画面を標準にしています。
+- 段差上限解除・ブロック探索範囲は、統合版では効かない、または見え方が変わることがあります。
+- 上限を超えたバニラのエンチャントは、レベルの表示がおかしくなることがあります（効果は出ます）。
 
-| キー | 既定値 | 説明 |
-|---|---|---|
-| `portable-anvil.enabled` | true | ポータブル金床アイテム機能の有効化 |
-| `portable-anvil.require-permission` | true | `enchantplus.gui.use` 権限を必須にする |
+## 困ったとき
 
-### 村人取引（`villager_trades`）
+??? failure "効果が出ない"
+    `/enchantplus list` で、そのエンチャントが無効になっていないか確認してください。LuckPerms で `enchantplus.enchant.<ID>` を false にしていると効きません。
 
-| キー | 既定値 | 説明 |
-|---|---|---|
-| `villager_trades.enabled` | true | エンチャント商人の取引機能 |
-| `villager_trades.emerald_cost` | 64 | 取引に必要なエメラルド数 |
-| `villager_trades.enchant_level` | 1 | 取引で入手できるエンチャント本のレベル |
+??? failure "金床で結果が出ない"
+    右に置いた本のレベルが、付いているレベルより低いと結果は出ません。道具や武器に付けられるのはアイテム修理だけです。
 
-### エンチャント個別設定（`enchantments`）
-
-19種類のエンチャントが `enchantments.<ID>` に並びます。各エンチャントは次の4キーを持ちます。
-
-| キー | 説明 |
-|---|---|
-| `enabled` | エンチャントの有効／無効 |
-| `max_level` | 最大レベル（全エンチャント既定値 25） |
-| `base_value` | レベルごとの効果量（エンチャントごとに異なる） |
-| `bedrock_compatible` | 統合版（Geyser/Bedrock）対応フラグ |
-
-ID 一覧: `movement_speed` / `knockback_resistance` / `step_height` / `jump_boost` / `block_range` / `experience_multiplier` / `mining_speed` / `luck` / `item_repair` / `fire_resistance` / `regeneration` / `absorption` / `armor_toughness` / `thorns` / `water_breathing` / `night_vision` / `invisibility` / `saturation` / `slow_falling`
-
-!!! note "設定変更後は `/enchant reload`"
-    `modules/enchantplus.yml` を編集したら `/enchant reload` を実行してください。エンチャントの有効状態・最大レベル・効果量などが再読み込みされます。
-
-## customenchants モジュール（`modules/customenchants.yml`）
-
-旧 `plugins/CustomEnchants/config.yml` と **完全互換** です。
-
-```yaml
-enchantments:
-  movement_speed:        { enabled: true, base_value: 2.0, max_level: 5 }
-  knockback_resistance:  { enabled: true, base_value: 1.0, max_level: 5 }
-  step_height:           { enabled: true, base_value: 0.1, max_level: 5 }
-  jump_boost:            { enabled: true, base_value: 0.1, max_level: 5 }
-  block_range:           { enabled: true, base_value: 0.1, max_level: 5 }
-  experience_multiplier: { enabled: true, base_value: 5.0, max_level: 5 }
-
-villager_trades:
-  enabled: true
-  emerald_cost: 64
-  enchant_level: 1
-
-debug: false
-```
-
-各エンチャントは `enabled` / `base_value` / `max_level` の3キーを持ちます。実効果は `base_value × 合計レベル`（部位ごとの合算）です。`villager_trades.enabled: true` のときは、**村人スポーン時に独自取引が自動注入されます**（Phase E 改修で追加）。
-
-!!! note "設定変更後は `/customenchants reload`"
-    `modules/customenchants.yml` を編集したら `/customenchants reload` を実行してください。エンチャント有効状態・最大Lv・効果量・村人取引が再読み込みされ、オンラインプレイヤーへの効果も更新されます。
-
-## 統合管理コマンド
-
-EnchantPack は新たに統合管理コマンド `/enchantpack`（エイリアス `/ep`・`/エンチャントパック`）を提供します。
-
-| コマンド | 必要権限 | 説明 |
-|---|---|---|
-| `/enchantpack modules` | `enchantpack.admin` | 登録済みモジュールと ENABLED / DISABLED 状態を表示 |
-| `/enchantpack reload` | `enchantpack.admin` | メイン `config.yml` を再読み込み（モジュール個別 config は対象外） |
-| `/enchantpack version` | なし | EnchantPack のバージョンを表示 |
-
-!!! note "モジュール個別 config のリロード"
-    `/enchantpack reload` は **メイン `config.yml` のみ** を再読み込みします。`modules/enchantplus.yml` は `/enchant reload`、`modules/customenchants.yml` は `/customenchants reload` を使ってください。
-
-## 既存コマンド一覧（モジュール由来）
-
-旧プラグインのコマンドはすべて維持されています。
-
-### enchantplus モジュール由来
-
-| コマンド | エイリアス | コマンド自体の権限（plugin.yml） | 説明 |
-|---|---|---|---|
-| `/enchantplus` | `/eanvil` | `enchantplus.command.gui`（default: op） | カスタム金床GUIをコマンドから開く（プレイヤーは金床右クリックで代替） |
-| `/enchant <list\|give\|portableanvil\|reload\|help>` | `/customenchant` | `enchantplus.command.use`（default: op） | エンチャント本給付・ポータブル金床・リロード等（サブコマンドごとに追加権限あり。`portableanvil` は `portable` でも可） |
-| `/enchantvillager` | `/evillager`, `/enchantmerchant` | `enchantplus.villager.summon`（default: op） | 実行位置にエンチャント商人を召喚 |
-
-### customenchants モジュール由来
-
-| コマンド | エイリアス | コマンド自体の権限（plugin.yml） | 説明 |
-|---|---|---|---|
-| `/customenchants <list\|give\|reload\|help>` | `/cenchants` | `customenchants.admin`（default: op） | カスタムエンチャント本付与・リロード等（list/help はサブコマンド側で権限を問いません） |
-
-!!! warning "`/ce` エイリアスは削除済み"
-    旧 CustomEnchants の `/ce` エイリアスは **CaveEraser** と衝突するため、EnchantPack 統合時に削除されました。CustomEnchants 系のショートカットは `/cenchants` のみとなります。
-
-## 権限ノード
-
-旧2プラグインの権限ノードは **完全に維持** されています。LuckPerms 等の既存設定は無修正でそのまま動作します。
-
-### EnchantPack 統合（新規）
-
-| 権限ノード | 既定 | 説明 |
-|---|---|---|
-| `enchantpack.admin` | OP | `/enchantpack modules`・`/enchantpack reload` の実行を許可 |
-
-### EnchantPlus モジュール由来
-
-#### プリセットグループ
-
-| 権限ノード | 対象 | 含まれる内容 |
-|---|---|---|
-| `enchantplus.player` | 一般プレイヤー | GUI使用・一覧表示・商人と取引・全エンチャント使用 |
-| `enchantplus.moderator` | モデレーター | player の全権限 ＋ 自分への本付与・商人召喚 |
-| `enchantplus.admin` | 管理者 | `enchantplus.*`（全権限） |
-
-#### 個別権限（ワイルドカード）
-
-| 権限ノード | 説明 |
-|---|---|
-| `enchantplus.*` | 全権限 |
-| `enchantplus.gui.*` | GUI関連の全権限 |
-| `enchantplus.command.*` | コマンド関連の全権限 |
-| `enchantplus.villager.*` | 村人関連の全権限 |
-| `enchantplus.enchant.*` | 全19エンチャントの使用権限 |
-
-#### GUI・コマンド・村人権限
-
-| 権限ノード | 説明 |
-|---|---|
-| `enchantplus.gui.use` | カスタム金床GUIを開く |
-| `enchantplus.gui.unlimited` | 経験値コストを無制限（常に0レベル）にする |
-| `enchantplus.command.list` | `/enchant list` を使用 |
-| `enchantplus.command.give` | 自分にエンチャント本／ポータブル金床を付与 |
-| `enchantplus.command.give.others` | 他プレイヤーに付与 |
-| `enchantplus.command.reload` | `/enchant reload` を使用 |
-| `enchantplus.command.debug` | デバッグ用権限 |
-| `enchantplus.villager.summon` | エンチャント商人を召喚 |
-| `enchantplus.villager.trade` | エンチャント商人と取引 |
-
-#### エンチャント個別使用権限（19種）
-
-`enchantplus.enchant.<ID>` の形式で19種類あります。`enchantplus.enchant.*` で一括付与できます。Phase E で `EnchantmentManager.canUseEnchant()` から実際にチェックされるようになりました（権限が無いプレイヤーは効果が無音で除去されます）。
-
-| ID | エンチャント名 |
-|---|---|
-| `movement_speed` | 移動速度上昇 |
-| `knockback_resistance` | ノックバック耐性 |
-| `step_height` | 段差上限解除 |
-| `jump_boost` | ジャンプ力上昇 |
-| `block_range` | ブロック探索範囲 |
-| `experience_multiplier` | 経験値取得倍率 |
-| `mining_speed` | 採掘速度上昇 |
-| `luck` | 幸運の祝福 |
-| `item_repair` | アイテム修理 |
-| `fire_resistance` | 炎耐性上昇 |
-| `regeneration` | 再生能力 |
-| `absorption` | 吸収シールド |
-| `armor_toughness` | 防御力強化 |
-| `thorns` | 棘の鎧強化 |
-| `water_breathing` | 水中呼吸延長 |
-| `night_vision` | 暗視能力 |
-| `invisibility` | 透明化 |
-| `saturation` | 満腹度維持 |
-| `slow_falling` | 落下ダメージ無効 |
-
-### CustomEnchants モジュール由来
-
-| 権限ノード | 既定 | 説明 |
-|---|---|---|
-| `customenchants.admin` | `op` | `/customenchants reload`・`/customenchants give` の実行を許可 |
-| `customenchants.trade` | `true`（全員） | エンチャント村人との取引許可（`plugin.yml` で定義、LuckPerms 等で個別撤回可能） |
-
-!!! example "LuckPerms 設定例"
-    ```bash
-    # 一般プレイヤー全員に EnchantPlus 基本権限
-    /lp group default permission set enchantplus.player true
-
-    # モデレーター・管理者
-    /lp group moderator permission set enchantplus.moderator true
-    /lp group admin permission set enchantplus.admin true
-
-    # EnchantPack 統合管理は default で OP 持ち
-    # CustomEnchants admin も default で OP 持ち
-    ```
-
-!!! warning "既存サーバーからの移行"
-    旧 EnchantPlus / CustomEnchants から EnchantPack に差し替える場合の手順は次の通りです。
-
-    1. サーバーを停止する。
-    2. `plugins/EnchantPlus*.jar` と `plugins/CustomEnchants*.jar` を削除する。
-    3. `EnchantPack-1.0.0.jar` を `plugins/` に配置する。
-    4. （任意）旧設定を引き継ぐ場合は次のようにリネームコピーする:
-        - `plugins/EnchantPlus/config.yml` → `plugins/EnchantPack/modules/enchantplus.yml`
-        - `plugins/CustomEnchants/config.yml` → `plugins/EnchantPack/modules/customenchants.yml`
-    5. サーバーを起動する。
-
-    **重要**: 既存配布済みのエンチャント本・防具は、NamespacedKey の owner を旧プラグイン名（`enchantplus` / `customenchants`）で維持しているため、**無修正で認識・動作します**。プレイヤーが持っているアイテムを作り直す必要はありません。**LuckPerms 等の権限設定も無修正で OK** です（旧 `enchantplus.*` / `customenchants.*` ノードがそのまま参照されます）。
-
-## トラブルシューティング
-
-??? failure "あるモジュールのコマンドが「不明なコマンド」になる"
-    そのモジュールが `config.yml` の `modules.<id>.enabled: false` で無効化されている可能性があります。無効モジュールはコマンド・リスナーが一切登録されません。起動ログに「module [<id>] は config で無効化されています」が出ていないか確認してください。
-
-??? failure "起動ログに「module [<id>] の有効化に失敗しました」と出る"
-    そのモジュールの onEnable で例外が発生しています。`ModuleRegistry` は例外を捕捉してログに残すため、他モジュールは動き続けますが、該当モジュールは停止状態です。スタックトレースを確認し、`modules/<id>.yml` の設定不備などを疑ってください。
-
-??? failure "OPなのに EnchantPlus 系コマンドが使えない"
-    仕様です。EnchantPlus モジュールは OP権限ではなく個別の権限ノードを参照します。LuckPerms 等で `enchantplus.admin`（または該当する権限）を付与してください。
-
-??? failure "金床を右クリックしてもカスタム金床GUIが開かない"
-    `modules/enchantplus.yml` の `anvil-click.enabled` が `true` か、プレイヤーに `enchantplus.gui.use` 権限があるか（`require-permission: true` の場合）を確認してください。スニーク中はバニラ金床が開く仕様です。設定変更後は `/enchant reload` を実行します。
-
-??? failure "CustomEnchants の村人取引が出現しない"
-    `modules/customenchants.yml` の `villager_trades.enabled: true` を確認してください。EnchantPack では Phase E 改修で **村人スポーン時に setRecipes 注入** されるようになっており、`enabled: true` のエンチャントが1つ以上あれば自動で取引が設定されます。
-
-??? failure "既存配布済みのエンチャント本が認識されない"
-    本来は **NamespacedKey owner を旧名（`enchantplus` / `customenchants`）で維持** しているため認識されるはずです。もし発生する場合は、Phase 修正済みの EnchantPack-1.0.0.jar（NamespacedKey 修正版）が配置されているかを確認してください。古いビルド（owner が `enchantpack` のもの）では既存アイテムが認識されません。
-
-??? failure "`/ep` を打つと別のプラグインが反応する"
-    `/ep` は EnchantPack の `/enchantpack` のエイリアスですが、Bukkit のプラグインロード順により他プラグインの `/ep` と競合する可能性があります。確実に EnchantPack を呼ぶには `/enchantpack:ep` または正式名 `/enchantpack` を使ってください。
-
-??? failure "エンチャントの効果が反映されない"
-    防具に適用されているか、その防具を装備しているかを確認してください。EnchantPlus 側は `modules/enchantplus.yml` で `debug: true`、CustomEnchants 側は `modules/customenchants.yml` で `debug: true` にすると詳細ログが出力され、原因の切り分けに役立ちます。EnchantPlus 側は権限チェックが入るため、プレイヤーに `enchantplus.enchant.<ID>` 権限があるかも確認してください。
+??? failure "商人が「今は取引を休んでいます」と言う"
+    `merchant.enabled` が false になっています。
 
 ---
 

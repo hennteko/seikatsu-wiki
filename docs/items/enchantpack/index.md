@@ -1,12 +1,12 @@
 ---
-title: エンチャントパック
+title: エンチャントプラス
 search:
   exclude: true
 ---
 
-# エンチャントパック
+# エンチャントプラス
 
 <meta http-equiv="refresh" content="0; url=player.html">
 <script>location.replace("player.html");</script>
 
-ページを移動します。移動しないときは [エンチャントパックのページ](player.md) を開いてください。
+ページを移動します。移動しないときは [エンチャントプラスのページ](player.md) を開いてください。

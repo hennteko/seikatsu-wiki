@@ -90,7 +90,7 @@ nav:
       - グローバルストレージ: utility/globalstorage/player.md
       - 個人ストレージ: utility/personalstorage/player.md
       - 村人取引: mobs/customvillagertrade/player.md
-      - エンチャントパック: items/enchantpack/player.md
+      - エンチャントプラス: items/enchantpack/player.md
       - エフェクト祭壇: items/effectsaidan-player.md
       - クラフト戻し: items/uncraft/player.md
       - 整地ツール: terrain/terraintools-player.md
@@ -202,7 +202,7 @@ nav:
           - グローバルストレージ: utility/globalstorage/op.md
           - 個人ストレージ: utility/personalstorage/op.md
           - 村人取引: mobs/customvillagertrade/op.md
-          - エンチャントパック: items/enchantpack/op.md
+          - エンチャントプラス: items/enchantpack/op.md
           - エフェクト祭壇: items/effectsaidan.md
           - クラフト戻し: items/uncraft/op.md
           - 整地ツール: terrain/terraintools.md
