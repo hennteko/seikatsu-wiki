@@ -390,15 +390,15 @@ nav:
           - 👤 プレイヤー向け: casino/yacht/player.md
           - 🛠️ OP・運営向け: casino/yacht/op.md
   - 11 経済・保管:
-      - Ranking:
+      - ランキング:
           - economy/ranking/index.md
           - 👤 プレイヤー向け: economy/ranking/player.md
           - 🛠️ OP・運営向け: economy/ranking/op.md
-      - GlobalStorage2:
+      - グローバルストレージ:
           - utility/globalstorage/index.md
           - 👤 プレイヤー向け: utility/globalstorage/player.md
           - 🛠️ OP・運営向け: utility/globalstorage/op.md
-      - PersonalStorage（個人ストレージ）:
+      - 個人ストレージ:
           - utility/personalstorage/index.md
           - 👤 プレイヤー向け: utility/personalstorage/player.md
           - 🛠️ OP・運営向け: utility/personalstorage/op.md

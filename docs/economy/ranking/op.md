@@ -1,34 +1,35 @@
 <div class="audience-banner op">🛠️ OP・運営向けページ — 運営スタッフ向けの導入・設定情報です。遊び方は <a href="player.html">👤 プレイヤー向けページ</a> をご覧ください。</div>
 
-# Ranking ― OP・運営ガイド { .page-op #ranking-op }
+# ランキング ― OP・運営ガイド { .page-op #ranking-op }
 
 Ranking の導入・config・ランキング看板の設置・権限・管理コマンド・トラブルシューティングをまとめます。
 
 ## 基本情報
 
+!!! success "カジノ（CasinoPlugin）に統合しました（2026-12-15）"
+    Ranking は単独のプラグインではなくなり、**CasinoPlugin の ranking モジュール** として動きます。`Ranking.jar` は不要です（入れたままだと、二重カウントを防ぐためカジノ側のランキングは起動しません）。コマンド・権限・看板・統計はそのまま使えます。
+
 | 項目 | 値 |
 |---|---|
-| プラグイン名 | Ranking |
-| バージョン | 1.1.0 |
-| api-version | 26.2 |
+| 入っているプラグイン | **CasinoPlugin**（ranking モジュール） |
+| 動かすサーバー | **ミニゲーム鯖だけ**（MMO 連携のため）。生活鯖では無効 |
+| 有効/無効 | CasinoPlugin の `config.yml` の `modules.ranking.enabled`（既定 `false`。旧 Ranking のデータがあるサーバーでは初回起動時に自動で `true`） |
 | メインコマンド | `/ranking`（エイリアス `/rank`、`/miningrank`、`/mrank`、`/digcount`） |
-| 依存プラグイン | **CasinoPlugin**（`depend` 指定。報酬支払いに EmeraldAPI を使用） |
-| 設定ファイル | `plugins/Ranking/config.yml`、`signs.yml`（看板）、`archives/`（月次アーカイブ） |
+| 設定ファイル | `plugins/CasinoPlugin/modules/ranking.yml` |
+| データ | `plugins/CasinoPlugin/ranking/`（`ranking_data.yml`・`signs.yml`（看板）・`archives/`（月次アーカイブ）） |
 | カウント対象 | 採掘・釣り・設置・食事・討伐・レベル・与ダメージの7統計 |
 
-!!! info "CasinoPlugin への依存について"
-    Ranking はエメラルド報酬の支払いに、CasinoPlugin に同梱の `EmeraldAPI` ファサードを利用します。`plugin.yml` で `depend: [CasinoPlugin]` を宣言しているため、CasinoPlugin が無い・無効だと **Ranking 自体が起動しません**。CasinoPlugin が読み込まれていても EmeraldAPI が利用不可の場合は、統計カウント・ランキング表示は動作しますが、報酬の支払いだけが行われません（起動時ログに警告が出ます）。入金に失敗したときは報酬カウントを進めないので、次の機会にまとめて支払われます（2026-11-07 から）。
+!!! info "エメラルド報酬について"
+    報酬の支払いには CasinoPlugin の銀行（EmeraldAPI）を使います。銀行が使えないときは、統計カウント・ランキング表示は動作しますが、報酬の支払いだけが行われません（起動時ログに警告が出ます）。入金に失敗したときは報酬カウントを進めないので、次の機会にまとめて支払われます。
 
-## 導入手順
+## 導入・移行手順
 
-1. **先に CasinoPlugin を導入する。** CasinoPlugin の jar を `plugins/` に配置し、正常に動作することを確認する。
-2. ビルドした `Ranking-1.0.0.jar` をサーバーの `plugins/` フォルダに配置する。
-3. サーバーを起動すると `plugins/Ranking/config.yml` が自動生成され、`archives/` フォルダが作成される。
-4. 起動ログに `Successfully linked with CasinoPlugin (EmeraldAPI).` が出れば連携成功。
-5. 設定を変更したら `/ranking reload` で再読み込みする。
-
-!!! warning "ロード順に注意"
-    `depend: [CasinoPlugin]` により、Bukkit は CasinoPlugin の有効化が完了してから Ranking を有効化します。CasinoPlugin が `plugins/` に無い、または起動に失敗していると Ranking はロードされません。必ず CasinoPlugin を先に導入・動作確認してください。
+1. ミニゲーム鯖の CasinoPlugin を新しい jar に入れ替える。
+2. `plugins/` から **`Ranking.jar` を外す**（データフォルダ `plugins/Ranking/` は消さない）。
+3. サーバーを起動すると、`plugins/Ranking/` のデータ・設定が `plugins/CasinoPlugin/ranking/` と `modules/ranking.yml` へ自動でコピーされ、`modules.ranking.enabled` が `true` になる（コンソールに「旧 Ranking のデータ・設定を N ファイル引き継ぎました」と出る）。
+4. 動作を確認できたら、`plugins/Ranking/` は消してかまわない。
+5. 生活鯖では `modules.ranking.enabled` は `false` のまま（統計を取らない）。
+6. 設定を変更したら `/ranking reload` で再読み込みする。
 
 ## config.yml 設定項目
 
@@ -126,7 +127,7 @@ Ranking の導入・config・ランキング看板の設置・権限・管理コ
     看板は `signs.update-interval` 秒ごとに自動更新されるほか、`/ranking updatesigns` で全看板を即座に更新できます。月次リセット時にも自動で更新されます。
 
 !!! warning "看板データの保存先"
-    ランキング看板の位置・設定は `plugins/Ranking/signs.yml` に保存されます。看板のあるワールドが未ロードの場合、その看板は起動時にスキップされます（ログに警告）。
+    ランキング看板の位置・設定は `plugins/CasinoPlugin/ranking/signs.yml` に保存されます。看板のあるワールドが未ロードの場合、その看板は起動時にスキップされます（ログに警告）。
 
 ### 看板の削除
 
@@ -164,8 +165,8 @@ Ranking の導入・config・ランキング看板の設置・権限・管理コ
 
 ## トラブルシューティング
 
-??? failure "Ranking が起動しない / ロードされない"
-    Ranking は `depend: [CasinoPlugin]` で CasinoPlugin に依存しています。CasinoPlugin が `plugins/` に無い、または起動に失敗していると Ranking はロードされません。先に CasinoPlugin を導入し、正常に動作することを確認してください。
+??? failure "ランキングが起動しない"
+    CasinoPlugin の `config.yml` の `modules.ranking.enabled` が `true` か確認してください。`plugins/` に旧 `Ranking.jar` が残っていると、二重カウントを防ぐためカジノ側のランキングは起動しません（コンソールに警告が出ます）。
 
 ??? failure "報酬（エメラルド）が支払われない"
     起動ログに `CasinoPlugin (or EmeraldAPI) is not available. Reward system will not work.` が出ていないか確認してください。EmeraldAPI が利用不可だと統計カウントは動作しても報酬は支払われません。また、対象の統計の `rewards.<種類>.enabled` が `true` になっているかも確認してください（設置・食事・レベル・与ダメージは初期設定では無効です）。
@@ -180,7 +181,7 @@ Ranking の導入・config・ランキング看板の設置・権限・管理コ
     順位の形式が不正です。単一順位（例：`1`）または範囲（例：`1-3`）で指定し、範囲は **開始 ≤ 終了** かつ **最大4人まで**（`end - start ≤ 3`）にしてください。`1-5` のような5人以上の範囲は登録できません。
 
 ??? failure "データが消えた / リセットされた"
-    Ranking は日本時間で毎月1日に統計を自動リセットします。前月のデータは `plugins/Ranking/archives/` フォルダにアーカイブ保存されています。意図しないリセットが起きた場合は `last-reset-month` の値とサーバー時刻を確認してください。
+    Ranking は日本時間で毎月1日に統計を自動リセットします。前月のデータは `plugins/CasinoPlugin/ranking/archives/` フォルダにアーカイブ保存されています。意図しないリセットが起きた場合は `last-reset-month` の値とサーバー時刻を確認してください。
 
 ---
 
