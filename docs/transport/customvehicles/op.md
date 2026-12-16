@@ -4,6 +4,39 @@
 
 CustomVehicles の導入・config・サブコマンド・権限・CasinoPlugin 連携・トラブルシュートをまとめます。
 
+## 新しい車（MattariCars）
+
+作り直し中の新しい車です。下の CustomVehicles とは別のプラグインで、同時に動きます。CustomVehicles で買った車は、車種がそろってから引き継ぐ予定です。
+
+| 項目 | 値 |
+|---|---|
+| プラグイン名 | MattariCars |
+| バージョン | 0.2.0 |
+| メインコマンド | `/cars`（エイリアス `/車`） |
+| 権限 | `cars.admin`（既定 OP。コマンドだけ。鍵・運転は全員使える） |
+| softdepend | `Geyser-Spigot`・`floodgate` |
+| 設定ファイル | `plugins/MattariCars/config.yml`（新しい項目は起動時に自動で追加） |
+| データ | `plugins/MattariCars/players.yml`（車の色・曲がり方） |
+
+| コマンド | 内容 |
+|---|---|
+| `/cars key [プレイヤー]` | 車の鍵を渡す。鍵を持った人はだれでも無料で車を出せる |
+| `/cars reload` | 設定の読み直し |
+| `/cars` | コマンドの一覧と、統合版の専用モデルが使えるかの表示 |
+
+| 設定 | 既定値 | 内容 |
+|---|---|---|
+| `bedrock-seat-height` | 1.02 | 統合版で座る高さ。浮いて見えるときは小さく、埋まるときは大きくする |
+| `idle-return-seconds` | 300 | だれも乗っていない車がガレージに戻るまでの秒数 |
+| `kei.max-speed` | 12.0 | 最高速度（1秒に進むマス数） |
+| `kei.acceleration` / `kei.reverse-speed` / `kei.turn-speed` | 7.0 / 4.0 / 95.0 | 加速 / バックの速さ / 1秒に曲がれる角度 |
+| `boost.multiplier` / `boost.seconds` / `boost.cooldown` | 1.5 / 3 / 10 | ブーストの倍率 / 続く秒数 / 次に使えるまでの秒数 |
+
+!!! note "統合版での見え方"
+    統合版には、Geyser を通して専用の車のモデル（リソースパック）を自動で送ります。モデルが使えないときは、統合版の人にだけトロッコで表示します。Java版はリソースパック不要です。
+
+ここから下は CustomVehicles の説明です。
+
 ## 基本情報
 
 | 項目 | 値 |

@@ -3,6 +3,7 @@
 # 車 ― 遊び方 { .page-player #customvehicles-player }
 
 !!! success "このプラグインでできること"
+    - 新しい軽自動車で、2人乗りのドライブをする（Java版・統合版の両方）
     - スポーツカー・SUV・バンを買う
     - エンジンや色を変えて、自分だけの車にする
     - 仲間を乗せてドライブする（最大4人）
@@ -16,6 +17,32 @@
 <!-- 図:customvehicles_流れ -->
 <ol class="fig-steps"><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.2)"><rect x="-2.5" y="2" width="5" height="18" rx="1" fill="#a9743f"/><rect x="-20" y="-17" width="40" height="22" rx="2" fill="#c9964f" stroke="#3a3f4a" stroke-width="1.4"/><text x="0" y="-1.5" font-size="11.5" fill="#3a3f4a" text-anchor="middle" font-weight="700">車</text></g></svg><b>看板を押す</b><span>カタログが開く</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-22 0) scale(0.85)"><path d="M0 -10L9 -2L0 11L-9 -2Z" fill="var(--f-g)" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -2H9" fill="none" stroke="#3a3f4a" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(10 2) scale(0.95)"><path d="M-21 6V-2L-13 -4L-7 -12H7L13 -4L21 -2V6Z" fill="var(--f-r)" stroke="#3a3f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6 -10H0V-4H-10ZM2 -10H6L10 -4H2Z" fill="#cfe6f2"/><circle cx="-11" cy="7" r="5" fill="#3a3f4a"/><circle cx="11" cy="7" r="5" fill="#3a3f4a"/></g></svg><b>買う</b><span>3種類から選ぶ</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-9 2) scale(0.95)"><path d="M-21 6V-2L-13 -4L-7 -12H7L13 -4L21 -2V6Z" fill="var(--f-b)" stroke="#3a3f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6 -10H0V-4H-10ZM2 -10H6L10 -4H2Z" fill="#cfe6f2"/><circle cx="-11" cy="7" r="5" fill="#3a3f4a"/><circle cx="11" cy="7" r="5" fill="#3a3f4a"/></g><g transform="translate(23 0) scale(0.8)"><path d="M0 12V-12M-8 -4L0 -12L8 -4" fill="none" stroke="var(--f-g)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>改造する</b><span>エンジン・色など</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.2)"><path d="M-21 6V-2L-13 -4L-7 -12H7L13 -4L21 -2V6Z" fill="var(--f-b)" stroke="#3a3f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6 -10H0V-4H-10ZM2 -10H6L10 -4H2Z" fill="#cfe6f2"/><circle cx="-11" cy="7" r="5" fill="#3a3f4a"/><circle cx="11" cy="7" r="5" fill="#3a3f4a"/></g><path d="M-32 14H32" fill="none" stroke="var(--f-sub)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>走る</b><span>仲間も乗れる</span></li></ol>
 <!-- /図 -->
+
+## 新しい車（軽自動車）
+
+見た目も乗り心地も作り直した車です。Java版でも統合版（スマホ・Switch など）でも、車の形で見えます。今は軽自動車1種類で、車種はこれから増える予定です。
+
+1. 運営から **車の鍵** を受け取る。
+2. 鍵を持って右クリック（統合版はタップ）すると **ガレージ** が開く。
+3. 「車を出す」を押すと、目の前に車が出る。3×3マスくらいの空きが必要です。
+4. 車を右クリック（統合版はタップ・長押し）して乗る。
+
+| したいこと | 操作 |
+|---|---|
+| 走る・曲がる | 移動キー、またはスティック |
+| ブースト | ジャンプ（3秒間速くなる。次に使えるまで10秒） |
+| クラクション | 腕を振る |
+| 降りる | しゃがむ |
+| 色を変える・しまう | ガレージの画面（8色） |
+
+- 1マスの段差は自動で登ります。
+- 運転できるのは持ち主だけです。ほかの人は助手席に乗れます。
+- 降りても車は残ります。5分間だれも乗らないか、持ち主がログアウトすると、ガレージに戻ります。
+- 曲がり方は、ガレージの画面で「キー・スティック」と「見ている方向」から選べます。最初は、Java版がキー、統合版が見ている方向です。
+
+ここから下は、前からある車（スポーツカー・SUV・バン）の説明です。
+
+## スポーツカー・SUV・バン
 
 !!! warning "買う前に、運営に相談してください"
     今は、**買った車を出す・強化する・修理する操作が運営専用** です。買っても自分では乗れないので、買う前に必ず運営に相談してください。
