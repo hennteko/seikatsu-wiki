@@ -16,6 +16,7 @@ PersonalStorage の導入・コマンド・config・データ保存・権限を�
 | プレイヤー操作 | 「個人ストレージ」の本を右クリック（権限不要） |
 | 設定 | `plugins/GlobalStorage2/config.yml` の `personal:` |
 | データ保存 | `plugins/GlobalStorage2/personal/playerdata/<UUID>.json`（プレイヤーごと） |
+| 控え（自動） | `plugins/GlobalStorage2/personal/backup/<UUID>/`（1人20個まで） |
 
 !!! info "仕組み"
     プレイヤーごとに独立した無限スタック倉庫を提供します。アクセスは **配布した本の右クリック** で行い、コマンドは原則OP用です。データは UUID ごとの JSON にシリアライズ保存され、外部DBは不要です。
@@ -25,7 +26,7 @@ PersonalStorage の導入・コマンド・config・データ保存・権限を�
 1. GlobalStorage2 を新しい jar に入れ替える。
 2. `plugins/` から **`PersonalStorage.jar` を外す**（データフォルダ `plugins/PersonalStorage/` は消さない）。
 3. サーバーを起動すると、`plugins/PersonalStorage/playerdata/` が `plugins/GlobalStorage2/personal/playerdata/` へ自動でコピーされ、禁止ワールド・統合版の開き方の設定も `personal:` へ引き継がれる（コンソールに「旧 PersonalStorage から個人ストレージのデータを N 人分引き継ぎました」と出る）。
-4. 動作を確認できたら、`plugins/PersonalStorage/` は消してかまわない。
+4. `plugins/PersonalStorage/` は、統合した時点の控えとして残しておく（`/ps restore` で戻せる）。
 5. まだ本を持っていないプレイヤーには `/ps give <プレイヤー>` で配る。
 
 ## コマンド
@@ -37,12 +38,15 @@ PersonalStorage の導入・コマンド・config・データ保存・権限を�
 | `/ps give` | 自分に「個人ストレージ」の本を取得する（プレイヤー実行時） |
 | `/ps give <プレイヤー>` | 指定プレイヤーに本を配布する（オンラインのみ） |
 | `/ps open` | 自分の倉庫GUIを開く（プレイヤー専用） |
-| `/ps save` | ログイン中プレイヤーのデータを手動でバックアップ保存する |
+| `/ps save` | まだ保存していない変更をすぐ保存する（ふだんは自動で保存される） |
+| `/ps backups <プレイヤー>` | 控えの一覧（番号・日時・種類数と個数）と今の中身を表示する。ログインしていない人・UUID でもよい |
+| `/ps restore <プレイヤー> <番号>` | 控えの中身に **入れ替える**（入れ替える前の中身も控えに残る） |
+| `/ps restore <プレイヤー> <番号> add` | 控えの中身を、今の中身に **足す** |
 | `/ps ngworld <ワールド名>` | 本を使用禁止にするワールドを追加する（config保存） |
 | `/ps okworld <ワールド名>` | 使用禁止ワールドから解除する（config保存） |
 
-!!! note "usage 表記との差異"
-    `plugin.yml` の usage 表記は `/ps <give|open>` のみですが、実際には上記6サブコマンド（`save` / `ngworld` / `okworld` を含む）が実装されています。タブ補完にも対応しています。
+!!! note "タブ補完"
+    サブコマンドはタブ補完に対応しています。
 
 ## config.yml（GlobalStorage2 の `personal:`）
 
@@ -51,6 +55,8 @@ personal:
   # 個人ストレージの本を使えないワールドのリスト
   ng-worlds:
     - "example_world_disable"
+  # 1人あたりの控え（前の中身）を残す数（最小 3）
+  backup-keep: 20
   bedrock:
     # 本を手に持ってしゃがむと開く（統合版）
     open-by-sneak: true
@@ -61,6 +67,7 @@ personal:
 | キー | 既定値 | 説明 |
 |---|---|---|
 | `personal.ng-worlds` | `["example_world_disable"]` | この一覧のワールドでは本を右クリックしても倉庫を開けない（「このワールドでは使用できません。」と表示） |
+| `personal.backup-keep` | `20` | 1人あたりの控えを残す数（最小 3）。古いものから消える。手で置いたファイルは消さない |
 | `personal.bedrock.open-by-sneak` | `true` | 統合版で、本を持ってしゃがむと開く |
 | `personal.bedrock.open-by-left-click` | `true` | 統合版で、本を持って叩くと開く |
 
@@ -73,14 +80,34 @@ personal:
 ## データ保存
 
 - 保存先: `plugins/GlobalStorage2/personal/playerdata/<UUID>.json`。各アイテムは Bukkit シリアライズ → Base64 文字列＋数量（`long`）で保持し、エンチャント等のメタ情報も保存されます。
-- 保存タイミング: **5分ごとの自動保存**（非同期）／`/ps save`（手動）／**プレイヤー退出時**（保存してメモリ解放）／サーバー停止時。
+- 保存タイミング（1.3.1 から）: **画面を閉じたとき**／開いている間も **変更から5秒以内**／ログアウト時／サーバー停止時。持ち物（プレイヤーデータ）も一緒に保存するので、強制終了されても「倉庫だけ前の状態に戻る」ことが起きにくくなっています。
+- 一時ファイルに書き切ってから置き換えるので、保存の途中で止まっても書きかけのファイルになりません。
+- 読めないファイルは「空」として扱いません。控えがあれば自動で戻し、無ければ倉庫を開けないようにして上書きを防ぎます。元のファイルは `<UUID>.json.failed-日時.bak` に残ります。
 - ログイン中プレイヤーのデータのみメモリに保持する設計です。
+
+## 中身が消えた・戻したいとき
+
+控えは、1時間に1回まで（変更があったとき）と、中身が空になる直前に自動で作られます。
+
+1. `/ps backups <プレイヤー>` で控えを確認する。
+2. 戻したい番号を選んで `/ps restore <プレイヤー> <番号>` を実行する。消えた後に新しく入れた物があるときは、最後に `add` を付けて足す。
+
+控えに無いときは、サーバー全体のバックアップ（[自動バックアップ](../mattaribackup/op.md)の zip）から戻せます。サーバーは動かしたままで大丈夫です。
+
+1. 消える前の日時の zip を開き、`plugins/GlobalStorage2/personal/playerdata/<UUID>.json` を取り出す（統合前の zip なら `plugins/PersonalStorage/playerdata/<UUID>.json`）。
+2. `plugins/GlobalStorage2/personal/backup/<UUID>/` に入れる（フォルダが無ければ作る）。
+3. `/ps backups <プレイヤー>` に出てくるので、`/ps restore` で戻す。
+
+!!! warning "playerdata のファイルを直接置き換えない"
+    本人がログインしていると、置き換えても上書きされます。上の手順（backup フォルダに置いて `/ps restore`）を使ってください。
+
+起動時のコンソールに「個人ストレージのデータ: N人分（中身あり・空・壊れている）」が出ます。統合前は中身があったのに今は空の人、ファイルが壊れている人は、名前も出ます。
 
 ## 権限ノード
 
 | 権限 | 既定 | 用途 |
 |---|---|---|
-| `ps.admin` | OP | `/ps` の全コマンド（give / open / save / ngworld / okworld）とタブ補完 |
+| `ps.admin` | OP | `/ps` の全コマンド（give / open / save / backups / restore / ngworld / okworld）とタブ補完 |
 
 !!! note "本の使用に権限は不要"
     「個人ストレージ」の本の右クリックには権限チェックがありません。本を配布されたプレイヤーは誰でも自分の倉庫を開けます（NGワールドでのみブロック）。
@@ -94,6 +121,7 @@ personal:
     - 1種類あたり実質無制限に保管できるため、サーバー経済への影響を考慮して配布範囲を決めてください。
     - 機能は収納・取り出しのみで、カテゴリ分け・検索・自動収納などはありません（高度な共有倉庫が必要な場合は GlobalStorage を併用）。
     - 持ち物に少ししか空きが無いときに取り出すと、入った分が倉庫から減らず増えてしまう不具合がありました。GlobalStorage2 1.3.0（2026-12-16）で直しています。
+    - 1.3.0 までは、サーバーが `stop` 以外で止まると（PCの再起動・黒い画面を閉じるなど）、最後の自動保存より後に入れた物が消えることがありました。また、ログアウトと同時に止まったときや、保存の途中で止まったときも中身が失われることがありました。1.3.1（2026-12-16）で直しています。
 
 ---
 
