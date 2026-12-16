@@ -52,13 +52,15 @@
 <ul class="fig-cards"><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><rect x="-13" y="-16" width="26" height="32" rx="2" fill="var(--f-p)" stroke="#3a3f4a" stroke-width="1.4"/><rect x="-9" y="-16" width="2.5" height="32" rx="0" fill="#3a3f4a" opacity=".35"/><rect x="-3" y="-9" width="12" height="3" rx="1" fill="#ffffff"/><rect x="-3" y="-3" width="9" height="3" rx="1" fill="#ffffff"/></g><g transform="translate(16 2) scale(1)"><text x="0" y="5.6" font-size="16" fill="var(--f-ink)" text-anchor="middle" font-weight="700">64</text></g></svg><b>左クリック</b><span>1スタック取り出す</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><rect x="-13" y="-16" width="26" height="32" rx="2" fill="var(--f-p)" stroke="#3a3f4a" stroke-width="1.4"/><rect x="-9" y="-16" width="2.5" height="32" rx="0" fill="#3a3f4a" opacity=".35"/><rect x="-3" y="-9" width="12" height="3" rx="1" fill="#ffffff"/><rect x="-3" y="-3" width="9" height="3" rx="1" fill="#ffffff"/></g><g transform="translate(16 2) scale(1)"><text x="0" y="6.3" font-size="18" fill="var(--f-ink)" text-anchor="middle" font-weight="700">1</text></g></svg><b>右クリック</b><span>1個だけ取り出す</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><rect x="-13" y="-16" width="26" height="32" rx="2" fill="var(--f-p)" stroke="#3a3f4a" stroke-width="1.4"/><rect x="-9" y="-16" width="2.5" height="32" rx="0" fill="#3a3f4a" opacity=".35"/><rect x="-3" y="-9" width="12" height="3" rx="1" fill="#ffffff"/><rect x="-3" y="-3" width="9" height="3" rx="1" fill="#ffffff"/></g><g transform="translate(16 2) scale(1)"><text x="0" y="4.55" font-size="13" fill="var(--f-ink)" text-anchor="middle" font-weight="700">全部</text></g></svg><b>Shift＋クリック</b><span>持てるだけ取り出す</span></li></ul>
 <!-- /図 -->
 
-倉庫の上段にある保管アイテムをクリックして取り出します。
+倉庫の上段にあるアイテムをクリックすると取り出せます。取り出す数は、画面の下の **「取り出す数」ボタン** で切り替えます。
 
-| 操作 | 取り出す量 |
+| ボタンの表示 | クリックしたとき |
 |---|---|
-| 左クリック | 1スタック |
-| 右クリック | 1個 |
-| Shift＋クリック | インベントリが満杯になるまで充填 |
+| 取り出す数: 1スタック | 1スタック取り出す（最初はこれ） |
+| 取り出す数: 1個 | 1個だけ取り出す |
+| 取り出す数: 持てるだけ | 持ち物がいっぱいになるまで取り出す |
+
+Java版は、ボタンを切り替えなくても **右クリックで1個、Shift＋クリックで持てるだけ** 取り出せます。
 
 インベントリに空きが無いと取り出せません。数量が0になった種類は一覧から消えます。
 
