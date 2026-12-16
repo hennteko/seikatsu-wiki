@@ -66,6 +66,7 @@ markdown_extensions:
 # 古いリンク用のページ（メニューには出さない）。各ゲームの index.md は player.md へ自動で移る
 not_in_nav: |
   /transport/traveltools/
+  /mobs/mobball/
   index.md
 
 # 分類と順番は作業フォルダ（02〜13）と games.yml に合わせる。名前は日本語の正式名称。
@@ -95,7 +96,6 @@ nav:
       - クラフト戻し: items/uncraft/player.md
       - 整地ツール: terrain/terraintools-player.md
       - 駅拡張: transport/customrailway/player.md
-      - モブボール: mobs/mobball/player.md
       - レッドストーン連動: transport/redstonemover/player.md
       - 車: transport/customvehicles/player.md
   - 05 カジノ:
@@ -206,7 +206,6 @@ nav:
           - クラフト戻し: items/uncraft/op.md
           - 整地ツール: terrain/terraintools.md
           - 駅拡張: transport/customrailway/op.md
-          - モブボール: mobs/mobball/op.md
           - レッドストーン連動: transport/redstonemover/op.md
           - 車: transport/customvehicles/op.md
       - 05 カジノ:

@@ -4,15 +4,15 @@
 
 <span class="badge done">公開中 / 統合プラグイン</span>
 
-岩盤の置き換え・整地アシスト・水中洞窟の埋め立て・`/spawn` を1つにまとめたプラグイン（TerrainTools）です。4つの機能は **モジュール** に分かれていて、別々に ON/OFF できます。
+岩盤の置き換え・整地アシスト・水中洞窟の埋め立て・`/spawn`・モブボールを1つにまとめたプラグイン（TerrainTools）です。5つの機能は **モジュール** に分かれていて、別々に ON/OFF できます。
 
 ## 基本情報
 
 | 項目 | 値 |
 |---|---|
-| プラグイン名 | TerrainTools（1.2.0） |
+| プラグイン名 | TerrainTools（1.3.0） |
 | メインコマンド | `/terraintools`（エイリアス `/tt`・`/整地ツール`） |
-| 機能のコマンド | `/br`（岩盤）・`/sa`（整地。`/整地`）・`/ce`（洞窟）・`/spawn`（全員） |
+| 機能のコマンド | `/br`（岩盤）・`/sa`（整地。`/整地`）・`/ce`（洞窟）・`/spawn`（全員）・`/mobball`（モブボール。`/mb`・`/モブボール`） |
 | 前提プラグイン | なし |
 | 設定ファイル | `plugins/TerrainTools/config.yml`・`messages.yml`・`modules/*.yml` |
 | 管理権限 | `terraintools.admin`（既定 OP） |
@@ -23,6 +23,11 @@
 | 整地（`seiti`） | 範囲消去の杖・範囲採掘ツルハシ・連鎖破壊・ゴミ箱・スポナー回収・流体凝固 | `modules/seiti.yml` |
 | 洞窟（`cave`） | 水中洞窟を探して埋める・チャンク単位で埋める | `modules/cave.yml` |
 | スポーン（`spawn`） | `/spawn`・個人ワープ地点 | `modules/spawn.yml` |
+| モブボール（`mobball`） | 捕獲ボール・スポーンブロック連携 | `modules/mobball.yml` |
+
+!!! info "モブボール（MobBall）は 1.3.0 で統合しました"
+    前は別のプラグイン（MobBall）でした。配布済みの捕獲ボールはそのまま使えます。設定は、最初の起動で `plugins/MobBall/modules/capture.yml` から `modules/mobball.yml` に自動で引き継ぎます（元のファイルは残します）。
+    MobBall の jar は外してください。残っている間は二重に反応しないよう、モブボールは旧プラグインに任せます（スポーンブロック連携は使えません）。
 
 設定ファイルは、プラグインの更新時に足りない項目だけが自動で追加されます（書き換えた値はそのまま。更新前は `.bak` に保存）。
 
@@ -30,10 +35,11 @@
 
 `/tt wand` で管理ツール（ブレイズロッド）を受け取り、右クリック（統合版はタップ）で管理メニューを開きます。`/tt menu` でも開けます。ミニゲームの参加中は受け取れません。捨てると消えるので、`/tt wand` で取り直してください。
 
-- **岩盤／整地／洞窟／スポーン・全体** の4つのタブで、操作と設定値の変更ができます（すぐに保存）。
+- **岩盤／整地／洞窟／モブボール／スポーン・全体** の5つのタブで、操作と設定値の変更ができます（すぐに保存）。
 - 整地タブでは、機能の ON/OFF、道具の配布、連鎖破壊で壊せるブロックの編集ができます。
-- 最下段：設定状況・リロード・強制停止（5秒以内に2回押し）・閉じる。
-- モジュール自体の ON/OFF は「スポーン・全体」タブにあり、**サーバーの再起動後** に反映されます。
+- モブボールタブでは、捕獲ボールの受け取りと、スポーンブロック連携・捕獲成功率などの設定ができます。
+- 最下段：リロード・強制停止（5秒以内に2回押し）・閉じる。
+- 設定状況と、モジュール自体の ON/OFF は「スポーン・全体」タブにあります。モジュールの ON/OFF は、**サーバーの再起動後** に反映されます。
 
 ## コマンド
 
@@ -88,13 +94,27 @@
 
 使い方は [プレイヤー向けページ](terraintools-player.md) を見てください。
 
+### モブボール（`/mb`）
+
+| コマンド | 内容 |
+|---|---|
+| `/mb help` | 使い方を表示（全員） |
+| `/mb give [プレイヤー] [個数]` | 空の捕獲ボールを渡す（1〜64個） |
+| `/mb reload` | `mobball.yml` を読み直す |
+
+空のスポーンブロックは、次のコマンドで出せます（バニラのコマンド）。
+
+```
+/give @s minecraft:spawner
+```
+
 ## 主な設定
 
 ### `config.yml`
 
 | キー | 既定 | 内容 |
 |---|---|---|
-| `modules.<bedrock\|seiti\|cave\|spawn>.enabled` | `true` | モジュールを使う（再起動後に反映） |
+| `modules.<bedrock\|seiti\|cave\|mobball\|spawn>.enabled` | `true` | モジュールを使う（再起動後に反映） |
 
 ### `modules/seiti.yml`
 
@@ -130,6 +150,23 @@
 | `chunk-fill.max-radius` | 5 | `/ce chunkfill` の半径の上限（チャンク） |
 | `chunk-fill.protected-blocks` | チェスト・看板など | 埋めないブロック |
 
+### `modules/mobball.yml`
+
+| キー | 既定 | 内容 |
+|---|---|---|
+| `spawner.enabled` | `true` | 中身入りボールをスポーンブロックに使えるようにする |
+| `spawner.allow-overwrite` | `false` | もうモブが入っているスポーンブロックも上書きできる |
+| `spawner.return-empty-ball` | `true` | 使ったあとに空ボールを返す |
+| `spawner.blocked-mobs` | なし | スポーンブロックに入れられないモブ（例: `[IRON_GOLEM, VILLAGER]`） |
+| `gameplay.capture-success-rate` | 1.0 | 捕獲成功率（1.0 で必ず成功） |
+| `gameplay.allow-capture-while-trading` | `false` | 取引中の村人も捕獲できる |
+| `gameplay.exclude-bosses` | `true` | ボスを捕獲できないようにする |
+| `gameplay.cooldown.*` | 使わない | 捕獲・解放のクールダウン（秒） |
+| `item.*` ／ `messages.*` | — | ボールの見た目 ／ 文言（`%name%` はモブ名） |
+
+!!! warning "増えすぎに注意"
+    鉄ゴーレムや村人も、スポーンブロックから湧かせられます。鉄やエメラルドが増えすぎるときは、`spawner.blocked-mobs` に足してください。
+
 ### `modules/bedrock.yml`・`modules/spawn.yml`
 
 | キー | 既定 | 内容 |
@@ -154,6 +191,10 @@
 | `terraintools.seiti.wand` | 範囲消去の杖 |
 | `terraintools.seiti.pickaxe` | 範囲採掘ツルハシ・メガツルハシ |
 | `terraintools.seiti.fluid` | 流体凝固 |
+| `mobball.capture` ／ `mobball.release` | 捕獲ボールの捕獲 ／ 解放 |
+| `mobball.spawner` | 中身入りボールをスポーンブロックに使う |
+
+`/mb give`・`/mb reload` は `terraintools.admin` のほか、旧 MobBall の権限（`mobball.give`・`mobball.admin`。既定 OP）でも使えます。
 
 ## データの場所
 
@@ -169,6 +210,9 @@
 
 ??? question "`/tt reload` をしてもモジュールの ON/OFF が変わらない"
     モジュールの ON/OFF は、サーバーの再起動後に反映されます。
+
+??? question "スポーンブロックに「変えられません」と出る"
+    保護プラグインが、その場所でブロックを壊すことを止めています。壊せる人だけが使えます。
 
 ??? question "ツルハシの名前を変えたのに、配ったものに反映されない"
     名前は渡したときに付きます。`/sa pickaxe` などで配り直してください。

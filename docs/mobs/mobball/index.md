@@ -6,7 +6,7 @@ search:
 
 # モブボール
 
-<meta http-equiv="refresh" content="0; url=player.html">
-<script>location.replace("player.html");</script>
+<meta http-equiv="refresh" content="0; url=../../terrain/terraintools-player.html">
+<script>location.replace("../../terrain/terraintools-player.html");</script>
 
-ページを移動します。移動しないときは [モブボールのページ](player.md) を開いてください。
+ページを移動します。移動しないときは [整地ツールのページ](../../terrain/terraintools-player.md) を開いてください。
