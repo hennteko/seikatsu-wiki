@@ -10,7 +10,7 @@
 
 | 項目 | 値 |
 |---|---|
-| プラグイン名 | TerrainTools（1.3.1） |
+| プラグイン名 | TerrainTools（1.4.0） |
 | メインコマンド | `/terraintools`（エイリアス `/tt`・`/整地ツール`） |
 | 機能のコマンド | `/br`（岩盤）・`/sa`（整地。`/整地`）・`/ce`（洞窟）・`/spawn`（全員）・`/mobball`（モブボール。`/mb`・`/モブボール`） |
 | 前提プラグイン | なし |
@@ -156,6 +156,7 @@
 |---|---|---|
 | `spawner.enabled` | `true` | 中身入りボールをスポーンブロックに使えるようにする |
 | `spawner.allow-overwrite` | `false` | もうモブが入っているスポーンブロックも上書きできる |
+| `spawner.allow-take-out` | `true` | 空ボールで、スポーンブロックの中身を取り出して空にできる（ダンジョンのものも含む） |
 | `spawner.return-empty-ball` | `true` | 使ったあとに空ボールを返す |
 | `spawner.blocked-mobs` | なし | スポーンブロックに入れられないモブ（例: `[IRON_GOLEM, VILLAGER]`） |
 | `gameplay.capture-success-rate` | 1.0 | 捕獲成功率（1.0 で必ず成功） |
@@ -192,7 +193,7 @@
 | `terraintools.seiti.pickaxe` | 範囲採掘ツルハシ・メガツルハシ |
 | `terraintools.seiti.fluid` | 流体凝固 |
 | `mobball.capture` ／ `mobball.release` | 捕獲ボールの捕獲 ／ 解放 |
-| `mobball.spawner` | 中身入りボールをスポーンブロックに使う |
+| `mobball.spawner` | 捕獲ボールをスポーンブロックに使う（入れる・取り出す） |
 
 `/mb give`・`/mb reload` は `terraintools.admin` のほか、旧 MobBall の権限（`mobball.give`・`mobball.admin`。既定 OP）でも使えます。
 
