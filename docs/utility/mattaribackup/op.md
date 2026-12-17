@@ -9,14 +9,11 @@ MattariBackup の導入・設定・バックアップの中身・管理メニュ
 | 項目 | 値 |
 |---|---|
 | プラグイン名 | MattariBackup |
-| バージョン | 1.1.0（pom.xml） |
+| バージョン | 1.2.0（pom.xml） |
 | メインコマンド | `/mbackup`（エイリアス `/自動バックアップ`） |
-| api-version | 26.3 |
+| api-version | 26.2（26.2 以降のサーバーで読み込まれる） |
 | 設定ファイル | `plugins/MattariBackup/config.yml`・`messages.yml`（文言） |
 | 権限ノード | `mattaribackup.admin`・`mattaribackup.notify`（どちらも既定OP） |
-
-!!! warning "api-version が 26.3 です"
-    このプラグインは `api-version: '26.3'` でビルドされています。Paper 26.2 のサーバーでは読み込まれません。26.3 へ移行してから入れてください。
 
 ## バックアップの流れ
 
@@ -50,6 +47,10 @@ MattariBackup の導入・設定・バックアップの中身・管理メニュ
 | `schedule.on-startup-delay-minutes` | 0 | サーバー起動の何分後かにも1回バックアップする（0＝しない） |
 | `schedule.restart-time` | `"17:00"` | サーバーの自動再起動の時刻（`""`＝設定なし） |
 | `schedule.restart-margin-minutes` | 30 | 再起動の何分前からは、定時・起動後のバックアップを見送る（手動は見送らず注意だけ） |
+| `auto-restart.enabled` | false | 定時（`schedule.restart-time`）にサーバーを再起動する |
+| `auto-restart.pc-days` | `["月"]` | サーバーが止まったあとに PC も再起動する曜日（`["毎日"]`＝毎日、`[]`＝しない） |
+| `auto-restart.warn-seconds` | `[300, 60, 10]` | 何秒前に予告を出すか |
+| `auto-restart.min-uptime-minutes` | 5 | 起動してからこの分数がたつまでは、定時になっても再起動しない |
 | `destination` | `../バックアップ_生活鯖` | 保存先（サーバーのフォルダからの相対パス、または `D:/MCバックアップ` のような絶対パス） |
 | `file-prefix` | 生活鯖 | zip の名前の先頭（例：`生活鯖_20261118_050000.zip`） |
 | `keep-count` | 7 | 残す数（古いものから削除。0＝削除しない） |
@@ -70,6 +71,38 @@ MattariBackup の導入・設定・バックアップの中身・管理メニュ
 
 !!! warning "zip の名前について"
     `file-prefix` と同じ名前で始まる zip は、世代管理（`keep-count`）で消される対象です。手動で作った zip を保存先に置くときは、別の名前にしてください。
+
+## 定時の再起動
+
+1.2.0 から、`schedule.restart-time` の時刻にサーバーを再起動できます。予告（5分前・1分前・10秒前）を出し、`stop` と同じ方法で止めるので、すべてのプラグインとワールドのデータが保存されます。
+
+| 日 | 動き |
+|---|---|
+| ふつうの日 | サーバーだけを止め、起動 bat が15秒後に起動し直す |
+| `pc-days` の曜日 | 目印のファイル `pc-restart.flag` を置いて止める → 起動 bat が `PC再起動.ps1` を呼ぶ → 同じ PC のほかのサーバーも止まったのを確かめてから PC を再起動する |
+
+- ほかのサーバーが5分待っても止まらないときは、PC の再起動を見送って、サーバーだけを起動し直します。結果はサーバーのフォルダの `PC再起動.log` に残ります。
+- 同じ PC で動いているサーバーには、**すべて** MattariBackup 1.2.0 以降を入れ、時刻と `pc-days` をそろえます。
+
+!!! danger "オンにする前に"
+    1. 起動 bat を、`PC再起動.ps1` を呼ぶ行の入った新しいものに替える（`PC再起動.ps1` も同じフォルダに置く）。
+    2. Windows のタスクスケジューラの、PC を再起動するタスクを **無効** にする。残っていると、保存の途中で PC が再起動されます。
+
+```text title="定時の再起動をオンにする（off でオフ）"
+/mbackup restart on
+```
+
+```text title="1分後にサーバーだけ再起動する"
+/mbackup restart now
+```
+
+```text title="1分後にサーバーを止めて PC も再起動する（ほかのサーバーも止めるか、同じコマンドを実行しておく）"
+/mbackup restart pc
+```
+
+```text title="手動の再起動を取り消す"
+/mbackup restart cancel
+```
 
 ## LuckPerms のデータ
 
