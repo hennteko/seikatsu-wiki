@@ -16,7 +16,8 @@ GlobalStorage2 の導入・`config.yml`・自動収納チェスト・権限・�
 | 設定ファイル | `plugins/GlobalStorage2/config.yml` |
 | データファイル | `storage.json`（倉庫の中身）、`auto_chests.json`（自動収納チェスト）、`tensou_filters.json`（自動転送フィルター） |
 | 保存形式 | JSON（ItemStack は Base64 シリアライズ） |
-| 自動保存 | 5 分ごと（6000 ticks）＋ シャットダウン時 |
+| 自動保存 | 中身が変わってから **5 秒以内**・画面を閉じたとき・停止時（1.3.2 から。チェストの登録と自動転送フィルターは 5 分ごと） |
+| 控え（自動） | `plugins/GlobalStorage2/backup/storage-日時.json`（1時間に1回まで・20個） |
 
 !!! success "実装済み機能"
     共有倉庫（無限スタック・JSON 永続化）、6 行 GUI による取り出し／収納／カテゴリ分類／ページ送り、GS スティック、サーバー全体での共有、**自動収納チェスト**（指定したチェストを閉じた瞬間に中身を倉庫へ移送）、**自動転送フィルター**（プレイヤーごとに、拾った素材を倉庫へ自動転送）、NG ワールド指定、Geyser（統合版）クライアントへの収納操作互換。
@@ -132,7 +133,7 @@ GUI 最下行のカテゴリボタンは、`Material` 名と `material.isEdible(
 ## トラブルシューティング
 
 ??? failure "倉庫が空になった / アイテムが消えた"
-    `plugins/GlobalStorage2/storage.json` を確認してください。`onDisable` 前にクラッシュした場合、最後の自動保存（5 分ごと）以降の更新が失われる可能性があります。バックアップから `storage.json` を復元するとロールバックできます。
+    1.3.2 からは、強制終了されても失うのは最後の数秒分だけです。`storage.json` が壊れていたときは、起動時に控え（`plugins/GlobalStorage2/backup/`）から自動で戻し、壊れたファイルは `storage.json.failed-….bak` に残します。手で戻すときは、サーバーを止めてから、控えを `storage.json` の名前で上書きしてください。
 
 ??? failure "GS スティックで倉庫が開かない"
     プレイヤーの現在地のワールドが `config.yml` の `ng-worlds` に含まれている可能性があります。`/gs okworld <ワールド名>` で許可するか、別のワールドに移動して試してください。なお GS スティックの右クリックには権限チェックはありません（NGワールドでのみブロックされます）。
