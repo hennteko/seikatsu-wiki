@@ -108,10 +108,6 @@
 /lp group moderator setweight 10
 ```
 
-```text title="moderator に LWC の管理権限を付与する"
-/lp group moderator permission set lwc.mod true
-```
-
 ```text title="プレイヤーを moderator グループにする"
 /lp user Steve parent add moderator
 ```

@@ -1,0 +1,36 @@
+# AI回答Bot が受け取る手書きのファイル（WIKI の自動読み込みで ai-answer へ写す）
+# 追加・削除したらこの一覧も直す。書けるのは knowledge/*.js・personality.txt・server-info.js・routing.txt・minigames-common.md だけ
+minigames-common.md
+personality.txt
+routing.txt
+knowledge/basic.js
+knowledge/connection.js
+knowledge/economy.js
+knowledge/faq.js
+knowledge/mattarimmo-achievements.js
+knowledge/mattarimmo-arena.js
+knowledge/mattarimmo-atelier.js
+knowledge/mattarimmo-basics.js
+knowledge/mattarimmo-boss-equipment.js
+knowledge/mattarimmo-combat.js
+knowledge/mattarimmo-commands.js
+knowledge/mattarimmo-dungeons.js
+knowledge/mattarimmo-elements-enhance.js
+knowledge/mattarimmo-enemies.js
+knowledge/mattarimmo-equipment.js
+knowledge/mattarimmo-faq.js
+knowledge/mattarimmo-fish-cook.js
+knowledge/mattarimmo-gathering.js
+knowledge/mattarimmo-items-detail.js
+knowledge/mattarimmo-job-skills.js
+knowledge/mattarimmo-jobs.js
+knowledge/mattarimmo-materials.js
+knowledge/mattarimmo-misc.js
+knowledge/mattarimmo-quests.js
+knowledge/mattarimmo-recipes.js
+knowledge/mattarimmo-shops-daily.js
+knowledge/mattarimmo-skills-detail.js
+knowledge/mattarimmo-skills.js
+knowledge/mattarimmo-social.js
+knowledge/rules.js
+server-info.js

@@ -73,6 +73,9 @@ not_in_nav: |
 # ゲーム名からプレイヤー向けページを直接開く。OP向けは最後の「OP・運営向け」にまとめる
 nav:
   - ホーム: index.md
+  - 00 サーバー案内:
+      - はじめに・困ったとき: guide/server.md
+      - よくある質問: guide/faq.md
   - 01 ミニゲームメニュー（はじめに）:
       - メニューの使い方: minigamemenu/player.md
   - 02 案内・管理:
@@ -186,8 +189,6 @@ nav:
       - ペアくずし: minigames/paircrush/player.md
       - クッキー工房: minigames/cookieworks/player.md
       - 謎解き館: minigames/nazoquest/player.md
-  - 外部プラグイン:
-      - LWC（チェスト保護）: utility/lwc/player.md
   - 🛠️ OP・運営向け:
       - 01 ミニゲームメニュー:
           - ミニゲームメニュー: minigamemenu/op.md
@@ -302,5 +303,4 @@ nav:
           - Multiverse-Core: utility/multiverse-core.md
           - Multiverse-Inventories: utility/multiverse-inventories.md
           - Multiverse-Portals: utility/multiverse-portals.md
-          - LWC（チェスト保護）: utility/lwc/op.md
           - WorldEdit: terrain/worldedit.md
