@@ -9,10 +9,10 @@
 | 項目 | 値 |
 |---|---|
 | プラグイン名 | BoatGP |
-| バージョン | 1.0.0 |
+| バージョン | 1.2.0 |
 | api-version | 26.1.2 |
 | メインコマンド | `/boatgp`（エイリアス `/race`・`/マリカー`）/ join・leave・start・status・list は全員可、設定系は `boatgp.admin` |
-| 依存プラグイン | なし |
+| 依存プラグイン | MiniGameMenu（必須）・MattariCars（任意。レースカートの見た目に使う。無ければボート） |
 | 設定ファイル | `plugins/BoatGP/config.yml`、`items.yml`、`messages.yml`、`surfaces.yml`、`circuits/<名前>.yml` |
 
 !!! success "実装状況：Phase 2（アイテムバトル）"
@@ -52,6 +52,8 @@
 
 | キー | 既定値 | 説明 |
 |---|---|---|
+| `kart.vehicle` | car | 乗り物。`car` = 車の見た目のレースカート（車プラグイン MattariCars 0.4.0 以降が必要。無い・止まっているときは自動でボート）、`boat` = ボート。速さ・曲がり方・アイテムはどちらも同じ |
+| `kart.car-step-height` | 0.5 | レースカートが自動で登る段差の高さ（マス）。1 にするとコースの1マスの壁を越えられてしまう |
 | `kart.acceleration` | 0.10 | 1tickあたり現在速度を目標速度へ近づける割合 |
 | `kart.deceleration` | 0.18 | 1tickあたりの減速割合 |
 | `kart.default-grip` | 0.85 | 既定グリップ（路面側で上書きされる） |
