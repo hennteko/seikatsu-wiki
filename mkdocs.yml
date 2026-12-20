@@ -172,6 +172,7 @@ nav:
       - ババ抜き: minigames/babanuki/player.md
       - ゴッドフィールド: minigames/godfield/player.md
       - ライアーズテーブル: minigames/liarstable/player.md
+      - あいうえバトル: minigames/aiue/player.md
       - ショットガンルーレット: minigames/shotgun/player.md
       - オセロ: minigames/othello/player.md
       - 椅子取りゲーム: minigames/musicchair/player.md
@@ -281,6 +282,7 @@ nav:
           - ババ抜き: minigames/babanuki/op.md
           - ゴッドフィールド: minigames/godfield/op.md
           - ライアーズテーブル: minigames/liarstable/op.md
+          - あいうえバトル: minigames/aiue/op.md
           - ショットガンルーレット: minigames/shotgun/op.md
           - オセロ: minigames/othello/op.md
           - 椅子取りゲーム: minigames/musicchair/op.md
