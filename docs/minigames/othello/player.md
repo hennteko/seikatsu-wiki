@@ -5,11 +5,13 @@
 !!! success "このゲームでできること"
     - 実物大の盤でオセロを打つ
     - ほかのプレイヤーと1対1で対局する
+    - ロビーのみんなでトーナメントを開いて、優勝を目指す
     - ソロのCPU段位戦で、11段階を勝ち抜く
 
 !!! tip "ここが魅力"
     - 大きな石がひっくり返る光景が気持ちいい
     - 置けるマスが光るので、初めてでも迷わない
+    - 盤が複数あれば、何組も同時に対局できる
 
 ブロックで作られた実物大のオセロ盤で対局します。マスをクリックして石を置き、相手の石をはさんでひっくり返しながら、盤面の石を多くした方が勝ちです。
 
@@ -20,10 +22,11 @@
 !!! abstract "クイック情報"
     | 項目 | 内容 |
     |---|---|
-    | 形式 | 対人戦（1対1・勝ち残り）／**ソロ：CPU段位戦**（1人・11段階を勝ち抜き） |
+    | 形式 | 対人戦（1対1・勝ち残り）／**トーナメント**（ロビー全員で勝ち抜き戦）／**ソロ：CPU段位戦**（1人・11段階を勝ち抜き） |
     | 1手の制限時間 | 既定30秒（時間切れはランダム着手または負け・運営設定） |
     | 石の置き方 | 盤を見て置きたいマスをクリック（既定32ブロック以内） |
-    | 参加方法 | 対人戦：参加看板／`/othello join`　ソロ：ソロ看板／`/othello solo`（`/oth` でも可） |
+    | 参加方法 | 対人戦・トーナメント：参加看板／`/othello join`　ソロ：ソロ看板／`/othello solo`（`/oth` でも可） |
+    | 会場（盤） | 運営が複数の盤を置いていれば、空いている盤で同時に対局できる |
 
 ## 遊び方
 
@@ -31,7 +34,7 @@
 <figure class="fig"><svg viewBox="0 0 360 140" role="img" aria-label="石のひっくり返し方"><rect x="22" y="24" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="48" y="24" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="74" y="24" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="100" y="24" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="126" y="24" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="22" y="50" width="25" height="25" rx="1" fill="#3f8f5a"/><circle cx="34.5" cy="62.5" r="4" fill="#b6f58e"/><rect x="48" y="50" width="25" height="25" rx="1" fill="#3f8f5a"/><circle cx="60.5" cy="62.5" r="9.88" fill="#ffffff"/><rect x="74" y="50" width="25" height="25" rx="1" fill="#3f8f5a"/><circle cx="86.5" cy="62.5" r="9.88" fill="#ffffff"/><rect x="100" y="50" width="25" height="25" rx="1" fill="#3f8f5a"/><circle cx="112.5" cy="62.5" r="9.88" fill="#ffffff"/><rect x="126" y="50" width="25" height="25" rx="1" fill="#3f8f5a"/><circle cx="138.5" cy="62.5" r="9.88" fill="#3a3f4a"/><rect x="22" y="76" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="48" y="76" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="74" y="76" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="100" y="76" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="126" y="76" width="25" height="25" rx="1" fill="#3f8f5a"/><path d="M160 62L196 62" fill="none" stroke="var(--f-sub)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M189.0 58.2L196 62L189.0 65.8" fill="none" stroke="var(--f-sub)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="206" y="24" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="232" y="24" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="258" y="24" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="284" y="24" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="310" y="24" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="206" y="50" width="25" height="25" rx="1" fill="#3f8f5a"/><circle cx="218.5" cy="62.5" r="9.88" fill="#3a3f4a" stroke="#e8b22e" stroke-width="3"/><rect x="232" y="50" width="25" height="25" rx="1" fill="#3f8f5a"/><circle cx="244.5" cy="62.5" r="9.88" fill="#3a3f4a"/><rect x="258" y="50" width="25" height="25" rx="1" fill="#3f8f5a"/><circle cx="270.5" cy="62.5" r="9.88" fill="#3a3f4a"/><rect x="284" y="50" width="25" height="25" rx="1" fill="#3f8f5a"/><circle cx="296.5" cy="62.5" r="9.88" fill="#3a3f4a"/><rect x="310" y="50" width="25" height="25" rx="1" fill="#3f8f5a"/><circle cx="322.5" cy="62.5" r="9.88" fill="#3a3f4a"/><rect x="206" y="76" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="232" y="76" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="258" y="76" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="284" y="76" width="25" height="25" rx="1" fill="#3f8f5a"/><rect x="310" y="76" width="25" height="25" rx="1" fill="#3f8f5a"/><text x="86" y="18" font-size="12" fill="var(--f-ink)" text-anchor="middle" font-weight="700">黒の番</text><text x="270" y="18" font-size="12" fill="var(--f-ink)" text-anchor="middle" font-weight="700">3つとも黒になる</text><text x="34" y="124" font-size="11.5" fill="var(--f-g)" text-anchor="start" font-weight="700">ここに置くと…</text><path d="M36 112V90M31 96L36 89L41 96" fill="none" stroke="var(--f-g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>たて・よこ・ななめの、どの向きでもはさめます</figcaption></figure>
 <!-- /図 -->
 
-1. ロビーの参加看板か `/othello join` で参加します（出場者以外は観戦）。
+1. ロビーの参加看板か `/othello join` で参加します（出場者以外は観戦。盤が複数あるときは、いちばん近い盤の対局が見えます）。
 2. 対局が始まると、黒（先手）・白（後手）に分かれて盤の前に立ちます。
 3. 自分の手番になったら、**置けるマス（自分にだけ緑の粒で表示）** を見て、そのマスを **クリック** します。
 4. はさんだ相手の石が自動でめくれます。直前に置かれた石は光ります。
@@ -45,13 +48,34 @@
 
 | モード | 内容 |
 |---|---|
-| 対人戦（classic） | プレイヤー同士の1対1。**勝者は次の対局にも続けて出場**（勝ち残り） |
+| 対人戦（classic） | プレイヤー同士の1対1。**勝者は次の対局にも続けて出場**（勝ち残り）。盤が複数あれば、開始看板を押すたびに空いている盤で次の2人が対局 |
+| トーナメント | 開始したときにロビーにいる人 **全員で勝ち抜き戦**。最後まで勝ち残った人が優勝（下の章） |
 | ソロ：CPU段位戦 | 1人で CPU と対局。**5級から順に勝ち抜き**、何段まで行けるかを競う（下の章） |
 | ソロ：練習1局 | 好きな段位の CPU と1局だけ（段位戦の記録には残らない） |
 
 !!! note "CPU との対局はソロ（段位戦・練習）だけになりました"
     以前の「やさしい／ふつう／むずかしい」の CPU 戦は、段位に一本化しました。CPU と遊ぶときは **ソロ看板** か `/othello solo` を使ってください（以前の CPU の開始看板は、ソロ看板に変わっています）。
     以前の CPU 戦の勝敗は、同じ強さの段位（やさしい→5級、ふつう→4級、むずかしい→1級）の成績に引き継いでいます。
+
+## トーナメント
+
+<!-- 図:othello_図3 -->
+<figure class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="トーナメントの進み方"><rect x="8" y="14" width="62" height="24" rx="4" fill="var(--f-pan)" stroke="var(--f-line)" stroke-width="1.5"/><text x="39" y="30" font-size="12" fill="var(--f-ink)" text-anchor="middle" font-weight="700">Aさん</text><rect x="8" y="44" width="62" height="24" rx="4" fill="var(--f-pan)" stroke="var(--f-line)" stroke-width="1.5"/><text x="39" y="60" font-size="12" fill="var(--f-ink)" text-anchor="middle" font-weight="700">Bさん</text><rect x="8" y="86" width="62" height="24" rx="4" fill="var(--f-pan)" stroke="var(--f-line)" stroke-width="1.5"/><text x="39" y="102" font-size="12" fill="var(--f-ink)" text-anchor="middle" font-weight="700">Cさん</text><rect x="8" y="116" width="62" height="24" rx="4" fill="var(--f-pan)" stroke="var(--f-line)" stroke-width="1.5"/><text x="39" y="132" font-size="12" fill="var(--f-ink)" text-anchor="middle" font-weight="700">Dさん</text><path d="M70 26H96V56H70M96 41H124" fill="none" stroke="var(--f-sub)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 98H96V128H70M96 113H124" fill="none" stroke="var(--f-sub)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="124" y="29" width="70" height="24" rx="4" fill="var(--f-pan)" stroke="var(--f-b)" stroke-width="2"/><text x="159" y="45" font-size="11.5" fill="var(--f-ink)" text-anchor="middle" font-weight="700">勝った人</text><text x="110" y="23" font-size="10.5" fill="var(--f-b)" text-anchor="start" font-weight="700">会場1</text><rect x="124" y="101" width="70" height="24" rx="4" fill="var(--f-pan)" stroke="var(--f-b)" stroke-width="2"/><text x="159" y="117" font-size="11.5" fill="var(--f-ink)" text-anchor="middle" font-weight="700">勝った人</text><text x="110" y="95" font-size="10.5" fill="var(--f-b)" text-anchor="start" font-weight="700">会場2</text><path d="M194 41H222V113H194M222 77H262" fill="none" stroke="var(--f-sub)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="228" y="70" font-size="12" fill="var(--f-ink)" text-anchor="start" font-weight="700">決勝</text><g transform="translate(284 77) scale(1)"><path d="M-10 -15H10V-5Q10 5 0 6Q-10 5 -10 -5Z" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -12H-16Q-16 -2 -9 -2M10 -12H16Q16 -2 9 -2" fill="none" stroke="#e8b22e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2.5" y="6" width="5" height="6" rx="0" fill="#e8b22e"/><rect x="-9" y="12" width="18" height="5" rx="1" fill="#a9743f" stroke="#3a3f4a" stroke-width="1"/></g><text x="306" y="82" font-size="13" fill="var(--f-ink)" text-anchor="start" font-weight="700">優勝！</text></svg><figcaption>会場が2つあれば、準決勝の2局を同時に行います。引き分けは色を入れ替えてもう1局</figcaption></figure>
+<!-- /図 -->
+
+ロビーにいる人 **全員で勝ち抜き戦** をします（既定では3人から）。
+
+1. 参加看板か `/othello join` でロビーに入ります。
+2. だれかが **トーナメントの開始看板** を押す（または `/othello start tournament`）と、そのときロビーにいる人 **全員** で組み合わせが決まります（くじ引き）。
+3. 人数が 4・8・16… に足りないときは、何人かが **シード**（1回戦は不戦勝）になります。
+4. 盤（会場）が2つ以上あるときは、同じ回戦の対局を **同時に** 行います。足りなければ、盤が空いた順に対局します。
+5. 勝った人が次の回戦へ進みます。**決勝** で勝った人が優勝です（サーバー全体に知らせます）。3位決定戦はありません。
+
+- **引き分けは、黒と白を入れ替えてもう1局** です（決着がつくまで）。
+- 自分の対局の前にロビーを出る・切断すると **不戦敗** です。対局中に出たときは、その対局の負けです。
+- トーナメントの間は、ほかの対人戦は始められません（あとから来た人は次から参加できます）。ソロは、空いている盤があれば遊べます。
+- 組み合わせと勝ち上がりは `/othello bracket` で見られます。
+- 優勝回数はランキング（`/othello ranking`）の「トーナメント優勝」に残ります。
 
 ## CPU段位戦（ソロモード）
 
@@ -69,7 +93,7 @@
 
 - 途中でやめたいときは、ソロメニューの **「ここでやめる」**。そこまで突破した段位で記録されます。
 - メニューを閉じてもロビーにいるままです。ホットバーの **ネザースター（ソロメニュー）** を右クリック／タップで開き直せます。
-- 盤面は対人戦と共用です。だれかが対局中は始められません（空くとメニューのボタンが戻ります）。
+- 盤面は対人戦と共用です。空いている盤（会場）で対局します。全部の盤が使用中のときは始められません（空くとメニューのボタンが戻ります）。
 
 ### 段位と CPU の強さ
 
@@ -117,7 +141,7 @@
 | 本 | ルール |
 | 紙 | 前回の結果 |
 | 金ブロック | ランキング上位5人と自分の順位 |
-| ガラス板 | 盤面の状況（空き／使用中） |
+| ガラス板 | 盤面の状況（空いている盤があるか） |
 | プレイヤーの頭 | あなたの段位と段位ごとの勝敗 |
 | ドア | ロビー退出（持ち物が戻ります） |
 
@@ -132,12 +156,13 @@
 
 ## 勝敗と成績
 
-終局時に石が多い方の勝ちです。**投了**（`/othello resign`）すると負けになります。対人戦の勝利数は `/othello top`、CPU段位戦のランキングは `/othello ranking dan` で確認できます。`/othello stats` では自分の成績（対人戦・段位・段位ごとの勝敗）を表示します。
+終局時に石が多い方の勝ちです。**投了**（`/othello resign`）すると負けになります。対人戦の勝利数は `/othello top`、トーナメントの優勝回数は `/othello ranking`、CPU段位戦のランキングは `/othello ranking dan` で確認できます。`/othello stats` では自分の成績（対人戦・段位・段位ごとの勝敗）を表示します。
 
 ## 参加方法
 
 1. `[Othello]` 参加看板をクリック、または `/othello join`。
 2. 開始看板のクリックまたは `/othello start classic`（全員可）で対人戦を開始。
+   トーナメントは、トーナメントの開始看板か `/othello start tournament` で開始（ロビーの全員が出場）。
    1人で遊ぶときは、ソロ看板か `/othello solo` で CPU段位戦へ。
 3. ロビーが混んでいるときは、出場者以外は観戦になります（対人戦は勝ち残り式で順に出場）。
 
@@ -150,7 +175,9 @@
 | `/othello help` | コマンドの一覧を表示する（全員可） |
 | `/othello join` | ロビーに参加する（参加看板と同等・全員可） |
 | `/othello leave` | ロビーから離脱する（全員可） |
-| `/othello start classic` | 対人戦を開始する（開始看板と同等・全員可） |
+| `/othello start classic` | 対人戦を開始する（開始看板と同等・全員可。`classic` は省略可） |
+| `/othello start tournament` | ロビーの全員でトーナメントを開始する（全員可） |
+| `/othello bracket` | トーナメントの組み合わせと勝ち上がりを見る |
 | `/othello solo` | ソロ（CPU段位戦）で参加してソロメニューを開く |
 | `/othello solo dan` | メニューを通さずに段位戦を始める（挑戦中なら次の対局） |
 | `/othello solo <段位>` | メニューを通さずに練習1局（例：`/othello solo kyu3`） |
@@ -181,7 +208,13 @@
     参加看板か `/othello join` を使うと、通常の在籍（対人戦に出場する側）に切り替わります。段位戦の挑戦中なら、そこまでで記録されます。
 
 ??? question "対人戦で自分の番が来ません"
-    対人戦は勝ち残り式です。すでに対局中の場合は、空くまで待つか観戦になります（運営の設定によります）。
+    対人戦は勝ち残り式です。すでに対局中の場合は、空くまで待つか観戦になります（運営の設定によります）。盤が複数ある場合は、もう一度開始看板を押すと、空いている盤で次の2人が対局します。
+
+??? question "トーナメントの途中から入れますか？"
+    始まったあとに来た人は、そのトーナメントには入れません。ロビーで観戦して、次の対局から参加してください。
+
+??? question "トーナメントで引き分けたら？"
+    黒と白を入れ替えて、決着がつくまでもう1局します。
 
 ---
 

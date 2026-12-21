@@ -2,7 +2,7 @@
 
 # オセロ（Othello） ― OP・運営ガイド { .page-op #othello-op }
 
-オセロ（実物大オセロ）の導入・盤／スポーン／看板設定・盤の敷設・config・権限・管理コマンドをまとめます。地点・盤・看板はコマンドで登録すると自動保存されます。
+オセロ（実物大オセロ）の導入・盤（会場）／スポーン／看板設定・盤の敷設・トーナメント・config・権限・管理コマンドをまとめます。地点・盤・看板はコマンドで登録すると自動保存されます。
 
 ## 基本情報
 
@@ -11,7 +11,7 @@
 | プラグイン名 | Othello |
 | メインコマンド | `/othello`（エイリアス `/oth`・`/オセロ`） |
 | api-version | 26.1.2 |
-| 依存プラグイン | なし |
+| 依存プラグイン | MiniGameMenu（必須）／floodgate・Geyser-Spigot（任意） |
 | 設定ファイル | `plugins/Othello/config.yml` |
 | 記録ファイル | `plugins/Othello/stats.yml`（対人戦の勝敗）／`plugins/Othello/solo-records.yml`（CPU段位戦・段位ごとの勝敗） |
 | 権限ノード | `othello.admin`（既定OP） |
@@ -24,7 +24,8 @@
 4. `/othello setstartspawn`・`/othello setlobby` で初期スポーンとロビーを設定する。
 5. 盤を置きたい場所の真ん中に立って `/othello setboard` で盤を設定し、`/othello buildboard` で盤の床を敷く。
 6. 黒・白の観戦（着席）位置を `/othello setspawn black`・`setspawn white` で設定する。
-7. 参加・離脱・開始の看板と、**ソロ看板（CPU段位戦の入口）** を設置し、`/othello status` で確認する。
+7. 盤を増やすときは、別の場所の真ん中に立って `/othello setboard 2`（3つ目は `setboard 3`…）。下の「複数の会場（盤）」を参照。
+8. 参加・離脱・開始（対人戦・トーナメント）の看板と、**ソロ看板（CPU段位戦の入口）** を設置し、`/othello status` で確認する。
 
 ## 設定ツール（ワンド）
 
@@ -91,6 +92,57 @@
 /othello buildboard
 ```
 
+## 複数の会場（盤）
+
+盤は何面でも置けます。会場1 が今までの盤で、会場2 以降を足すと、**対人戦・トーナメント・ソロが空いている盤を使って同時に進みます**（共通ルール 5-2：会場1 → 空いている会場の順）。開始看板・参加看板はどの会場とも共通です（会場を選ぶ看板はありません）。
+
+```text title="会場2 の盤を設定（会場2 の盤の真ん中に立って実行。無ければ会場2 を作る）"
+/othello setboard 2
+```
+
+```text title="会場2 の盤の床を敷く"
+/othello buildboard 2
+```
+
+```text title="会場2 の黒（先手）のスポーン"
+/othello setspawn black 2
+```
+
+```text title="会場2 の白（後手）のスポーン"
+/othello setspawn white 2
+```
+
+- 番号を省略すると会場1 です（今までどおり）。
+- ほかの会場の盤と重なる位置には設定できません（離れた場所に立ってやり直してください）。
+- 会場2 以降の黒・白のスポーンが未設定のときは、盤の北側（黒）・南側（白）のすぐ外に立たせます。
+- 管理メニュー（マルチ設定）の1段目の **フィールド＝会場** です。②〜④で会場を選び（無ければ作る）、⑦「ここを盤の中心にする」・⑧「盤面の床を敷く」、その下の黒・白のスポーンと盤の枠の表示は、選んでいる会場に対して働きます。⑨で会場2 以降を削除できます（2回押し。会場1 は消せません。盤の床ブロックは残ります）。
+- 会場が2つ以上あるとき、対局に出ていない在籍者には **いちばん近い盤** の手の進み・ボスバーが見えます。対局の開始と結果は在籍者全員に流れます。
+- 保存先：会場1 は `board.origin`・`spawns.black|white`、会場2 以降は `venues.<番号>.origin|black|white`（今の設定の移し替えは不要）。
+
+## トーナメント
+
+開始したときにロビーにいる人（ソロ在籍を除く）**全員で勝ち抜き戦** をします。遊び方は [プレイヤー向けページ](player.md#トーナメント) を見てください。
+
+```text title="トーナメントの開始看板を登録（看板を見て実行）"
+/othello setsign start tournament
+```
+
+```text title="トーナメントを開始（開始看板と同じ。全員可）"
+/othello start tournament
+```
+
+```text title="組み合わせを見る（全員可）"
+/othello bracket
+```
+
+- くじ（並べ替え）で組み合わせを作り、2の累乗に足りない分はシード（1回戦は不戦勝）にします。
+- 同じ回戦の対局は、空いている会場に順番に入れます。会場が足りなければ、空いた順に対局します。
+- 引き分けは黒と白を入れ替えてもう1局（決着まで）。3位決定戦はなし。
+- 対局の前にロビーにいない人は不戦敗、カウントダウン中・対局中に抜けた人はその対局の負けです。
+- トーナメントの間は、対人戦（classic）は始められません。ソロは、まだ会場に入っていない組の分の会場を残したうえで、空いていれば遊べます。
+- 優勝者はサーバー全体に知らせ（`tournament.broadcast-result`）、共通ランキングの「トーナメント優勝」（`multi.tournament`）に1回足します。各対局の勝敗は今までどおり対人戦の戦績・勝利数に入ります（カウントダウン中の不戦勝は入れません）。
+- `/othello stop` はトーナメントごと中止します（記録なし）。トーナメントの対局は会場ごとには止められません。
+
 ```text title="参加／離脱／開始の看板を登録（看板を見て実行）"
 /othello setsign join
 /othello setsign leave
@@ -111,8 +163,8 @@
 1人で CPU に何段まで勝ち抜けるかを競うモードです。遊び方は [プレイヤー向けページ](player.md#cpu段位戦ソロモード) を見てください。
 
 - 入口は **ソロ看板** と `/othello solo`。ソロで入った人は **ソロ在籍** になり、対人戦には出場しません（`/othello join` で通常在籍に戻れます）。
-- 盤面は対人戦と共用です。どちらかが対局中は、もう一方は始められません（自動では始めません）。
-- **CPU との対局はソロだけ** です（以前の「やさしい／ふつう／むずかしい」＝ `start cpu-○○` は廃止）。`/othello start cpu-○○` を実行すると `/othello solo` を案内します。開始看板は対人戦（classic）だけです。
+- 盤面は対人戦と共用です。空いている会場で対局します（全部の会場が使用中なら始められません）。
+- **CPU との対局はソロだけ** です（以前の「やさしい／ふつう／むずかしい」＝ `start cpu-○○` は廃止）。`/othello start cpu-○○` を実行すると `/othello solo` を案内します。開始看板は対人戦（classic）とトーナメント（tournament）です。
 - ソロの対局には **ほかの在籍者が観戦** できます（ボスバーも見えます）。
 - 記録は `solo-records.yml`（データ用。ConfigUpdater の対象外）。段位ごとの勝敗（段位戦・練習）もここに残ります。
 
@@ -143,7 +195,7 @@
 !!! tip "調整のコツ"
     - `strong-eval: false` で偶数の手数（2・4…）を読ませると、1つ下の段位とあまり差が出ません。2手以上読む段位は `strong-eval: true` がおすすめです。
     - 思考時間は既定で1手 **最大1.5秒**（`solo.dan.max-think-ms`）。超えそうなときは読み終えた一番深い結果で打つので、深くしすぎてもサーバーは止まりません。
-    - 思考は非同期スレッドで行うので、深く読ませてもサーバー（メインスレッド）は止まりません。CPU の対局は盤が1つなので同時に1局だけです。
+    - 思考は非同期スレッドで行うので、深く読ませてもサーバー（メインスレッド）は止まりません。CPU の対局は会場の数まで同時に行えます。
     - 1手あたりの最長思考時間（テスト環境：2コア）：三段 約0.4秒、四段 約1.3秒（上限1.5秒）、五段 2.5秒（上限）、名人 3秒（上限。平均は約0.7秒）。
     - 段位ごとに `think-ms` で思考時間の上限を変えられます（省略すると `solo.dan.max-think-ms`）。
 
@@ -188,6 +240,9 @@
 | `flip-animation` | true | 石をめくるアニメーション |
 | `glow-last-move` | true | 直前に置いた石を光らせる |
 | `queue.winner-stays` | true | 対人戦の勝者を次の対局にも続けて出す（勝ち残り） |
+| `tournament.min-players` | 3 | トーナメントを始められる最低人数（2以上） |
+| `tournament.round-interval` | 5 | 回戦と回戦の間の待ち時間（秒） |
+| `tournament.broadcast-result` | true | 優勝者をサーバー全体に知らせる |
 | `cpu.think-ticks` | 20 | CPUが打つまでの最低待ち時間（20＝1秒） |
 | `cpu.player-color` | random | CPU と対局するとき（ソロ）のプレイヤーの色（`random`/`black`＝先手/`white`＝後手） |
 
@@ -240,7 +295,7 @@
 | `bedrock.name-prefix` | `"."` | Floodgate が入っていないときに統合版と見なす名前の接頭辞 |
 
 !!! note "自動生成される領域（手動編集不要）"
-    `default-spawn` / `lobby-spawn` / `spawns`（black/white）/ `board.origin` / `signs`（看板）はコマンドで自動保存されます。設定変更は次の対局から反映されます（`/othello reload` で再読み込み）。
+    `default-spawn` / `lobby-spawn` / `spawns`（black/white）/ `board.origin` / `venues`（会場2 以降）/ `signs`（看板）はコマンドで自動保存されます。設定変更は次の対局から反映されます（`/othello reload` で再読み込み）。
 
 ## 管理コマンド
 
@@ -250,17 +305,18 @@
 | `/othello menu` | 設定メニュー（GUI）を開く |
 | `/othello setstartspawn` | 初期スポーンを設定 |
 | `/othello setlobby` | ロビーを設定 |
-| `/othello setspawn <black\|white>` | 黒／白のプレイ位置を設定 |
-| `/othello setboard` | 立っている位置を真ん中にして盤を設定 |
-| `/othello buildboard` | 盤の床を敷く／敷き直す |
+| `/othello setspawn <black\|white> [会場]` | 黒／白のプレイ位置を設定（会場を省略すると会場1） |
+| `/othello setboard [会場]` | 立っている位置を真ん中にして盤を設定（新しい番号なら会場を作る） |
+| `/othello buildboard [会場]` | 盤の床を敷く／敷き直す |
 | `/othello setsign <join\|leave\|start <モード>\|delete>` | 看板を設定／解除 |
 | `/othello setsign solo` | ソロ看板（CPU段位戦の入口）を登録 |
 | `/othello ranking reset <プレイヤー\|all>` | 段位戦の記録を消す（コンソールからも可） |
-| `/othello stop` | 対局を強制終了（段位戦の対局なら、その対局は無効で挑戦は続く） |
+| `/othello stop [会場]` | 対局を強制終了（会場を省略すると全会場とトーナメント。段位戦の対局なら、その対局は無効で挑戦は続く） |
 | `/othello reload` | config を再読み込み |
 | `/othello leave <プレイヤー>` | 指定プレイヤーを強制離脱させる（OP限定。引数なしは全員可の自己離脱） |
 | `/othello lobbyfix <プレイヤー> [force]` | ロビー退避データを手動で復旧 |
-| `/othello status` | 設定状況・現在の状況を確認（全員可） |
+| `/othello status` | 設定状況・現在の状況を確認（会場ごとの盤・スポーン・対局、トーナメント。全員可） |
+| `/othello start tournament` / `bracket` | トーナメントの開始／組み合わせの表示（全員可） |
 | `/othello top` / `stats` | ランキング／成績を表示（全員可） |
 | `/othello solo [dan\|<段位>]` / `ranking dan` | ソロ（CPU段位戦）／段位戦ランキング（全員可） |
 
@@ -271,12 +327,15 @@
 | `othello.admin` | OP | セットアップ・盤敷設・看板設置・設定ツール／メニュー・強制停止・lobbyfix など管理系すべて |
 
 !!! info "権限不要で全員が使えるコマンド"
-    `/othello join`・`/othello leave`・`/othello start <モード>`・`/othello solo`・`/othello resign`・`/othello status`・`/othello top`・`/othello stats`・`/othello ranking dan` は権限チェックがなく、全プレイヤーが使えます。
+    `/othello help`・`/othello join`・`/othello leave`・`/othello start <モード>`・`/othello bracket`・`/othello solo`・`/othello resign`・`/othello status`・`/othello top`・`/othello stats`・`/othello ranking dan` は権限チェックがなく、全プレイヤーが使えます。
 
 ## トラブルシューティング
 
 ??? failure "対局が開始できない"
-    `/othello status` を確認してください。盤（`setboard`＋`buildboard`）・黒/白のプレイ位置・ロビーが設定されている必要があります。
+    `/othello status` を確認してください。盤（`setboard`＋`buildboard`）・黒/白のプレイ位置・ロビーが設定されている必要があります。トーナメント中は対人戦を始められません（`/othello bracket` で進み具合を確認、止めるなら `/othello stop`）。全部の会場が対局中のときも始められません。
+
+??? failure "盤・ロビーを設定したのに「未設定」と出る（1.1.1 まで）"
+    1.1.1 までは、設定した直後は「未設定」の扱いになり、`/othello reload` か再起動で直っていました。1.2.0 で、設定した直後から使えるようにしました。
 
 ??? failure "ソロ（段位戦）が始められない"
     ソロメニューの開始ボタンがバリアのときは、理由が表示されています。「盤面を使用中」は対人戦か他の人のソロが対局中、「ソロは無効」は `solo.enabled: false` です。`/othello status` の [ソロ（CPU段位戦）] でも確認できます。
