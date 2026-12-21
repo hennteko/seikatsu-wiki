@@ -45,6 +45,8 @@ ng-worlds:
 | キー | 既定値 | 説明 |
 |---|---|---|
 | `ng-worlds` | `["example_world_disable"]` | GS スティックでの倉庫オープンを禁止するワールド名のリスト。`/gs ngworld` / `/gs okworld` でも編集可能 |
+| `auto-save-minutes` | `5` | チェストの登録・自動転送フィルターなどをまとめて保存する間隔（分。最小 1） |
+| `log-auto-save` | `false` | まとめて保存するたびに「Auto-saved GlobalStorage data.」をコンソールに出す（1.3.4 から既定で出さない。保存の失敗はいつも出る） |
 
 !!! note "ng-worlds の効果範囲"
     `ng-worlds` は **GS スティックの右クリック** にのみ作用します。`/gs open`（OP のみ）はワールドに関係なく実行できます。また、自動収納チェスト・自動転送フィルターはワールド制限の対象外です。
