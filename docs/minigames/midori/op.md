@@ -19,7 +19,7 @@
 
 ## 導入手順
 
-1. ビルドした `Midori-1.0.0.jar` をサーバーの `plugins/` に置いて起動する（`config.yml` が自動生成される）。
+1. ビルドした `Midori-<版>.jar` をサーバーの `plugins/` に置いて起動する（`config.yml` が自動生成される）。
 2. 会場を作る：チェスト（または樽）・かまど・リサイクルボックス用のブロック・鉄扉（任意）を置く。
 3. 下の「セットアップ手順」で地点・ブロック・看板を登録する。
 4. `/midori status` で未設定が無いか確認する。
@@ -186,7 +186,7 @@
 | `collector.refill-seconds` | 40 | 収集の2次元ポケットの補充間隔 |
 | `collector.refill-amount` | 20 | 1回の補充数 |
 
-役職ID：kantei（鑑定）・kakunin（確認）・choshu（聴取）・teni（転移）・ansatsu（暗殺）・kyojin（巨人）・tomei（透明）・soshitsu（喪失）・himitsu（秘密）・ryori（料理）・reino（霊能）・kagishi（鍵師）・shippu（疾風）・dorobo（泥棒）・shugo（守護）・kaibutsu（怪物）・shonin（商人）・kakuto（格闘）・shushu（収集）・kyuketsu（吸血）・muko（無効）・tantei（探偵）・ronpa（論破）・koritsu（効率）・koun（幸運）・bunseki（分析）・ryoiki（領域）・kirifuda（切札）
+役職ID：kantei（鑑定）・kakunin（確認）・choshu（聴取）・teni（転移）・ansatsu（暗殺）・kyojin（巨人）・tomei（透明）・soshitsu（喪失）・himitsu（秘密）・ryori（料理）・reino（霊能）・kagishi（鍵師）・shippu（疾風）・dorobo（泥棒）・shugo（守護）・kaibutsu（怪物）・shonin（商人）・kakuto（格闘）・shushu（収集）・kyuketsu（吸血）・muko（無効）・tantei（探偵）・ronpa（論破）・koritsu（効率）・koun（幸運）・bunseki（分析）・ryoiki（領域）・kirifuda（切札）・kyoki（狂気）
 
 ### 名前表示・メッセージ
 
