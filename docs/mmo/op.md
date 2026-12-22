@@ -197,7 +197,7 @@ MMOツールの配布はOPが直接付与できます。
 
 - 既定（add）… サーバーに無いエントリだけを追加。運営の編集は残ります。
 - `mode: replace` … 同じIDのエントリを丸ごと置き換えます（クエストの修正など）。置き換えた内容はコンソールに出ます。
-- これまでのパッチ：`adventurer_magic_v1`（マナ弾の追加）、`quest_fix_v1`（MAIN_1_5・MAIN_5_5 の修正）、`quest_fix_v2`（MAIN_5_7 の話す相手をダンジョン案内人に）。
+- これまでのパッチ：`adventurer_magic_v1`（マナ弾の追加）、`quest_fix_v1`（MAIN_1_5・MAIN_5_5 の修正）、`quest_fix_v2`（MAIN_5_7 の話す相手をダンジョン案内人に）、`quest_fix_v3`（釣り系の転職試練の魚の名前・セリフ・必要な釣りLvの説明）、`fisher_skills_v1`（釣り師の技12個の追加）。
 
 ## 錬金（クラフト）の設定
 
@@ -231,6 +231,27 @@ MMOツールの配布はOPが直接付与できます。
 | `alchemy.quality-cap.*` | 300/500/750/999 | ランクごとの品質の上限（見習い・職人・名匠・伝説） |
 | `alchemy.guild-rank-by-tier` | `[2, 3, 4]` | アトリエのティア1・2・3…のときのギルドの釜のランク |
 
+## 転職と技の設定（config.yml）
+
+| config.yml のキー | 既定 | 内容 |
+|---|---|---|
+| `job.skill-level-shift` | `true` | 技の必要Lvを職業ごとに前倒し（その職業の最初の技がLv1。間隔はそのまま） |
+| `job.grant-entry-skills` | `true` | 転職したとき、Lv1で覚えられる技（入門技）を無料で覚える |
+
+## 釣りの設定（config.yml）
+
+| config.yml のキー | 既定 | 内容 |
+|---|---|---|
+| `fishing.early-exp.rate` | `0.5` | 序盤の釣りLvの必要経験値の倍率（`1.0` で無効） |
+| `fishing.early-exp.until-level` | `10` | この釣りLvまでは `rate` のまま |
+| `fishing.early-exp.full-level` | `30` | この釣りLvに向けて少しずつ元（1.0倍）に戻す |
+| `fishing.timing-game.grace-ms` | `300` | 大物の動作の指示が出てから入力を受け付けない時間（ミリ秒） |
+| `fishing.timing-game.look-up-pitch` | `-45.0` | 「上を向いた」とみなす角度（-90が真上） |
+| `fishing.hint.interval-seconds` | `180` | 試練の魚がまだ釣りLv不足のときに出すヒントの間隔（秒） |
+
+- 釣り師カイト（`fishing_master`）に話しかけると「釣りの手引き」が開きます。
+- 必要経験値を下げても、すでに貯まっている経験値はそのまま。次に釣ったとき・`/fishing`・手引きを開いたとき・釣りの転職NPCに話したときに釣りLvが上がり直します。
+
 ## イベント運営
 
 !!! example "ボス討伐イベントの流れ"
@@ -260,7 +281,7 @@ MMOツールの配布はOPが直接付与できます。
 | クエスト | `quests.yml` | `/quest reload` | `/quest info <id>` |
 | ショップ | `shops.yml` | `/mmoshop reload` | `/mmoshop info <id>` |
 | スキル | `skills.yml` | `/skill reload` | `/skill info <id>` |
-| 釣り | `fishing.yml` | `/fishing reload` | `/fishing list` |
+| 釣り | `fishing.yml` | `/fishing reload` | `/fishing list`・`/fishing guide` |
 
 !!! danger "2か所の同期を忘れずに"
     サーバー側（`plugins/MattariMMO/01_定義/`）だけを編集すると、次のプラグイン更新時にリポジトリ側の内容で巻き戻ります。恒久的な変更は必ずリポジトリの `src/main/resources/` にも同じ変更を入れてください。既存アイテムのIDは変更しないこと（変えるとプレイヤーの所持品が消えます）。

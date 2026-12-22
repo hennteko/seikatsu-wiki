@@ -2,7 +2,20 @@
 
 <div class="audience-banner player">👤 プレイヤー向けページ — サーバーで遊ぶ全員向けの内容です。</div>
 
+!!! success "MMOの職業でできること"
+    - 冒険者から、戦闘職・生産職へ転職する
+    - 職業ごとの技を覚えて、ホットバーにセットして使う
+    - ステータスを振って、自分好みに育てる
+
+!!! tip "ここが魅力"
+    - 転職した瞬間から入門技が使えるので、すぐに新しい戦い方を試せる
+    - 上級職ほど、とがった専用技が手に入る
+
 まったりMMOの核になるのが **職業（ジョブ）** です。最初は全員「冒険者」からスタートし、レベルと条件を満たすことで **戦闘職・生産職** へ転職できます。職業はステータス補正・装備できる武器・習得スキルを決める、キャラクターの背骨です。
+
+<!-- 図:jobs_流れ -->
+<ol class="fig-steps"><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="var(--f-b)"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/></svg><b>冒険者で始める</b><span>全員ここから</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><text x="0" y="5.6" font-size="16" fill="var(--f-g)" text-anchor="middle" font-weight="700">Lv15</text></svg><b>条件を満たす</b><span>レベルと試練</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="#7d5a3c"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="#7d5a3c"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="#7d5a3c"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="-2" y="-12" width="4" height="7" rx="1" fill="#c98f68"/></g><g transform="translate(16 2) scale(1)"><path d="M-6 -12L-6 8L-1 4L3 12L7 10L3 2L10 1Z" fill="var(--f-bg)" stroke="var(--f-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>転職する</b><span>NPCに話しかける</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><g transform="translate(0 0) scale(1)"><path d="M0 -14L4 -5L14 -4L6 3L9 13L0 8L-9 13L-6 3L-14 -4L-4 -5Z" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(16 2) scale(1)"><g transform="translate(0 0) scale(1)"><g transform="rotate(45)"><rect x="-2.5" y="-17" width="5" height="22" rx="1" fill="#b9c3d0" stroke="#3a3f4a" stroke-width="1"/><rect x="-7" y="5" width="14" height="3.5" rx="1" fill="#3a3f4a"/><rect x="-2" y="8" width="4" height="8" rx="1" fill="#a9743f"/></g></g></g></svg><b>技を覚える</b><span>入門技は無料</span></li></ol>
+<!-- /図 -->
 
 <div class="quick-grid">
   <div class="quick-card"><span class="label">総職業数</span><span class="value">19職</span></div>
@@ -21,6 +34,10 @@
     | **Tier2** | 専門を極めた上級職 | Lv40〜 | 騎士・大魔導士・スナイパー・司祭・名人漁師・鉱山師 ほか |
 
 レベルが上がり条件を満たすと、基本職から上級職へと段階的に転職していきます。上級職ほどステータス補正が尖り、強力な専用スキルを覚えます。
+
+!!! tip "転職するとレベルはLv1から。でも技はすぐ使える"
+    転職するとレベルはLv1から育て直しになります（冒険者のレベルは保存され、冒険者に戻ると復帰）。それまでに振ったステータスはそのまま残り、新しい職業で上げた分が **上乗せ** されます。
+    どの職業も **最初の技はLv1から覚えられ**、転職した瞬間に **入門技**（ウォリアーなら強打・ガード・HP強化）を無料で覚えます。スキル画面（`/skill`）でホットバーにセットして使いましょう。
 
 ## 戦闘職
 
