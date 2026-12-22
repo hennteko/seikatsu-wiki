@@ -103,12 +103,12 @@
 | `max-players` | 0 | 1試合に入れる人数（0＝上限なし） |
 | `countdown-seconds` ／ `result-seconds` | 10 ／ 10 | 開始前 ／ 結果表示の秒数 |
 | `card.size` | 5 | カードの大きさ（3〜5） |
-| `card.lines-to-win` | 1 | 勝ちに必要な列の数 |
 | `card.show-opponent` | true | 相手のカードを見られる |
+| `match.time-limit-minutes` | 45 | 制限時間（分）。試合の途中で変えても、次の試合から反映 |
 | `match.rejoin-seconds` | 60 | 切断から戻れる秒数 |
 | `match.team-empty-seconds` | 60 | チームのオンラインが0人のまま、この秒数で負け |
 | `match.team-chat` ／ `global-chat-prefix` | true ／ `!` | チーム内チャット ／ 全体チャットの記号 |
-| `match.restart-notice` ／ `restart-hour` | true ／ 17 | 再起動の1時間前から、開始時に知らせる |
+| `match.restart-notice` ／ `restart-hour` | true ／ 17 | 制限時間が再起動にかかるとき、開始時に知らせる |
 | `match.allowed-commands` | bingo・msg など | 試合中に使えるコマンド（OPは制限なし） |
 | `surrender.*` | 有効・5分・60秒 | 降参投票の有効・使える時間・受付の秒数 |
 | `base.protect-radius` | 5 | 拠点を守る範囲 |
@@ -117,7 +117,10 @@
 | `world.auto-recreate` ／ `recreate-delay-seconds` | true ／ 15 | 自動の作り直し ／ 始めるまでの秒数 |
 | `world.pregen.*` | 500・250・200 | 前もって作る半径（地上・ネザー・エンド） |
 
-キープインベントリは試合中いつもONで、オフにする設定はありません。制限時間の設定もありません。
+キープインベントリは試合中いつもONで、オフにする設定はありません。
+
+!!! note "1.1.0 で変わったところ"
+    「先に1列そろえたら勝ち」から「制限時間内にそろえた列の数で競う」に変わりました。`card.lines-to-win` は使わなくなり、更新時に自動で消えます。
 
 ## 管理コマンド
 

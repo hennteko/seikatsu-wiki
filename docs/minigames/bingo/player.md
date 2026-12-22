@@ -4,7 +4,7 @@
 
 !!! success "このゲームでできること"
     - チームで手分けして、ビンゴカードに載っているアイテムを集める
-    - 拠点のチェストに納品して、縦・横・ななめの1列を先にそろえる
+    - 拠点のチェストに納品して、制限時間内に縦・横・ななめの列をできるだけ多くそろえる
     - 相手のカードと進み具合を見ながら、狙う列を決める
 
 !!! tip "ここが魅力"
@@ -12,10 +12,10 @@
     - どの列を狙うか、だれが何を集めるか、チームの作戦が勝負を分ける
     - 死んでも持ち物はなくならないので、サバイバルが苦手でも遊びやすい
 
-赤チームと青チームに分かれて、サバイバルで集めたアイテムを納品するチーム戦です。**先にビンゴを1列そろえたチームの勝ち** です。
+赤チームと青チームに分かれて、サバイバルで集めたアイテムを納品するチーム戦です。1列そろっても終わらず、**制限時間が終わったときに、そろった列が多いチームの勝ち** です。
 
 <!-- 図:bingo_流れ -->
-<ol class="fig-steps"><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="var(--f-r)"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-r)"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-r)"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/></g><g transform="translate(16 2) scale(1)"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="var(--f-b)"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/></g></svg><b>チームに分かれる</b><span>同じ地形の専用世界へ</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-21 2) scale(0.75)"><g transform="rotate(40)"><rect x="-2" y="-8" width="4" height="25" rx="1" fill="#a9743f"/><path d="M-15 -6Q0 -20 15 -6Q0 -12 -15 -6Z" fill="#cfd6df" stroke="#3a3f4a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(0 2) scale(0.75)"><rect x="-14" y="-7" width="28" height="14" rx="7" fill="#cf8f3e" stroke="#3a3f4a" stroke-width="1.4"/><path d="M-6 -5L-4 2M1 -5L3 2M8 -5L9 1" fill="none" stroke="#7d4d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(21 2) scale(0.75)"><path d="M0 -10L9 -2L0 11L-9 -2Z" fill="var(--f-c)" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -2H9" fill="none" stroke="#3a3f4a" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>集める</b><span>カードのアイテムを探す</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-20 2) scale(0.9)"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="var(--f-r)"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-r)"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-r)"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/></g><g transform="translate(1 2) scale(0.6)"><path d="M-11 0H11M4 -7L11 0L4 7" fill="none" stroke="var(--f-sub)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(21 2) scale(0.9)"><rect x="-13" y="-10" width="26" height="20" rx="2" fill="#a9743f" stroke="#3a3f4a" stroke-width="1.5"/><path d="M-13 -2H13" fill="none" stroke="#3a3f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-3" y="-5" width="6" height="7" rx="1" fill="#e8b22e"/></g></svg><b>納品する</b><span>拠点のチェストに入れる</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.15)"><path d="M-10 -15H10V-5Q10 5 0 6Q-10 5 -10 -5Z" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -12H-16Q-16 -2 -9 -2M10 -12H16Q16 -2 9 -2" fill="none" stroke="#e8b22e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2.5" y="6" width="5" height="6" rx="0" fill="#e8b22e"/><rect x="-9" y="12" width="18" height="5" rx="1" fill="#a9743f" stroke="#3a3f4a" stroke-width="1"/></g></svg><b>ビンゴ！</b><span>先に1列そろえたら勝ち</span></li></ol>
+<ol class="fig-steps"><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="var(--f-r)"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-r)"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-r)"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/></g><g transform="translate(16 2) scale(1)"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="var(--f-b)"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/></g></svg><b>チームに分かれる</b><span>同じ地形の専用世界へ</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-21 2) scale(0.75)"><g transform="rotate(40)"><rect x="-2" y="-8" width="4" height="25" rx="1" fill="#a9743f"/><path d="M-15 -6Q0 -20 15 -6Q0 -12 -15 -6Z" fill="#cfd6df" stroke="#3a3f4a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(0 2) scale(0.75)"><rect x="-14" y="-7" width="28" height="14" rx="7" fill="#cf8f3e" stroke="#3a3f4a" stroke-width="1.4"/><path d="M-6 -5L-4 2M1 -5L3 2M8 -5L9 1" fill="none" stroke="#7d4d1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(21 2) scale(0.75)"><path d="M0 -10L9 -2L0 11L-9 -2Z" fill="var(--f-c)" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -2H9" fill="none" stroke="#3a3f4a" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>集める</b><span>カードのアイテムを探す</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-20 2) scale(0.9)"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="var(--f-r)"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-r)"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-r)"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/></g><g transform="translate(1 2) scale(0.6)"><path d="M-11 0H11M4 -7L11 0L4 7" fill="none" stroke="var(--f-sub)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(21 2) scale(0.9)"><rect x="-13" y="-10" width="26" height="20" rx="2" fill="#a9743f" stroke="#3a3f4a" stroke-width="1.5"/><path d="M-13 -2H13" fill="none" stroke="#3a3f4a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-3" y="-5" width="6" height="7" rx="1" fill="#e8b22e"/></g></svg><b>納品する</b><span>拠点のチェストに入れる</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.15)"><path d="M-10 -15H10V-5Q10 5 0 6Q-10 5 -10 -5Z" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -12H-16Q-16 -2 -9 -2M10 -12H16Q16 -2 9 -2" fill="none" stroke="#e8b22e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2.5" y="6" width="5" height="6" rx="0" fill="#e8b22e"/><rect x="-9" y="12" width="18" height="5" rx="1" fill="#a9743f" stroke="#3a3f4a" stroke-width="1"/></g></svg><b>時間で決着</b><span>列が多いほうの勝ち</span></li></ol>
 <!-- /図 -->
 
 !!! abstract "クイック情報"
@@ -23,8 +23,8 @@
     |---|---|
     | 形式 | 2チーム対抗（赤・青） |
     | 人数 | 2人から（両チームに1人以上） |
-    | 勝利条件 | 縦・横・ななめのどれか1列を先にそろえる |
-    | 制限時間 | なし（目安は30〜60分） |
+    | 勝利条件 | 時間切れのときに、そろった列（縦・横・ななめ）が多い。同じならリーチの数で決まる |
+    | 制限時間 | 45分 |
     | ワールド | チームごとに専用。両チームとも同じ地形 |
     | 死んだとき | 持ち物も経験値もなくならない |
 
@@ -67,7 +67,20 @@
 | 緑のガラス | 納品ずみのマス |
 
 - 「相手のカードを見る」を押すと、相手チームのカードと進み具合が見られます。
-- 画面の横には、両チームのマスの数・そろった列・リーチの数が出ます。
+- 画面の横には、残り時間と、両チームのマスの数・そろった列・リーチの数が出ます。
+
+## 勝ち負けの決まり方
+
+制限時間が終わったときに、次の順で比べます。
+
+1. **そろった列の数** が多いチーム（5×5のカードなら最大12列）
+2. 同じなら **リーチの数**（あと1マスでそろう列）が多いチーム
+3. それも同じなら **埋めたマスの数** が多いチーム
+4. 全部同じなら引き分け
+
+- 残り30分・10分・5分・1分・30秒に、両チームの列とリーチの数が知らされます。
+- 全部のマスを埋めたチームが出たら、時間を待たずにそこで終わります。
+- 時間切れのときに納品チェストを開いたままだと、入れていたアイテムは納品されません。早めに閉じてください。
 
 ## 試合中のルール
 
