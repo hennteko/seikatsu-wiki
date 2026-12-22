@@ -118,6 +118,7 @@ nav:
   - 06 チーム対戦:
       - ベッドウォーズ: minigames/bedwars/player.md
       - エンドラRTA: minigames/dragonrta/player.md
+      - マイクラビンゴ: minigames/bingo/player.md
       - MOBA: minigames/minecraft-moba/player.md
       - PvPバトル: minigames/pvpbattle/player.md
       - スパイク: minigames/spike/player.md
@@ -228,6 +229,7 @@ nav:
       - 06 チーム対戦:
           - ベッドウォーズ: minigames/bedwars/op.md
           - エンドラRTA: minigames/dragonrta/op.md
+          - マイクラビンゴ: minigames/bingo/op.md
           - MOBA: minigames/minecraft-moba/op.md
           - PvPバトル: minigames/pvpbattle/op.md
           - スパイク: minigames/spike/op.md
