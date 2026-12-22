@@ -168,6 +168,7 @@ settings:
 | `settings.give-on-join` | `true` | **毎回の入室時** にメニューアイテムを配布する |
 | `settings.prevent-drop` | `true` | メニューアイテムのドロップを禁止する |
 | `settings.prevent-move` | `true` | メニューアイテムのインベントリ移動を禁止する |
+| `settings.disabled-worlds` | MMO・マイクラビンゴの試合用ワールド | メニューアイテムを持たせないワールド。入ると消え、ほかのワールドへ出ると配り直す |
 
 !!! warning "give-on-join が true だと毎回配布されます"
     配布判定は「初参加 かつ `give-on-first-join`」**または** `give-on-join` です。`give-on-join: true` の場合は初参加かどうかに関わらず **毎回の入室時** に配布されます（既に所持していれば配布されません）。初回のみ配りたい場合は `give-on-join: false` にしてください。
