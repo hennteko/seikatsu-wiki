@@ -231,6 +231,19 @@ MMOツールの配布はOPが直接付与できます。
 | `alchemy.quality-cap.*` | 300/500/750/999 | ランクごとの品質の上限（見習い・職人・名匠・伝説） |
 | `alchemy.guild-rank-by-tier` | `[2, 3, 4]` | アトリエのティア1・2・3…のときのギルドの釜のランク |
 
+## 名前の【MMO】の設定（config.yml）
+
+MMO ワールドにいる間だけ、チャット・Tab リスト・頭の上の名前の前に「【MMO】」を付けます（1.2.0 以降）。変えたら `/mmo reload` で反映します。
+
+| config.yml のキー | 既定 | 内容 |
+|---|---|---|
+| `name-tag.enabled` | `true` | 【MMO】を付けるか |
+| `name-tag.display-name` | `MMO` | 【】の中に入れる文字 |
+| `name-tag.color` | `GOLD` | 【】の色（`GOLD`・`YELLOW`・`GREEN`・`AQUA`・`RED`・`WHITE` など） |
+
+- あだ名を付けている人の頭の上の文字は、あだ名プラグイン（Nickname 1.1.0 以降）が出します。
+- ミニゲームに参加している間は、ゲーム側の「【ゲーム名】」に任せて付けません。
+
 ## 転職と技の設定（config.yml）
 
 | config.yml のキー | 既定 | 内容 |
