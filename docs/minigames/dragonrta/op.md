@@ -135,6 +135,7 @@ DragonRTA の導入・ワールド作成／事前生成・シードプリセッ�
 
 - 数値：＋/−ボタンでチーム数・事前読み込みの範囲・ストックの保管数・同時に走れる人数・ストックの事前読み込みの範囲を変更（即保存）
 - 地点：ボタンを押すと立ち位置に設定（ロビー地点・初期スポーン）。移動は別のボタン
+- 持ち物の保持：不死のトーテムのボタンで ON/OFF（マルチ設定＝チーム戦、協力・ソロ設定＝ソロRTA。次に死んだときから反映）
 - 看板：看板を見ながら（5ブロック以内）押すと参加／離脱／開始／チーム選択／観戦／ソロ看板を登録、ハサミで登録解除
 - 運用：開始・設定状況・動作チェック・リロード・強制停止（強制停止は5秒以内に2回押し）
 - ロビーで待機している間も受け取れます。試合中・観戦中・ソロRTA中は受け取れません
@@ -189,6 +190,7 @@ DragonRTA の導入・ワールド作成／事前生成・シードプリセッ�
 | `match.team-empty-grace-seconds` | 60 | チームのオンライン人数が0になってから脱落するまでの猶予（秒） |
 | `match.allow-mid-join` | true | 試合中の途中参加を許可 |
 | `match.rejoin-teleport-to-mate` | true | 切断→再ログイン時に味方の場所へTPするか |
+| `match.keep-inventory` | false | 持ち物の保持（チーム戦）。true＝死んでも持ち物と経験値が残る／false＝その場に落とす |
 | `match.team-chat` | true | 試合中のチャットをチーム内に限定 |
 | `match.global-chat-prefix` | `!` | この文字で始めると全体チャット |
 
@@ -226,6 +228,7 @@ DragonRTA の導入・ワールド作成／事前生成・シードプリセッ�
 | `solo.menu-delay` | 3 | 試合終了からソロメニューを開くまでの秒数 |
 | `solo.block-when-lobby-waiting` | true | チーム戦の参加者がロビーで待っている間はソロを始めない |
 | `solo.giveup-anytime` | true | ソロでは降参（中断）に開始○分の制限をかけない |
+| `solo.keep-inventory` | false | 持ち物の保持（ソロRTA）。記録とランキングは ON と OFF で分かれない |
 | `solo.hide-random-seed` | true | random シードのワールドでは開始前にシードを表示しない（OP には表示） |
 | `solo.ranking-size` | 10 | `/drta ranking solo` の表示人数 |
 | `solo.broadcast-clear` | true | ソロRTAの撃破をサーバー全体に告知する |
