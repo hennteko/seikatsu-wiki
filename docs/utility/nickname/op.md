@@ -54,6 +54,8 @@
 !!! info "MMO にいる間（1.1.0 以降）"
     MMO ワールドにいる間は、チャット・Tab・頭の上のあだ名の前に「【MMO】」が付きます。MattariMMO（1.2.0 以降）がプレイヤーの PDC `mattari:name_prefix` に書いた文字を、Nickname が前に付けています。文字・色・オンオフは MattariMMO の config.yml の `name-tag` で変えます。
 
+    MMO の称号を付けている人は、頭の上が「【MMO】称号 あだ名」の1行になります（Nickname 1.2.0・MattariMMO 1.3.0 以降）。称号は MattariMMO が PDC `mattari:name_title` に書きます。この2つは **一緒に入れ替えてください**（片方だけ前の版に戻すと、称号が出ない、または ID と重なって表示されます）。
+
 !!! note "統合版"
     統合版では、頭の上の文字（TextDisplay）の見え方が Java 版と違う・見えない場合があります。実機で確認して、見えない場合は `nametag.mode: prefix`（ID の前にあだ名）に切り替えてください。チャット・Tab は統合版でも同じです。
 
