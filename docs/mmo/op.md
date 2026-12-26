@@ -223,8 +223,8 @@ MMOツールの配布はOPが直接付与できます。
 | config.yml のキー | 既定 | 内容 |
 |---|---|---|
 | `alchemy.no-fail` | `true` | クラフトの失敗をなくす |
-| `alchemy.great-success-chance` | `8.0` | 大成功の確率（%） |
-| `alchemy.great-success-level-bonus` | `0.1` | クラフトLv1ごとに足す大成功の確率（%） |
+| `alchemy.great-success-chance` | `10.0` | 大成功の確率（%） |
+| `alchemy.quality-bonus` | `50` | できあがりの品質に、全員共通で足す値（0 で足さない） |
 | `alchemy.great-success-quality` | `1.2` | 大成功の品質の倍率 |
 | `alchemy.craft-command` | `allow` | `/craft`・メニュー本から開けるか（`cauldron-only` で錬金釜からだけ） |
 | `alchemy.command-rank` | `2` | 錬金釜を使わずに開いたときのランク |
