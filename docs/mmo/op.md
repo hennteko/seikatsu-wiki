@@ -25,7 +25,7 @@
 | `02_OP管理/` | OP操作データ | OPがゲーム内コマンドを使うと変化 | 原則コマンド経由。直接編集は非推奨 |
 | `03_プレイヤー/` | プレイヤーデータ | プレイヤーの行動で自動変化 | **絶対に触らない** |
 
-- `01_定義/`: `items.yml` `enemies.yml` `drops.yml` `skills.yml` `jobs.yml` `quests.yml` `shops.yml` `fishing.yml` `mining.yml` `farming.yml` `archaeology.yml` `collecting.yml` `excavation.yml` `logging.yml` `guild_atelier.yml` `guild_furniture.yml` `titles.yml` `enhance.yml` ほか
+- `01_定義/`: `items.yml` `enemies.yml` `drops.yml` `skills.yml` `jobs.yml` `quests.yml` `quests_chapter1.yml` `shops.yml` `fishing.yml` `mining.yml` `farming.yml` `archaeology.yml` `collecting.yml` `excavation.yml` `logging.yml` `guild_atelier.yml` `guild_furniture.yml` `titles.yml` `enhance.yml` ほか
 - `02_OP管理/`: `field_spawns.yml` `field_boss_spawns.yml` `npc_data.yml` `*_nodes.yml`（各採集ノード）`warps.yml` `menu-warps.yml`
 - `03_プレイヤー/`: `playerdata/` `bags/` `storage/` `guilds.yml` `market_data.yml` `museum_data.yml` `ranking_data.yml` ほか
 
@@ -230,6 +230,25 @@ MMOツールの配布はOPが直接付与できます。
 | `alchemy.command-rank` | `2` | 錬金釜を使わずに開いたときのランク |
 | `alchemy.quality-cap.*` | 300/500/750/999 | ランクごとの品質の上限（見習い・職人・名匠・伝説） |
 | `alchemy.guild-rank-by-tier` | `[2, 3, 4]` | アトリエのティア1・2・3…のときのギルドの釜のランク |
+
+## 最初の案内（第1章）の設定
+
+第1章のクエストは `01_定義/quests_chapter1.yml` を使います（`quests.yml` の第1章は使いません）。文章・報酬・倒す数・ゲートの位置（`MAIN_1_8` の `location`）はこのファイルで変えます。村長・スライム・洞窟の主の位置は、NPC・敵・ボスの配置から自動で読み取ります。変更後はサーバーを再起動してください。
+
+`config.yml` の `guide.chapter1`：
+
+| 項目 | 既定 | 内容 |
+|---|---|---|
+| `enabled` | true | false にすると以前の第1章（`quests.yml`）と以前の案内に戻る（再起動が必要） |
+| `leash-distance` | 25 | 道から何マス離れたら引き戻すか（0 で引き戻さない） |
+| `trail-length` | 16 | 光の道を何マス先まで出すか（0 で出さない） |
+| `boss-min-hit-percent` | 1.0 | 第1章の人の攻撃1回で、洞窟の主の最大HPを最低何%減らすか（0 で変更なし） |
+| `respawn-nearby` | true | 倒れたとき、目的地の手前から再開するか |
+| `blocked-commands` | warp など | 第1章の間は使えないコマンド |
+
+- クリエイティブ・スペクテイターの人には、案内も制限も付きません（第1章の途中のOPが作業するときに使ってください）。
+- 以前の第1章の途中だった人は、次にMMOに入ったとき、新しい第1章の近い手順から続きます。
+- どこで止まっている人が多いかは `/mmoadmin funnel [日数]` で見られます。
 
 ## 名前の【MMO】の設定（config.yml）
 
