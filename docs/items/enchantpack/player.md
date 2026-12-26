@@ -35,30 +35,20 @@
 ## 金床で付ける
 
 <!-- 図:enchantpack_図1 -->
-<div class="fig-vs"><div class="fv-p"><svg viewBox="-34 -28 68 56" aria-hidden="true"><path d="M-17 -10H17V-4Q8 -2 6 3V7H12V12H-12V7H-6V3Q-8 -2 -17 -4Z" fill="#5b6472" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>いつもの金床</b><em>Java版は右クリック</em><ul><li>左に装備、右に本を置く</li><li>右のできあがりを取る</li></ul></div><div class="fv-b"><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><path d="M-17 -10H17V-4Q8 -2 6 3V7H12V12H-12V7H-6V3Q-8 -2 -17 -4Z" fill="#5b6472" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(16 2) scale(1)"><rect x="-13" y="-16" width="26" height="32" rx="2" fill="var(--f-b)" stroke="#3a3f4a" stroke-width="1.4"/><rect x="-9" y="-16" width="2.5" height="32" rx="0" fill="#3a3f4a" opacity=".35"/><rect x="-3" y="-9" width="12" height="3" rx="1" fill="#ffffff"/><rect x="-3" y="-3" width="9" height="3" rx="1" fill="#ffffff"/></g></svg><b>専用の画面</b><em>統合版はタップ</em><ul><li>持ち物の装備と本を押す</li><li>右のできあがりを押す</li></ul></div></div>
+<div class="fig-vs"><div class="fv-p"><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><path d="M-17 -10H17V-4Q8 -2 6 3V7H12V12H-12V7H-6V3Q-8 -2 -17 -4Z" fill="#5b6472" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(16 2) scale(1)"><rect x="-13" y="-16" width="26" height="32" rx="2" fill="var(--f-p)" stroke="#3a3f4a" stroke-width="1.4"/><rect x="-9" y="-16" width="2.5" height="32" rx="0" fill="#3a3f4a" opacity=".35"/><rect x="-3" y="-9" width="12" height="3" rx="1" fill="#ffffff"/><rect x="-3" y="-3" width="9" height="3" rx="1" fill="#ffffff"/></g></svg><b>① 置く</b><em>いつもの金床を開く</em><ul><li>左に装備を置く</li><li>右に本を置く</li></ul></div><div class="fv-b"><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.2)"><path d="M-17 -10H17V-4Q8 -2 6 3V7H12V12H-12V7H-6V3Q-8 -2 -17 -4Z" fill="#5b6472" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>② 取る</b><em>必要レベルを払う</em><ul><li>右のできあがりを取る</li><li>名前の変更も一緒にできる</li></ul></div></div>
 <!-- /図 -->
 
 金床を右クリックして、**左に装備、右に本** を置きます。右のできあがりを取ると完成です。
 
-| | Java版 | 統合版 |
-|---|---|---|
-| 金床を右クリック（タップ） | いつもの金床 | 専用の画面 |
-| しゃがんで右クリック（タップ） | 専用の画面 | いつもの金床 |
-
-どちらの画面でも、付く結果は同じです。
+Java版も統合版も、金床を右クリック（統合版はタップ）すると **いつもの金床** が開きます。名前の変更や修理も今までどおりです。
 
 !!! note "統合版の方へ"
-    統合版のいつもの金床では、独自エンチャントのできあがりが表示されないことがあります。タップで開く **専用の画面** を使ってください。名前の変更や修理は、しゃがんでタップすると開くいつもの金床でできます。
+    右に置いた本やできあがりに、付けていないエンチャント（耐久力など）が表示されることがあります。これは、統合版の金床で合わせられるようにするための **仮の表示** です。取り出すと正しい表示になり、仮のエンチャントは付きません。本当のできあがりは、右に置いた本の説明文に出ます。
 
-**専用の画面の使い方**
-
-1. 持ち物の装備を押すと、左に入ります。
-2. 持ち物の本を押すと、真ん中に入ります。
-3. 右のできあがりに必要レベルが出ます。押すと完成です。
-4. 入れたアイテムを押すと、持ち物に戻ります。画面を閉じても戻ります。
+    本と装備は、必ず **左に装備、右に本** の順に置いてください。
 
 !!! tip "ポータブル金床"
-    運営から「ポータブル金床」をもらった人は、手に持って右クリック（統合版はタップ）すると、どこでも専用の画面を開けます。
+    運営から「ポータブル金床」をもらった人は、手に持って右クリック（統合版はタップ）すると、どこでも金床を開けます。
 
 ## レベルを上げる
 

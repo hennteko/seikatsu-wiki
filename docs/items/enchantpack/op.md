@@ -7,12 +7,21 @@
 | 項目 | 値 |
 |---|---|
 | 正式名称 | エンチャントプラス（2.0.0 で「エンチャントパック」から変更） |
-| バージョン | 2.0.1 |
+| バージョン | 2.2.0 |
 | プラグイン名・データフォルダ | `EnchantPack`（前のまま。設定とアイテムを引き継ぐため） |
 | メインコマンド | `/enchantplus`（エイリアス `/エンチャントプラス`・`/エンチャントパック`・`/enchantpack`・`/ep`・`/eanvil`・`/customenchants`・`/cenchants`） |
 | そのほかのコマンド | `/enchant`（エイリアス `/customenchant`）・`/enchantvillager`（エイリアス `/evillager`・`/enchantmerchant`） |
 | 設定ファイル | `plugins/EnchantPack/config.yml` |
+| 入れているサーバー | ミニゲーム鯖・サバイバル鯖（設定ファイルと商人は、サーバーごとに別） |
 | 前提プラグイン | なし（LuckPerms・Floodgate・Geyser があれば使う） |
+
+!!! info "2.2.0 で変わったこと"
+    管理ツールと管理メニューを追加しました。`config.yml` を開かなくても、ON・OFF や数値をゲームの中で変えられます。
+
+!!! info "2.1.0 で変わったこと"
+    - 統合版でも、通常の金床で独自エンチャントを付けられるようにしました。金床から専用の画面は開きません（`anvil.bedrock-click` が前の既定値 `custom` のときは、起動時に `normal` に変わります）。
+    - ポータブル金床で、専用の画面ではなく通常の金床が開くようにしました。
+    - 通常の金床で独自エンチャントを付けるときに、名前の変更も一緒にできるようにしました。
 
 !!! info "2.0.1 で変わったこと"
     経験値取得倍率が、敵を倒したとき・ブロックを掘ったとき・釣りのときに二重にかかっていた不具合を直しました。経験値を受け取るときに1回だけ、設定どおりの割合で増えます（端数は、その割合の確率で1増えます）。
@@ -33,6 +42,8 @@
 | `/enchantplus help` | 全員 | コマンドの一覧 |
 | `/enchantplus list` | 全員 | エンチャントの一覧（OP には ID も表示） |
 | `/enchantplus status` | 全員 | 設定状況 |
+| `/enchantplus wand` | `enchantplus.command.admin` | 管理ツールを受け取る |
+| `/enchantplus menu` | `enchantplus.command.admin` | 管理メニューを開く |
 | `/enchantplus gui` | `enchantplus.command.gui` | 専用の画面を開く（`/eanvil` でも開く） |
 | `/enchantplus give <プレイヤー> <エンチャント> <レベル>` | `enchantplus.command.give` | 本を渡す（エンチャントは ID でも日本語名でもよい） |
 | `/enchantplus portableanvil [プレイヤー]` | `enchantplus.command.give` | ポータブル金床を渡す |
@@ -41,13 +52,25 @@
 
 ほかの人に渡すときは `enchantplus.command.give.others` も必要です。前の打ち方（`/enchant give …`・`/customenchants give …` など）もそのまま使えます。
 
+## 管理ツール（OP専用）
+
+`/enchantplus wand` で管理ツール（ブレイズロッド）を受け取り、右クリック（統合版はタップ）で管理メニューを開きます。`/enchantplus menu` でも開けます。管理ツールには管理メニューを開く以外の操作はありません。MiniGameMenu の無いサーバー（サバイバル鯖）でも使えます。
+
+- **基本設定**：バニラのエンチャントの上限超え・「コストが高すぎます」にしない・ポータブル金床・商人の取引などの ON／OFF、金床の画面の切り替え、商人の値段・費用などの数値、商人を置く、ポータブル金床を受け取る
+- **エンチャントのON・OFF**：19種類を1つずつ切り替え
+- **効果の調整**：レベル1ごとの効果・1段階に必要なレベル・段階の上限（2ページ）
+- 最下段：設定状況・リロード・増減の幅（1／10）・閉じる
+- 押すとすぐ保存・反映します。設定はサーバーごとに別です
+- ミニゲームに参加している間は使えません。捨てると消えるので、`/enchantplus wand` で取り直してください
+- 専用の画面の題名と、高速装填以外のバニラの個別の上限は、`config.yml` で変えます
+
 ## config.yml
 
 | キー | 既定値 | 説明 |
 |---|---|---|
 | `gui-title` | `§5エンチャントプラス` | 専用の画面の題名 |
-| `anvil.java-click` | `normal` | Java版の金床の右クリック（`normal` 通常の金床／`custom` 専用の画面）。しゃがむともう片方 |
-| `anvil.bedrock-click` | `custom` | 統合版の金床のタップ（同上） |
+| `anvil.java-click` | `normal` | Java版の金床の右クリック（`normal` 通常の金床／`custom` 専用の画面）。ポータブル金床も同じ画面になる |
+| `anvil.bedrock-click` | `normal` | 統合版の金床のタップ（同上）。アプリや Geyser の更新でできあがりを取れなくなったときは `custom` にする |
 | `anvil.cost-per-level` | 2 | 合わせる費用（2つのアイテムのエンチャントのレベルの合計 × この数） |
 | `anvil.max-cost` | 39 | 費用の上限。40以上にすると、Java版の金床に「コストが高すぎます」と出る |
 | `anvil.no-too-expensive` | true | 通常の金床で「コストが高すぎます」にしない（全部のアイテムが対象） |
@@ -92,9 +115,10 @@ ID：`movement_speed`・`jump_boost`・`slow_falling`・`step_height`・`night_v
 
 | 権限 | 既定 | 説明 |
 |---|---|---|
-| `enchantplus.gui.use` | 全員 | 金床の右クリックで専用の画面を開く |
+| `enchantplus.gui.use` | 全員 | `custom` のとき、金床の右クリックで専用の画面を開く |
 | `enchantplus.gui.unlimited` | なし | 専用の画面で合わせる費用が0になる |
 | `enchantplus.command.*` | OP | 運営コマンド |
+| `enchantplus.command.admin` | OP | 管理ツール・管理メニュー |
 | `enchantplus.command.use` | OP | `/enchant` を使う |
 | `enchantplus.villager.summon` | OP | エンチャント商人を置く |
 | `enchantplus.enchant.<ID>` | 全員 | そのエンチャントの効果（LuckPerms で false にした人には出ない） |
@@ -104,7 +128,8 @@ ID：`movement_speed`・`jump_boost`・`slow_falling`・`step_height`・`night_v
 
 ## 統合版で見え方が変わること
 
-- 通常の金床は、統合版のアプリが自分で結果を計算するため、独自エンチャントや上限を超えたレベルのできあがりが表示されないことがあります。統合版は、タップで開く専用の画面を標準にしています。
+- 通常の金床は、統合版のアプリが自分で結果を計算するため、そのままでは独自エンチャントや上限を超えたレベルを取り出せません。そこで、統合版の人の画面にだけ、右の本をバニラで合わせられる本（耐久力など）に見せています。できあがりにも仮のエンチャントが表示されますが、取り出すと正しいアイテムになります（サーバー側のアイテムは変えていません）。
+- 左に本・右に装備の逆の置き方は、Java版だけで使えます。オオカミの鎧へのアイテム修理も、統合版では付けられません。
 - 段差上限解除・ブロック探索範囲は、統合版では効かない、または見え方が変わることがあります。
 - 上限を超えたバニラのエンチャントは、レベルの表示がおかしくなることがあります（効果は出ます）。
 
