@@ -236,9 +236,29 @@ MMOツールの配布はOPが直接付与できます。
 | `alchemy.quality-bonus` | `50` | できあがりの品質に、全員共通で足す値（0 で足さない） |
 | `alchemy.great-success-quality` | `1.2` | 大成功の品質の倍率 |
 | `alchemy.craft-command` | `allow` | `/craft`・メニュー本から開けるか（`cauldron-only` で錬金釜からだけ） |
-| `alchemy.command-rank` | `2` | 錬金釜を使わずに開いたときのランク |
+| `alchemy.insert-limit.*` | 6/8/10/12 | 武器の環に素材を入れられる回数（見習い・職人・名匠・伝説） |
+| `alchemy.ring.enabled` | `true` | 武器を環の調合で作るか（`false` で、今までの素材を選ぶ画面に戻す） |
+| `alchemy.ring.value-bonus-quality-1` | `500` | この品質以上の素材は、環に入れたときの属性値が+1 |
+| `alchemy.ring.value-bonus-quality-2` | `800` | この品質以上なら、さらに+1 |
 | `alchemy.quality-cap.*` | 300/500/750/999 | ランクごとの品質の上限（見習い・職人・名匠・伝説） |
 | `alchemy.guild-rank-by-tier` | `[2, 3, 4]` | アトリエのティア1・2・3…のときのギルドの釜のランク |
+
+`alchemy.command-rank` は廃止しました（起動時に自動で消えます）。メニュー本・`/craft` から開いたときは、1人ずつの錬金釜のランク（最初は見習い）になります。
+
+### 1人ずつの錬金釜と環の調合
+
+```text title="錬金釜のランクを見る"
+/craft cauldron rank <プレイヤー>
+```
+
+```text title="錬金釜のランクを変える（1見習い・2職人・3名匠・4伝説）"
+/craft cauldron rank <プレイヤー> 2
+```
+
+- `01_定義/ring_boards.yml` … 環の並び・必要な属性値・効果・鍵。武器のレシピは、目安レベルに合う盤を自動で使います。
+- `01_定義/cauldron_missions.yml` … 釜を強化する試練の内容と費用。
+- どちらも **変更したらサーバーを再起動**。
+- 1人ずつの釜のランクと試練の進みは `03_プレイヤー/alchemy_player_data.yml` に保存されます。
 
 ## AI回答Bot に渡す「アイテムの入手方法」
 
