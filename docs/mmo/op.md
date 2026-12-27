@@ -149,6 +149,15 @@ MMOツールの配布はOPが直接付与できます。
 
 手順は、スタート地点に立つ → `/dungeon setspawn <id>` → `/dungeon spawninfo` で確認 → 案内人から入場してテスト。問題があれば再度 setspawn で上書きできます。
 
+パーティでの入場は `config.yml` の `dungeon.party` で変えられます（既存の config.yml には起動時に自動で追加されます）。
+
+| 項目 | 既定値 | 内容 |
+|---|---|---|
+| `dungeon.party.enabled` | `true` | リーダーが選ぶと近くの仲間も一緒に入る。`false` で1人ずつの入場だけにする |
+| `dungeon.party.range` | `64` | 一緒に入れる仲間の距離（リーダーからのブロック数） |
+| `dungeon.party.countdown` | `5` | 入場までの秒数（この間、仲間はスニークで辞退できる） |
+| `dungeon.party.hp-per-member` | `0.6` | 仲間が1人増えるごとに敵のHPへ足す割合（2人で1.6倍・6人で4倍。`0` で増やさない） |
+
 - 権限：`setspawn` / `spawninfo` は `mmo.dungeon.admin`（default: op）。互換のため `mmo.admin` でも使えます。権限がない人にはヘルプ・タブ補完に出ません。
 - 日本語でも打てます（`/dungeon スタート設定 <id>`、`/dungeon スタート確認`）。
 
