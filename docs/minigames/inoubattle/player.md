@@ -3,18 +3,18 @@
 # 異能バトル ― 遊び方 { .page-player #inoubattle-player }
 
 !!! success "このゲームでできること"
-    - 弓と、ランダムで配られる異能で戦う
+    - 弓と、22種から選べる異能で戦う（おまかせもできる）
     - 縮む安全地帯で最後の1人を目指す
     - 1人で「異能トライアル」に挑戦する
 
 !!! tip "ここが魅力"
-    - 異能は毎回ちがうので、そのたびに新しい戦い方を考えられる
+    - 好きな異能を選んでも、おまかせで運だめしをしてもいい
     - 体力はハート3つだけ。一瞬の判断が勝負を決める
 
-弓とランダムな異能で戦うバトルロイヤルです。縮小する安全地帯の中で、自分の異能を活かして最後の1人を目指します。
+弓と異能で戦うバトルロイヤルです。縮小する安全地帯の中で、自分の異能を活かして最後の1人を目指します。
 
 <!-- 図:inoubattle_流れ -->
-<ol class="fig-steps"><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><g transform="translate(0 0) scale(1)"><path d="M0 -14L4 -5L14 -4L6 3L9 13L0 8L-9 13L-6 3L-14 -4L-4 -5Z" fill="var(--f-p)" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(16 2) scale(1)"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="var(--f-b)"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/></g></svg><b>異能をもらう</b><span>22種からランダムに1つ</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1)"><path d="M-3 -6L-25 5L-22 14L-3 4Z" fill="#c9c3d6" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 -6L25 5L22 14L3 4Z" fill="#c9c3d6" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0 0) scale(0.75)"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="var(--f-b)"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/></g></g></svg><b>空から降りる</b><span>エリトラで着地</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-18 0) scale(1)"><path d="M-5 -14Q11 0 -5 14" fill="none" stroke="#a9743f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5 -14V14" fill="none" stroke="var(--f-sub)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M-8 0H12M7 -4L12 0L7 4" fill="none" stroke="#3a3f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(22 2) scale(0.8)"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="var(--f-r)"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-r)"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-r)"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/></g></svg><b>弓で戦う</b><span>当たるとハート1つ分</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.2)"><path d="M-10 -15H10V-5Q10 5 0 6Q-10 5 -10 -5Z" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -12H-16Q-16 -2 -9 -2M10 -12H16Q16 -2 9 -2" fill="none" stroke="#e8b22e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2.5" y="6" width="5" height="6" rx="0" fill="#e8b22e"/><rect x="-9" y="12" width="18" height="5" rx="1" fill="#a9743f" stroke="#3a3f4a" stroke-width="1"/></g></svg><b>最後の1人</b><span>体力はハート3つだけ</span></li></ol>
+<ol class="fig-steps"><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-16 2) scale(1)"><g transform="translate(0 0) scale(1)"><path d="M0 -14L4 -5L14 -4L6 3L9 13L0 8L-9 13L-6 3L-14 -4L-4 -5Z" fill="var(--f-p)" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(16 2) scale(1)"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="var(--f-b)"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/></g></svg><b>異能を決める</b><span>選ぶか、おまかせ</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1)"><path d="M-3 -6L-25 5L-22 14L-3 4Z" fill="#c9c3d6" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 -6L25 5L22 14L3 4Z" fill="#c9c3d6" stroke="#3a3f4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0 0) scale(0.75)"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="var(--f-b)"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-b)"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/></g></g></svg><b>空から降りる</b><span>エリトラで着地</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(-18 0) scale(1)"><path d="M-5 -14Q11 0 -5 14" fill="none" stroke="#a9743f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5 -14V14" fill="none" stroke="var(--f-sub)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M-8 0H12M7 -4L12 0L7 4" fill="none" stroke="#3a3f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(22 2) scale(0.8)"><rect x="-7" y="-21" width="14" height="13" rx="1.5" fill="#e0ac86"/><rect x="-4.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="1.5" y="-15" width="3" height="3" rx="0" fill="#3a3f4a"/><rect x="-8" y="-8" width="16" height="15" rx="1.5" fill="var(--f-r)"/><rect x="-12.5" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-r)"/><rect x="8" y="-8" width="4.5" height="13" rx="1.5" fill="var(--f-r)"/><rect x="-7" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/><rect x="0.5" y="7" width="6.5" height="12" rx="1" fill="#3a3f4a"/></g></svg><b>弓で戦う</b><span>当たるとハート1つ分</span></li><li><svg viewBox="-34 -28 68 56" aria-hidden="true"><g transform="translate(0 0) scale(1.2)"><path d="M-10 -15H10V-5Q10 5 0 6Q-10 5 -10 -5Z" fill="#e8b22e" stroke="#3a3f4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -12H-16Q-16 -2 -9 -2M10 -12H16Q16 -2 9 -2" fill="none" stroke="#e8b22e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2.5" y="6" width="5" height="6" rx="0" fill="#e8b22e"/><rect x="-9" y="12" width="18" height="5" rx="1" fill="#a9743f" stroke="#3a3f4a" stroke-width="1"/></g></svg><b>最後の1人</b><span>体力はハート3つだけ</span></li></ol>
 <!-- /図 -->
 
 !!! abstract "クイック情報"
@@ -29,7 +29,7 @@
 
 ## どんなゲーム？
 
-全員が弓を持ってスタートし、開始時に **異能が1つランダムで配られます**（選択はありません）。体力はハート3と少なく、弓が当たれば固定1ダメージ。0になると即脱落（観戦）です。時間が経つと **安全地帯が段階的に縮小** し、逃げ場が狭まっていきます。最後まで生き残った1人が勝者です。
+全員が弓を持ってスタートし、**異能を1つ** 使えます。異能は試合の前に **自分で選べます**（選ばなければランダム）。体力はハート3と少なく、弓が当たれば固定1ダメージ。0になると即脱落（観戦）です。時間が経つと **安全地帯が段階的に縮小** し、逃げ場が狭まっていきます。最後まで生き残った1人が勝者です。
 
 ## 弓と矢
 
@@ -41,9 +41,22 @@
 - **食料ゲージ** … 使いません。満腹度は減らないので **いつでも走れます**。そのかわり **満腹度による自然回復もありません**（体力が戻るのはフェーズ切替・ケアパケ・一部の異能だけ。ソロはウェーブ全滅でも回復）。
 - **頭上の名前** … 試合中は **全員の頭上の名前が見えません**（壁越しに居場所が分からないように）。Tab・チャットの表示はそのままです。
 
-## 異能（ランダム配布）
+## 異能を選ぶ
 
-開始時に配られる異能はプレイヤーごとに異なります。現在は次の **22種** です（運営が ON/OFF を切り替えている場合があります）。自分の異能は開始時のメッセージと右側の表示で確認できます。
+ロビーに入ると **ネザースター（異能を選ぶ）** が配られます。右クリック（統合版は **タップ** か **持ってスニーク**）で一覧が開くので、使いたい異能を押してください。
+
+- 「異能を選ぶ」の看板や `/inou job` でも選べます。`/inou job 疾走` のように名前を付けると、一覧を開かずに選べます。
+- 選んだ異能は **ロビーを抜けるまで** 有効です（次の試合もそのまま）。変えたいときはもう一度選びます。
+- 選ばなかった人・**おまかせ** の人は、開始時にランダムで1つ配られます。
+- ほかの人が何を選んだかは表示されません。同じ異能の人が何人いてもかまいません。
+- 開始看板が押されると（5秒前）、**自分の異能の名前と使い方がチャットに表示** されます。ここからは変えられません。
+
+!!! note "選べないとき"
+    運営が選択をオフにしているときは、全員ランダムになります（ネザースターは配られません）。
+
+## 異能の一覧
+
+現在は次の **22種** です（運営が ON/OFF を切り替えている場合があります）。自分の異能は、開始前のチャットと右側の表示で確認できます。
 
 === "移動系"
 
@@ -131,7 +144,7 @@
 
 1. ロビーの **参加看板** をクリック、または `/inou join`。
 2. 開始看板のクリックまたは `/inou start <識別子>`（全員可）でゲーム開始。
-3. 異能が配られ、バトルが始まります。
+3. 自分の異能の説明がチャットに出て、5秒後にバトルが始まります。
 
 離脱は **離脱看板** か `/inou leave` です。
 
@@ -142,7 +155,7 @@
 ### 始め方
 
 1. ソロ看板を右クリック、または `/inou solo` → ロビーに入り、**ソロメニュー** が開きます。
-2. メニューで使いたい異能（または **おまかせ**）を押すと、3秒後に始まります。ソロ用の会場へ移動します。
+2. メニューで使いたい異能（または **おまかせ**）を押すと、異能の説明がチャットに出て、3秒後に始まります。ソロ用の会場へ移動します。
 3. 終わるとロビーに戻り、数秒後にまたソロメニューが開きます。続けて挑戦できます。
 
 ```text title="ソロメニューを開く"
@@ -217,6 +230,7 @@
 | `/inou join` | ロビーに参加する（参加看板と同等・全員可） |
 | `/inou leave` | ロビーから離脱する（離脱看板と同等・全員可） |
 | `/inou start <識別子>` | ゲームを開始する（開始看板と同等・全員可） |
+| `/inou job [異能\|random]` | 通常戦で使う異能を選ぶ（名前を省くと一覧を開く。ロビーで・全員可） |
 | `/inou solo` | 異能トライアル（ソロ）のメニューを開く（ソロ看板と同等・全員可） |
 | `/inou solo <異能\|random>` | メニューを通さずソロを始める（全員可） |
 | `/inou ranking [異能]` | ソロのランキング（総合／異能ごと）を見る（全員可） |
@@ -225,7 +239,7 @@
 ## よくある質問
 
 ??? question "異能は選べますか？"
-    通常戦では選べません。開始時に **ランダムで1つ** 配られます。好きな異能を試したいときは **異能トライアル（`/inou solo`）** で選べます。
+    選べます。ロビーの **ネザースター** か `/inou job` で選んでください。選ばなければ開始時に **ランダムで1つ** 配られます。先に練習したいときは **異能トライアル（`/inou solo`）** もあります。
 
 ??? question "弓のダメージはチャージで変わりますか？"
     変わりません。チャージ量に関わらず **固定1ダメージ** です。ヘッドショットや溜め撃ちで一撃、という仕様ではありません。
