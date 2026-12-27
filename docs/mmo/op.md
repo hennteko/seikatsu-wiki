@@ -183,7 +183,7 @@ MMOツールの配布はOPが直接付与できます。
 
 | キー | 既定 | 内容 |
 |---|---|---|
-| `party.max-size` | `4` | 1パーティの最大人数（ダンジョンの最大人数に揃えて4人） |
+| `party.max-size` | `6` | 1パーティの最大人数（画面に並ぶのは6人まで） |
 | `party.loot.share-range` | `64` | 分配の対象になる「敵の近く」の距離（ブロック） |
 | `party.loot.dice-min-rarity` | `RARE` | ダイス制で自動ダイスにする最低レアリティ |
 | `party.loot.leader-min-rarity` | `UNCOMMON` | リーダー分配でリーダーが決める最低レアリティ |

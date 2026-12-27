@@ -19,7 +19,7 @@
   <div class="quick-card"><span class="label">スキル</span><span class="value">110種以上</span></div>
   <div class="quick-card"><span class="label">ダンジョン</span><span class="value">16種（推奨Lv70〜120）</span></div>
   <div class="quick-card"><span class="label">装備・アイテム</span><span class="value">装備235種 / 全アイテム358種</span></div>
-  <div class="quick-card"><span class="label">遊び方</span><span class="value">ソロOK・パーティ最大4人推奨</span></div>
+  <div class="quick-card"><span class="label">遊び方</span><span class="value">ソロOK・パーティ最大6人</span></div>
 </div>
 
 <!-- 図:index_流れ -->

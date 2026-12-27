@@ -12,7 +12,7 @@
   <div class="quick-card"><span class="label">敵モブ</span><span class="value">70体以上（通常〜ボス）</span></div>
   <div class="quick-card"><span class="label">ダンジョン</span><span class="value">16種（推奨Lv70〜120）</span></div>
   <div class="quick-card"><span class="label">難易度</span><span class="value">HARD / NIGHTMARE ほか</span></div>
-  <div class="quick-card"><span class="label">推奨人数</span><span class="value">ソロ可・パーティ最大4人</span></div>
+  <div class="quick-card"><span class="label">推奨人数</span><span class="value">ソロ可・パーティ最大6人</span></div>
 </div>
 
 ## レベリング（経験値稼ぎ）
