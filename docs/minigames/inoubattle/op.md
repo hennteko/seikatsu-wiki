@@ -180,44 +180,50 @@
 
 | キー | 既定値 | 説明 |
 |---|---|---|
-| `ability-settings.stealth.sneak-seconds` | 5 | 隠密：しゃがみ続けて透明化するまでの秒数 |
-| `ability-settings.stealth.duration-seconds` | 8 | 隠密：透明が続く秒数（撃つ・攻撃を受けるとその前でも解ける） |
-| `ability-settings.stealth.cooldown-seconds` | 20 | 隠密：透明が解けてから再使用できるまでの秒数 |
-| `ability-settings.detect.sneak-seconds` / `duration-seconds` / `cooldown-seconds` | 2 / 10 / 20 | 探知：しゃがみ秒数・探知が続く秒数・終わってからのクールダウン |
+| `ability-settings.sprint.max-after-seconds` | 3 | 疾走：走り続けて最高速度になるまでの秒数（ジャンプしても途切れない） |
+| `ability-settings.rapidfire.arrow-speed` | 3.0 | 速射：左クリックで撃つ矢の速さ（最大まで引いた矢が 3.0） |
+| `ability-settings.toughness.regen-seconds` / `hit-reduce-seconds` | 50 / 5 | 強靭：ハートが1つ回復するまでの秒数・矢を当てるたびに短くなる秒数（最短5秒） |
+| `ability-settings.stealth.sneak-seconds` | 4 | 隠密：しゃがみ続けて透明化するまでの秒数 |
+| `ability-settings.stealth.duration-seconds` | 10 | 隠密：透明が続く秒数（撃つ・攻撃を受けるとその前でも解ける） |
+| `ability-settings.stealth.cooldown-seconds` | 16 | 隠密：透明が解けてから再使用できるまでの秒数 |
+| `ability-settings.detect.sneak-seconds` / `duration-seconds` / `cooldown-seconds` | 2 / 12 / 16 | 探知：しゃがみ秒数・探知が続く秒数・終わってからのクールダウン |
 | `ability-settings.detect.range` / `list-count` | 100 / 4 | 探知：範囲(m)・画面下に出す人数（近い順） |
 | `ability-settings.detect.glow` | true | 探知：範囲内の敵を本人の画面だけで光らせる（統合版の本人には見えない） |
-| `ability-settings.appraise.range` | 60 | 鑑定：鑑定できる距離(m)（壁越しは不可） |
-| `ability-settings.appraise.weak-after-seconds` / `weak-seconds` | 0.5 / 8 | 鑑定：弱点を見抜くまで見続ける秒数・弱点が続く秒数 |
+| `ability-settings.appraise.range` | 70 | 鑑定：鑑定できる距離(m)（壁越しは不可） |
+| `ability-settings.appraise.weak-after-seconds` / `weak-seconds` | 0.5 / 10 | 鑑定：弱点を見抜くまで見続ける秒数・弱点が続く秒数 |
 | `ability-settings.appraise.weak-bonus-hearts` | 0.5 | 鑑定：弱点の敵に当てたときに増えるダメージ（ハート数） |
-| `ability-settings.track.sneak-seconds` | 5 | 追跡：しゃがみ続けて一番近い敵を追跡するまでの秒数 |
+| `ability-settings.track.sneak-seconds` | 4 | 追跡：しゃがみ続けて一番近い敵を追跡するまでの秒数 |
 | `ability-settings.track.sneak-range` | 100 | 追跡：しゃがみで探す範囲（m） |
-| `ability-settings.track.sneak-cooldown-seconds` | 30 | 追跡：しゃがみで選んだあとのクールダウン（秒） |
+| `ability-settings.track.sneak-cooldown-seconds` | 24 | 追跡：しゃがみで選んだあとのクールダウン（秒） |
 | `ability-settings.track.far-distance` | 32 | 追跡：この距離以上離れているとスピードII（それ以外はスピードI） |
 | `ability-settings.track.notify-target` | true | 追跡：追跡された相手に知らせる（名前は出さない） |
-| `ability-settings.leap.charge-seconds` | 2.0 | 跳躍：チャージが空から満タンになる秒数（地面にいる間にたまる） |
-| `ability-settings.leap.min-power` / `max-power` | 0.45 / 1.1 | 跳躍：ダブルジャンプの上向きの強さ（チャージ0／満タン） |
+| `ability-settings.leap.charge-seconds` | 1.6 | 跳躍：チャージが空から満タンになる秒数（地面にいる間にたまる） |
+| `ability-settings.leap.min-power` / `max-power` | 0.45 / 1.2 | 跳躍：ダブルジャンプの上向きの強さ（チャージ0／満タン） |
 | `ability-settings.escape.launch-power` | 2.2 | 脱出：打ち上がる強さ |
-| `ability-settings.escape.cooldown-seconds` | 20 | 脱出：次に使えるまでの秒数 |
-| `ability-settings.teleport.cooldown-seconds` | 10 | 転移：テレポート後の待ち秒数 |
-| `ability-settings.teleport.blind-radius` / `blind-seconds` | 6 / 3 | 転移：テレポート先で盲目にする範囲(m)・秒数 |
-| `ability-settings.snipe.range` / `min-distance` | 160 / 36 | 狙撃：届く距離(m)・ダメージになる最低距離(m) |
-| `ability-settings.ricochet.bounces` / `sneak-bounces` | 1 / 5 | 跳弾：跳ね返る回数（通常／しゃがみ撃ち） |
-| `ability-settings.ricochet.splash-radius` / `splash-damage-hearts` | 2 / 0.5 | 跳弾：跳ね返った矢の範囲ダメージ（半径・ハート） |
+| `ability-settings.escape.cooldown-seconds` | 16 | 脱出：次に使えるまでの秒数 |
+| `ability-settings.teleport.cooldown-seconds` | 8 | 転移：テレポート後の待ち秒数 |
+| `ability-settings.teleport.blind-radius` / `blind-seconds` | 6 / 4 | 転移：テレポート先で盲目にする範囲(m)・秒数 |
+| `ability-settings.snipe.range` / `min-distance` | 160 / 30 | 狙撃：届く距離(m)・ダメージになる最低距離(m) |
+| `ability-settings.ricochet.bounces` / `sneak-bounces` | 2 / 6 | 跳弾：跳ね返る回数（通常／しゃがみ撃ち） |
+| `ability-settings.ricochet.splash-radius` / `splash-damage-hearts` | 2.5 / 0.5 | 跳弾：跳ね返った矢の範囲ダメージ（半径・ハート） |
 | `ability-settings.bomb.max-bombs` / `fuse-seconds` | 3 / 10 | 爆弾：同時に置ける数・自動爆発までの秒数 |
 | `ability-settings.bomb.radius` / `knockback` / `damage-hearts` | 3.5 / 1.4 / 0.5 | 爆弾：爆風の半径・吹き飛ばす強さ・ダメージ（ハート） |
-| `ability-settings.invincible.max-seconds` / `regen-per-second` / `hold-seconds` | 10 / 0.5 / 1.0 | 無敵：最大秒数・1秒あたりの回復・発動の長押し秒数 |
-| `ability-settings.barrier.reach` / `radius` / `duration-seconds` / `cooldown-seconds` | 30 / 3 / 12 / 10 | 障壁：届く距離・ドーム半径・消えるまで・クールダウン（秒） |
-| `ability-settings.lastwind.duration-seconds` | 10 | 背水：背水の陣の秒数 |
-| `ability-settings.transform.interval-seconds` | 60 | 変化：別の異能に変わる間隔（秒・最短5） |
-| `ability-settings.evileye.range` / `view-angle` / `slow-level` | 40 / 25 / 2 | 魔眼：見える距離・視界の角度・移動速度低下のレベル |
-| `ability-settings.evileye.hold-seconds` / `cooldown-seconds` | 1.0 / 20 | 魔眼：石化の長押し秒数・石化後のクールダウン |
-| `ability-settings.evileye.petrify-ratio` / `petrify-min-seconds` / `petrify-max-seconds` | 0.5 / 1 / 5 | 魔眼：石化秒数＝見ていた秒数×ratio（min〜max） |
-| `ability-settings.mirage.duration-seconds` / `target-cooldown-seconds` | 60 / 30 | 複製：使える秒数・同じ相手から再複製までの秒数 |
-| `ability-settings.flash.cooldown-seconds` / `radius` / `blind-seconds` / `view-angle` | 12 / 24 / 3 / 60 | 閃光：クールダウン・炸裂が届く範囲・視界を奪う秒数・「見た」とみなす角度 |
-| `ability-settings.shrink.base-scale` / `small-scale` / `small-seconds` | 0.8 / 0.55 / 6 | 縮身：ふだんの大きさ・被弾時の大きさ・その秒数 |
-| `ability-settings.shrink.speed-level` / `damage-multiplier` | 2 / 0.5 | 縮身：小さい間の移動速度レベル・与ダメージ倍率 |
-| `ability-settings.giant.hold-seconds` / `duration-seconds` / `cooldown-seconds` / `scale` | 1.5 / 15 / 20 / 1.6 | 巨体：長押し秒数・巨大化の秒数・クールダウン・大きさ |
+| `ability-settings.invincible.max-seconds` / `regen-per-second` / `hold-seconds` | 12 / 0.6 / 1.0 | 無敵：最大秒数・1秒あたりの回復・発動の長押し秒数 |
+| `ability-settings.barrier.reach` / `radius` / `duration-seconds` / `cooldown-seconds` | 30 / 3 / 15 / 8 | 障壁：届く距離・ドーム半径・消えるまで・クールダウン（秒） |
+| `ability-settings.lastwind.duration-seconds` | 13 | 背水：背水の陣の秒数 |
+| `ability-settings.transform.interval-seconds` / `heal-hearts` | 60 / 0.5 | 変化：別の異能に変わる間隔（秒・最短5）・変わるたびに回復するハート数 |
+| `ability-settings.evileye.range` / `view-angle` / `slow-level` | 45 / 25 / 2 | 魔眼：見える距離・視界の角度・移動速度低下のレベル |
+| `ability-settings.evileye.hold-seconds` / `cooldown-seconds` | 1.0 / 16 | 魔眼：石化の長押し秒数・石化後のクールダウン |
+| `ability-settings.evileye.petrify-ratio` / `petrify-min-seconds` / `petrify-max-seconds` | 0.6 / 1 / 5 | 魔眼：石化秒数＝見ていた秒数×ratio（min〜max） |
+| `ability-settings.mirage.duration-seconds` / `target-cooldown-seconds` | 75 / 20 | 複製：使える秒数・同じ相手から再複製までの秒数 |
+| `ability-settings.flash.cooldown-seconds` / `radius` / `blind-seconds` / `view-angle` | 10 / 24 / 3.5 / 60 | 閃光：クールダウン・炸裂が届く範囲・視界を奪う秒数・「見た」とみなす角度 |
+| `ability-settings.shrink.base-scale` / `small-scale` / `small-seconds` | 0.75 / 0.55 / 8 | 縮身：ふだんの大きさ・被弾時の大きさ・その秒数 |
+| `ability-settings.shrink.speed-level` / `damage-multiplier` | 2 / 0.6 | 縮身：小さい間の移動速度レベル・与ダメージ倍率 |
+| `ability-settings.giant.hold-seconds` / `duration-seconds` / `cooldown-seconds` / `scale` | 1.2 / 18 / 16 / 1.6 | 巨体：長押し秒数・巨大化の秒数・クールダウン・大きさ |
 | `ability-settings.giant.base-bonus-hearts` / `max-bonus-hearts` / `nearby-radius` | 1 / 3 / 16 | 巨体：追加体力＝基本＋近くの敵の人数（最大）・数える範囲(m) |
+
+!!! note "異能の強化（1.3.0）"
+    爆弾以外の21種を少し強化しました。起動時に、上の表の項目が **前の既定値のままなら新しい既定値へ** 自動で変わります（運営が変えた値はそのまま）。更新前の設定は `config.yml.bak` に残ります。
 
 !!! warning "障壁のドームについて"
     障壁は **空気のマスにだけ** ガラスを置き、消えるときは「まだガラスのまま」のマスだけ空気に戻します（地形は壊しません）。試合終了・`/inou stop`・プラグイン停止でも必ず消えます。人・Mob がいるマスには置きません。
