@@ -236,10 +236,11 @@ MMOツールの配布はOPが直接付与できます。
 | `alchemy.quality-bonus` | `50` | できあがりの品質に、全員共通で足す値（0 で足さない） |
 | `alchemy.great-success-quality` | `1.2` | 大成功の品質の倍率 |
 | `alchemy.craft-command` | `allow` | `/craft`・メニュー本から開けるか（`cauldron-only` で錬金釜からだけ） |
-| `alchemy.insert-limit.*` | 6/8/10/12 | 武器の環に素材を入れられる回数（見習い・職人・名匠・伝説） |
-| `alchemy.ring.enabled` | `true` | 武器を環の調合で作るか（`false` で、今までの素材を選ぶ画面に戻す） |
+| `alchemy.insert-limit.*` | 6/8/10/12 | 環に素材を入れられる回数（見習い・職人・名匠・伝説） |
+| `alchemy.ring.enabled` | `true` | 武器・防具・アクセサリーを環の調合で作るか（`false` で、今までの素材を選ぶ画面に戻す。錬金の鍵も出なくなる） |
 | `alchemy.ring.value-bonus-quality-1` | `500` | この品質以上の素材は、環に入れたときの属性値が+1 |
 | `alchemy.ring.value-bonus-quality-2` | `800` | この品質以上なら、さらに+1 |
+| `alchemy.ring.live-title-bedrock` | `true` | 統合版でも、題名の残り回数をその場で変えるか（表示が乱れるときは `false`） |
 | `alchemy.quality-cap.*` | 300/500/750/999 | ランクごとの品質の上限（見習い・職人・名匠・伝説） |
 | `alchemy.guild-rank-by-tier` | `[2, 3, 4]` | アトリエのティア1・2・3…のときのギルドの釜のランク |
 
@@ -255,7 +256,8 @@ MMOツールの配布はOPが直接付与できます。
 /craft cauldron rank <プレイヤー> 2
 ```
 
-- `01_定義/ring_boards.yml` … 環の並び・必要な属性値・効果・鍵。武器のレシピは、目安レベルに合う盤を自動で使います。
+- `01_定義/ring_boards_v2.yml` … 環の並び・必要な属性値・効果・鍵。武器・防具・アクセサリー・調合素材ごとに、目安レベルに合う盤を自動で使います。防御の倍率の上限は `max-def`（ダメージが引き算のため）。前の `ring_boards.yml` は使いません。
+- `01_定義/ring_materials.yml` … 調合素材（属性・属性値・影響拡大・材料）、錬金の鍵の効果、鍵が出る確率。
 - `01_定義/cauldron_missions.yml` … 釜を強化する試練の内容と費用。
 - どちらも **変更したらサーバーを再起動**。
 - 1人ずつの釜のランクと試練の進みは `03_プレイヤー/alchemy_player_data.yml` に保存されます。
