@@ -176,6 +176,7 @@ nav:
       - あいうえバトル: minigames/aiue/player.md
       - ショットガンルーレット: minigames/shotgun/player.md
       - オセロ: minigames/othello/player.md
+      - マイクラチェス: minigames/chess/player.md
       - 椅子取りゲーム: minigames/musicchair/player.md
       - ステップダンス: minigames/stepdance/player.md
       - 伝言しりとり: minigames/dengonshiritori/player.md
@@ -287,6 +288,7 @@ nav:
           - あいうえバトル: minigames/aiue/op.md
           - ショットガンルーレット: minigames/shotgun/op.md
           - オセロ: minigames/othello/op.md
+          - マイクラチェス: minigames/chess/op.md
           - 椅子取りゲーム: minigames/musicchair/op.md
           - ステップダンス: minigames/stepdance/op.md
           - 伝言しりとり: minigames/dengonshiritori/op.md
